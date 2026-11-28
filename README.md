@@ -4,10 +4,13 @@ Catálogo estático em português, pronto para o GitHub Pages. A cliente consult
 
 ## Conteúdo
 
-- `index.html`, `styles.css` e `app.js`: página da loja, visual rosa com alternância para modo escuro, busca, filtros e links para consulta no WhatsApp.
-- `catalogo.json`: 364 produtos únicos extraídos da planilha. Cada produto mostra nome, marca e linha; os campos públicos não incluem preço nem quantidade.
-- `logo.png`: identidade visual usada no cabeçalho e no ícone da página.
-- `Imagens/`: fotos de produto e imagens ilustrativas de categoria, padronizadas em 900 × 1125 pixels. Os cards usam fotos ilustrativas relacionadas ao tipo do produto; a imagem pode não ser exatamente a variante descrita no card. Todas mostram somente produtos ou objetos, sem pessoas ou animais.
+- `index.html`, `styles.css` e `app.js`: página da loja, visual rosa com alternância para modo escuro e busca/filtros do catálogo.
+- `catalogo.json`: 364 produtos únicos extraídos da planilha, sem preço nem quantidade de estoque.
+- `logo.png`: identidade visual no cabeçalho e no ícone da página.
+- `capa.png`: ilustração panorâmica usada no destaque da página.
+- `Imagens/`: fotos ilustrativas de produto, padronizadas em 900 × 1125 pixels. A interface exibe uma imagem por linha, e mostra os tipos de produto e suas variantes somente como texto.
+
+No catálogo, a hierarquia é **Marca → Linha → Tipo de produto → Variação**. Natura, Avon e Cool Gear têm seções próprias. As linhas podem ser abertas para consultar os produtos e variantes; a busca e o filtro por categoria encontram itens em todos os níveis.
 
 ## WhatsApp
 
@@ -17,11 +20,11 @@ O botão de contato está configurado para `84 9 9905-0467`. Para trocar o núme
 
 O repositório deste projeto é `Rafamixer28.github.io`. Para transferir e publicar os arquivos:
 
-1. Coloque os arquivos do site (`index.html`, `styles.css`, `app.js`, `catalogo.json`, `logo.png` e a pasta `Imagens`) na pasta principal do repositório. Preserve a estrutura de pastas.
+1. Coloque os arquivos do site (`index.html`, `styles.css`, `app.js`, `catalogo.json`, `logo.png`, `capa.png` e a pasta `Imagens`) na pasta principal do repositório. Preserve a estrutura de pastas.
 2. Abra o terminal dentro da pasta do projeto e execute:
 
    ```powershell
-   git add index.html styles.css app.js catalogo.json logo.png Imagens README.md
+   git add index.html styles.css app.js catalogo.json logo.png capa.png Imagens README.md
    git commit -m "Atualiza catálogo Rosany Boutique"
    git push origin main
    ```

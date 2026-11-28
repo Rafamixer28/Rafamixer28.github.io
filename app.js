@@ -26,7 +26,7 @@ document.querySelectorAll(".whatsapp-link").forEach((link) => {
   link.href = whatsappUrl(link.dataset.message || "Olá! Vim pelo site Rosany Boutique.");
 });
 
-const productGrid = document.querySelector("#productGrid");
+const catalogTree = document.querySelector("#productGrid");
 const catalogTools = document.querySelector("#catalogTools");
 const searchInput = document.querySelector("#searchInput");
 const categoryFilter = document.querySelector("#categoryFilter");
@@ -38,6 +38,18 @@ const fallbackImages = {
   "casa e cozinha": "./Imagens/casa.jpg",
   "garrafas e acessorios": "./Imagens/garrafas.jpg"
 };
+const lineImageOverrides = {
+  "natura|tododia": "./Imagens/creme-corporal.jpg",
+  "natura|kriska": "./Imagens/kriska.jpg",
+  "natura|faces": "./Imagens/faces.jpg",
+  "natura|seve": "./Imagens/seve.jpg",
+  "natura|kaiak": "./Imagens/colonia-kaiak.jpg",
+  "natura|lumina": "./Imagens/cabelos.jpg",
+  "avon|color trend": "./Imagens/color-trend.jpg",
+  "avon|power stay": "./Imagens/maquiagem.jpg",
+  "cool gear|garrafa de hidratacao": "./Imagens/garrafas.jpg"
+};
+const brandOrder = ["natura", "avon", "cool gear"];
 let products = [];
 
 function normalize(value) {
@@ -55,72 +67,126 @@ function categoryImage(category) {
   return fallbackImages[normalize(category)] || "./Imagens/perfumaria.jpg";
 }
 
-function showMessage(title, body, showContact = false) {
-  productGrid.replaceChildren();
+function showMessage(title, body) {
+  catalogTree.replaceChildren();
   const card = makeElement("div", "catalog-message");
   card.append(makeElement("h3", "", title));
   card.append(makeElement("p", "", body));
-  if (showContact) {
-    const contact = makeElement("a", "button button-primary", "Consultar pelo WhatsApp");
-    contact.href = whatsappUrl("Olá! Gostaria de conhecer os produtos da Rosany Boutique.");
-    card.append(contact);
-  }
-  productGrid.append(card);
-  productGrid.setAttribute("aria-busy", "false");
+  catalogTree.append(card);
+  catalogTree.setAttribute("aria-busy", "false");
 }
 
-function makeProductCard(product) {
-  const card = makeElement("article", "product-card");
-  const imageWrap = makeElement("div", "product-image");
+function lineImage(brand, line) {
+  const override = lineImageOverrides[`${normalize(brand)}|${normalize(line)}`];
+  if (override) return override;
+
+  const imageCounts = new Map();
+  products.filter((item) => normalize(item.marca) === normalize(brand) && normalize(item.linha) === normalize(line)).forEach((item) => {
+    const image = item.imagem || categoryImage(item.categoria);
+    imageCounts.set(image, (imageCounts.get(image) || 0) + 1);
+  });
+  return [...imageCounts.entries()].sort((a, b) => b[1] - a[1])[0]?.[0] || "./Imagens/perfumaria.jpg";
+}
+
+function appendVariantList(group, items) {
+  const list = makeElement("ul", "variant-list");
+  const sorted = [...items].sort((a, b) => (a.variacao || "").localeCompare(b.variacao || "", "pt-BR") || (a.detalhe || "").localeCompare(b.detalhe || "", "pt-BR"));
+
+  sorted.forEach((item) => {
+    const row = makeElement("li", "variant-row");
+    row.append(makeElement("span", "variant-name", item.variacao || item.produto));
+    if (item.detalhe) row.append(makeElement("span", "variant-detail", item.detalhe));
+    list.append(row);
+  });
+
+  group.append(list);
+}
+
+function makeLineCard(brand, lineName, types, autoOpen) {
+  const card = document.createElement("details");
+  card.className = "line-card";
+  card.open = autoOpen;
+
+  const items = [...types.values()].flatMap((type) => type.items);
+  const summary = document.createElement("summary");
   const image = document.createElement("img");
-  image.src = product.imagem || categoryImage(product.categoria);
-  image.alt = product.imagemAlt || `Imagem ilustrativa de ${product.categoria || "produto"}`;
+  image.className = "line-image";
+  image.src = lineImage(brand, lineName);
+  image.alt = `Imagem ilustrativa da linha ${lineName}`;
   image.loading = "lazy";
   image.addEventListener("error", () => {
-    image.src = categoryImage(product.categoria);
+    image.src = categoryImage(items[0]?.categoria);
     image.onerror = null;
   });
-  imageWrap.append(image);
 
-  const body = makeElement("div", "product-body");
-  if (product.categoria) body.append(makeElement("span", "product-category", product.categoria));
-  const title = [product.produto, product.variacao].filter(Boolean).join(" — ");
-  body.append(makeElement("h3", "product-title", title || "Produto"));
+  const heading = makeElement("span", "line-heading");
+  heading.append(makeElement("span", "line-label", "Linha"));
+  heading.append(makeElement("h4", "line-name", lineName));
+  heading.append(makeElement("span", "line-open-label", "Ver produtos e variações"));
+  summary.append(image, heading, makeElement("span", "line-chevron", "⌄"));
+  card.append(summary);
 
-  const brand = makeElement("p", "product-meta");
-  brand.append(makeElement("span", "", "Marca"), makeElement("strong", "", product.marca || "Consulte"));
-  body.append(brand);
-  const line = makeElement("p", "product-meta");
-  line.append(makeElement("span", "", "Linha"), makeElement("strong", "", product.linha || "Consulte"));
-  body.append(line);
-
-  if (product.detalhe) body.append(makeElement("p", "product-detail", product.detalhe));
-
-  const inquiry = makeElement("a", "button button-primary", "Consultar este produto");
-  inquiry.href = whatsappUrl(`Olá! Tenho interesse em ${product.produto || "um produto"}${product.variacao ? ` (${product.variacao})` : ""}, da marca ${product.marca || ""}, linha ${product.linha || ""}.`);
-  inquiry.target = "_blank";
-  inquiry.rel = "noopener noreferrer";
-  body.append(inquiry);
-  card.append(imageWrap, body);
+  const content = makeElement("div", "line-content");
+  const sortedTypes = [...types.values()].sort((a, b) => a.name.localeCompare(b.name, "pt-BR"));
+  sortedTypes.forEach((type) => {
+    const typeGroup = makeElement("section", "type-group");
+    typeGroup.append(makeElement("h5", "type-name", type.name));
+    appendVariantList(typeGroup, type.items);
+    content.append(typeGroup);
+  });
+  card.append(content);
   return card;
 }
 
-function renderProducts() {
+function groupProducts(items) {
+  const brands = new Map();
+  items.forEach((item) => {
+    const brandKey = normalize(item.marca);
+    if (!brands.has(brandKey)) brands.set(brandKey, { name: item.marca, lines: new Map() });
+    const brand = brands.get(brandKey);
+    const lineKey = normalize(item.linha);
+    if (!brand.lines.has(lineKey)) brand.lines.set(lineKey, { name: item.linha, types: new Map() });
+    const line = brand.lines.get(lineKey);
+    const typeKey = normalize(item.produto);
+    if (!line.types.has(typeKey)) line.types.set(typeKey, { name: item.produto, items: [] });
+    line.types.get(typeKey).items.push(item);
+  });
+  return [...brands.values()];
+}
+
+function renderCatalog() {
   const query = normalize(searchInput.value);
   const selectedCategory = normalize(categoryFilter.value);
   const filtered = products.filter((product) => {
-    const text = normalize([product.produto, product.marca, product.linha, product.variacao, product.detalhe, product.categoria].join(" "));
-    return (!query || text.includes(query)) && (!selectedCategory || normalize(product.categoria) === selectedCategory);
+    const searchableText = normalize([product.marca, product.linha, product.produto, product.variacao, product.detalhe, product.categoria].join(" "));
+    const matchesQuery = !query || searchableText.includes(query);
+    const matchesCategory = !selectedCategory || normalize(product.categoria) === selectedCategory;
+    return matchesQuery && matchesCategory;
   });
 
-  productGrid.replaceChildren();
+  catalogTree.replaceChildren();
   if (!filtered.length) {
-    showMessage("Nenhum produto encontrado", "Tente outro termo ou selecione outra categoria.");
+    showMessage("Nenhum produto encontrado", "Tente outro termo ou escolha outra categoria.");
     return;
   }
 
-  filtered.forEach((product) => productGrid.append(makeProductCard(product)));
-  productGrid.setAttribute("aria-busy", "false");
+  const sortedBrands = groupProducts(filtered).sort((a, b) => {
+    const indexA = brandOrder.indexOf(normalize(a.name));
+    const indexB = brandOrder.indexOf(normalize(b.name));
+    return (indexA < 0 ? 99 : indexA) - (indexB < 0 ? 99 : indexB) || a.name.localeCompare(b.name, "pt-BR");
+  });
+
+  sortedBrands.forEach((brand) => {
+    const brandSection = makeElement("section", "brand-section");
+    brandSection.append(makeElement("h3", "brand-title", brand.name));
+    const lineGrid = makeElement("div", "line-grid");
+    [...brand.lines.values()].sort((a, b) => a.name.localeCompare(b.name, "pt-BR")).forEach((line) => {
+      lineGrid.append(makeLineCard(brand.name, line.name, line.types, Boolean(query || selectedCategory)));
+    });
+    brandSection.append(lineGrid);
+    catalogTree.append(brandSection);
+  });
+  catalogTree.setAttribute("aria-busy", "false");
 }
 
 async function loadCatalog() {
@@ -129,14 +195,14 @@ async function loadCatalog() {
     if (!response.ok) throw new Error("Não foi possível carregar o catálogo.");
     const data = await response.json();
     if (!Array.isArray(data)) throw new Error("O formato do catálogo está incorreto.");
-    products = data.filter((item) => item && typeof item === "object" && item.produto);
+    products = data.filter((item) => item && typeof item === "object" && item.produto && item.marca && item.linha);
 
     const categories = [...new Set(products.map((item) => item.categoria).filter(Boolean))].sort((a, b) => a.localeCompare(b, "pt-BR"));
     categories.forEach((category) => categoryFilter.add(new Option(category, category)));
     catalogTools.hidden = false;
-    searchInput.addEventListener("input", renderProducts);
-    categoryFilter.addEventListener("change", renderProducts);
-    renderProducts();
+    searchInput.addEventListener("input", renderCatalog);
+    categoryFilter.addEventListener("change", renderCatalog);
+    renderCatalog();
   } catch (error) {
     showMessage("Não foi possível abrir o catálogo", "Atualize a página ou tente novamente mais tarde.");
     console.error(error);
