@@ -4,13 +4,15 @@ Catálogo estático em português, pronto para o GitHub Pages. A cliente consult
 
 ## Conteúdo
 
-- `index.html`, `styles.css` e `app.js`: página da loja, visual rosa com alternância para modo escuro e busca/filtros do catálogo.
+- `index.html`, `styles.css` e `app.js`: página da loja, visual rosa com alternância para modo escuro, busca/filtros e navegação compatível com toque.
 - `catalogo.json`: 364 produtos únicos extraídos da planilha, sem preço nem quantidade de estoque.
 - `logo.png`: identidade visual no cabeçalho e no ícone da página.
-- `capa.png`: ilustração panorâmica usada no destaque da página.
-- `Imagens/`: fotos ilustrativas de produto, padronizadas em 900 × 1125 pixels. A interface exibe uma imagem por linha, e mostra os tipos de produto e suas variantes somente como texto.
+- `capa.png`: imagem de fundo da área de destaque, abaixo do cabeçalho; recebe uma camada clara ou escura conforme o tema.
+- `pix.png`: QR Code no cabeçalho. Toque/clique ou clique com o botão direito para ampliá-lo; o link “Meu Pix” abre o endereço de pagamento.
+- `Imagens/`: fotos e ilustrações verticais para as linhas. Cada linha tem uma imagem exclusiva; tipos de produto e variantes são exibidos somente como texto.
+- `scripts/gerar_ilustracoes_linha.py`: recria as ilustrações SVG exclusivas das linhas sem foto específica.
 
-No catálogo, a hierarquia é **Marca → Linha → Tipo de produto → Variação**. Natura, Avon e Cool Gear têm seções próprias. As linhas podem ser abertas para consultar os produtos e variantes; a busca e o filtro por categoria encontram itens em todos os níveis.
+No catálogo, a hierarquia é **Marca → Linha → Tipo de produto → Variação**. Natura, Avon e Cool Gear têm seções próprias. As linhas podem ser abertas para consultar os produtos e variantes; a busca e o filtro por categoria encontram itens em todos os níveis. Cada uma das 92 combinações de marca/linha tem um arquivo de imagem próprio; as linhas sem foto específica usam ilustrações de produtos diferentes, sem pessoas ou animais.
 
 ## WhatsApp
 
@@ -20,11 +22,11 @@ O botão de contato está configurado para `84 9 9905-0467`. Para trocar o núme
 
 O repositório deste projeto é `Rafamixer28.github.io`. Para transferir e publicar os arquivos:
 
-1. Coloque os arquivos do site (`index.html`, `styles.css`, `app.js`, `catalogo.json`, `logo.png`, `capa.png` e a pasta `Imagens`) na pasta principal do repositório. Preserve a estrutura de pastas.
+1. Coloque os arquivos do site (`index.html`, `styles.css`, `app.js`, `catalogo.json`, `logo.png`, `capa.png`, `pix.png`, `scripts` e `Imagens`) na pasta principal do repositório. Preserve a estrutura de pastas.
 2. Abra o terminal dentro da pasta do projeto e execute:
 
    ```powershell
-   git add index.html styles.css app.js catalogo.json logo.png capa.png Imagens README.md
+   git add index.html styles.css app.js catalogo.json logo.png capa.png pix.png scripts Imagens README.md
    git commit -m "Atualiza catálogo Rosany Boutique"
    git push origin main
    ```

@@ -1,6 +1,6 @@
 # Imagens do catálogo
 
-As fotos foram obtidas na internet e redimensionadas para 900 × 1125 pixels. O site mostra uma imagem por linha, sem imagens repetidas nos tipos de produto ou variantes. Quando não há foto específica da linha, a imagem é uma referência visual do tipo de produto.
+As fotos foram obtidas na internet e redimensionadas para 900 × 1125 pixels. O site mostra uma imagem exclusiva por linha, sem repetir imagens nos tipos de produto ou variantes. Algumas linhas usam ilustrações vetoriais próprias de produto, em `linhas/`, quando não há foto adequada da linha.
 
 | Arquivo | Produto ou linha de referência | Fonte |
 | --- | --- | --- |
@@ -19,4 +19,4 @@ As fotos foram obtidas na internet e redimensionadas para 900 × 1125 pixels. O 
 | `skincare.jpg` | Protetor solar Chronos | [Natura](https://www.natura.com.br/p/protetor-clareador-fps-70-chronos-derma-50-ml/NATBRA-69049) |
 | `acessorios.jpg` | Bolsa térmica Flow | [Avon](https://www.avon.com.br/p/bolsa-termica-flow/AVNBRA-236825) |
 
-Todas as fotos desta pasta mostram produtos ou objetos, sem pessoas ou animais. A ilustração panorâmica `capa.png`, no diretório principal, é a arte de capa escolhida para o destaque do site.
+Todas as fotos desta pasta mostram produtos ou objetos, sem pessoas ou animais. As ilustrações em `linhas/` também representam somente embalagens/produtos. A ilustração panorâmica `capa.png`, no diretório principal, é a arte de capa escolhida para o destaque do site.

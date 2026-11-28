@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="1125" viewBox="0 0 900 1125" role="img" aria-labelledby="title desc">
+<title id="title">Ilustração de Advance Techniques, Avon</title>
+<desc id="desc">Embalagem ilustrada de produto em paleta exclusiva para a linha Advance Techniques.</desc>
+<defs>
+  <linearGradient id="background" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#f6f4ee"/><stop offset="1" stop-color="#fffdfc"/></linearGradient>
+  <linearGradient id="package" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fff"/><stop offset="1" stop-color="#f6f4ee"/></linearGradient>
+  <filter id="shadow" x="-25%" y="-25%" width="150%" height="160%"><feDropShadow dx="0" dy="22" stdDeviation="18" flood-color="#484128" flood-opacity=".16"/></filter>
+</defs>
+<rect width="900" height="1125" fill="url(#background)"/>
+<circle cx="689" cy="190" r="250" fill="#dfbf49" opacity=".12"/>
+<circle cx="211" cy="870" r="310" fill="#dfbf49" opacity=".09"/>
+<path d="M0 802 Q225 720 450 802 T900 802 V1125 H0Z" fill="#dfbf49" opacity=".08"/>
+<g filter="url(#shadow)"><g transform="translate(0 8)">
+  <path d="M382 290 Q382 251 421 251 H479 Q518 251 518 290 V342 H545 Q573 342 573 372 V738 Q573 776 535 776 H365 Q327 776 327 738 V372 Q327 342 355 342 H382 Z" fill="#fff" stroke="#484128" stroke-width="12"/>
+  <rect x="350" y="464" width="200" height="146" rx="18" fill="#dfbf49"/>
+  <rect x="378" y="509" width="144" height="55" rx="10" fill="#fff" opacity=".9"/>
+</g></g>
+<rect x="242" y="866" width="416" height="8" rx="4" fill="#dfbf49" opacity=".4"/>
+<text x="450" y="941" text-anchor="middle" font-family="Arial, sans-serif" font-size="43" font-weight="700" fill="#484128">Advance Techniques</text>
+<text x="450" y="1070" text-anchor="middle" font-family="Arial, sans-serif" font-size="25" font-weight="600" letter-spacing="4" fill="#484128" opacity=".72">AVON</text>
+</svg>

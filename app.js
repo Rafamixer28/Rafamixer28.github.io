@@ -1,6 +1,7 @@
 const themeToggle = document.querySelector("#themeToggle");
 const root = document.documentElement;
 const savedTheme = window.localStorage.getItem("rosany-theme");
+const themeColor = document.querySelector('meta[name="theme-color"]');
 
 if (savedTheme === "dark") root.dataset.theme = "dark";
 
@@ -8,6 +9,7 @@ function updateThemeButton() {
   const dark = root.dataset.theme === "dark";
   themeToggle.setAttribute("aria-pressed", String(dark));
   themeToggle.setAttribute("aria-label", dark ? "Ativar modo claro" : "Ativar modo escuro");
+  themeColor.content = dark ? "#1d171b" : "#fff7fa";
 }
 
 themeToggle.addEventListener("click", () => {
@@ -26,18 +28,31 @@ document.querySelectorAll(".whatsapp-link").forEach((link) => {
   link.href = whatsappUrl(link.dataset.message || "Olá! Vim pelo site Rosany Boutique.");
 });
 
+const pixQrTrigger = document.querySelector("#pixQrTrigger");
+const pixDialog = document.querySelector("#pixDialog");
+const pixDialogClose = document.querySelector("#pixDialogClose");
+
+function openPixDialog() {
+  if (!pixDialog.open) {
+    pixDialog.showModal();
+    pixDialogClose.focus({ preventScroll: true });
+  }
+}
+
+pixQrTrigger.addEventListener("click", openPixDialog);
+pixQrTrigger.addEventListener("contextmenu", (event) => {
+  event.preventDefault();
+  openPixDialog();
+});
+pixDialogClose.addEventListener("click", () => pixDialog.close());
+pixDialog.addEventListener("click", (event) => {
+  if (event.target === pixDialog) pixDialog.close();
+});
+
 const catalogTree = document.querySelector("#productGrid");
 const catalogTools = document.querySelector("#catalogTools");
 const searchInput = document.querySelector("#searchInput");
 const categoryFilter = document.querySelector("#categoryFilter");
-const fallbackImages = {
-  "perfumaria": "./Imagens/perfumaria.jpg",
-  "cuidados pessoais": "./Imagens/creme-corporal.jpg",
-  "maquiagem": "./Imagens/maquiagem.jpg",
-  "cabelos": "./Imagens/cabelos.jpg",
-  "casa e cozinha": "./Imagens/casa.jpg",
-  "garrafas e acessorios": "./Imagens/garrafas.jpg"
-};
 const lineImageOverrides = {
   "natura|tododia": "./Imagens/creme-corporal.jpg",
   "natura|kriska": "./Imagens/kriska.jpg",
@@ -63,8 +78,8 @@ function makeElement(tag, className, text) {
   return element;
 }
 
-function categoryImage(category) {
-  return fallbackImages[normalize(category)] || "./Imagens/perfumaria.jpg";
+function lineSlug(value) {
+  return normalize(value).replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
 }
 
 function showMessage(title, body) {
@@ -78,14 +93,7 @@ function showMessage(title, body) {
 
 function lineImage(brand, line) {
   const override = lineImageOverrides[`${normalize(brand)}|${normalize(line)}`];
-  if (override) return override;
-
-  const imageCounts = new Map();
-  products.filter((item) => normalize(item.marca) === normalize(brand) && normalize(item.linha) === normalize(line)).forEach((item) => {
-    const image = item.imagem || categoryImage(item.categoria);
-    imageCounts.set(image, (imageCounts.get(image) || 0) + 1);
-  });
-  return [...imageCounts.entries()].sort((a, b) => b[1] - a[1])[0]?.[0] || "./Imagens/perfumaria.jpg";
+  return override || `./Imagens/linhas/${lineSlug(brand)}-${lineSlug(line)}.svg`;
 }
 
 function appendVariantList(group, items) {
@@ -107,7 +115,6 @@ function makeLineCard(brand, lineName, types, autoOpen) {
   card.className = "line-card";
   card.open = autoOpen;
 
-  const items = [...types.values()].flatMap((type) => type.items);
   const summary = document.createElement("summary");
   const image = document.createElement("img");
   image.className = "line-image";
@@ -115,7 +122,7 @@ function makeLineCard(brand, lineName, types, autoOpen) {
   image.alt = `Imagem ilustrativa da linha ${lineName}`;
   image.loading = "lazy";
   image.addEventListener("error", () => {
-    image.src = categoryImage(items[0]?.categoria);
+    image.hidden = true;
     image.onerror = null;
   });
 

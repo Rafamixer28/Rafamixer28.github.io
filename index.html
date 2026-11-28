@@ -2,7 +2,7 @@
 <html lang="pt-BR">
   <head>
     <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
     <meta name="theme-color" content="#fff7fa">
     <meta name="description" content="Conheça os produtos da Rosany Boutique e combine seu pedido diretamente pelo WhatsApp.">
     <title>Rosany Boutique</title>
@@ -33,22 +33,24 @@
             <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 11.8a8.4 8.4 0 0 1-12.4 7.4l-4.1 1.1 1.1-4A8.4 8.4 0 1 1 20.5 11.8Z"/><path d="M9 8.2c.2-.4.4-.4.7-.4h.4c.2 0 .3.1.4.4l.6 1.5c.1.2 0 .4-.1.6l-.5.6c-.1.1-.2.3 0 .5.3.5.8 1.1 1.4 1.5.5.4 1 .7 1.5.8.2.1.4 0 .5-.2l.6-.7c.2-.2.3-.2.6-.1l1.4.7c.2.1.3.2.3.4 0 .3-.2 1.2-.7 1.6-.5.4-1.1.6-1.8.5-.5-.1-1.2-.3-2.1-.7-1-.5-1.9-1.3-2.7-2.1-.7-.8-1.3-1.8-1.5-2.5-.2-.7 0-1.4.3-1.9.2-.3.5-.5.7-.5Z"/></svg>
             Meu WhatsApp
           </a>
+          <button class="pix-qr-trigger" id="pixQrTrigger" type="button" aria-label="Ampliar QR Code do Pix" aria-haspopup="dialog" title="Toque ou clique com o botão direito para ampliar o QR Code do Pix">
+            <img src="./pix.png" alt="" draggable="false">
+            <span>Pix</span>
+          </button>
         </div>
       </div>
     </header>
 
     <main id="conteudo">
-      <section class="hero page-width" id="inicio" aria-labelledby="hero-title">
-        <div class="hero-copy">
-          <p class="eyebrow"><span class="eyebrow-dot"></span> Rosany Boutique</p>
-          <h1 id="hero-title">Um carinho a mais na sua rotina.</h1>
-          <p class="hero-description">Encontre fragrâncias, cuidados e pequenos presentes escolhidos com carinho. Você consulta e combina seu pedido diretamente comigo WhatsApp.</p>
-          <div class="hero-actions">
-            <a class="button button-primary" href="#catalogo">Explorar catálogo <span aria-hidden="true">↗</span></a>
+      <section class="hero-backdrop" aria-labelledby="hero-title">
+        <div class="hero page-width" id="inicio">
+          <div class="hero-copy">
+            <h1 id="hero-title">Um carinho a mais na sua rotina.</h1>
+            <p class="hero-description">Encontre fragrâncias, cuidados e pequenos presentes escolhidos com carinho. Você consulta e combina seu pedido diretamente comigo no WhatsApp.</p>
+            <div class="hero-actions">
+              <a class="button button-primary" href="#catalogo">Explorar catálogo <span aria-hidden="true">↗</span></a>
+            </div>
           </div>
-        </div>
-        <div class="hero-art">
-          <img src="./capa.png" alt="Ilustração de produtos de beleza, maquiagem, cuidados pessoais, acessórios e itens para casa" fetchpriority="high">
         </div>
       </section>
 
@@ -56,7 +58,6 @@
         <div class="page-width">
           <div class="section-heading catalog-heading">
             <div>
-              <p class="eyebrow">Produtos para você</p>
               <h2 id="catalog-title">Catálogo</h2>
               <p class="catalog-intro">Use a busca ou filtre por categoria para encontrar o que procura.</p>
             </div>
@@ -79,5 +80,15 @@
         </div>
       </section>
     </main>
+
+    <dialog class="pix-dialog" id="pixDialog" aria-label="QR Code do Pix ampliado">
+      <div class="pix-dialog-shell">
+        <button class="pix-dialog-close" id="pixDialogClose" type="button" aria-label="Fechar QR Code">×</button>
+        <div class="pix-dialog-qr-wrap">
+          <img src="./pix.png" alt="QR Code para pagamento pelo Pix" class="pix-dialog-qr" draggable="false">
+        </div>
+        <a class="pix-dialog-link" href="https://pagamentospix.apps.bb.com.br/fallback#/cm49eyJvcHIiOiJQSVhRUkMiLCJpZCI6ImY1MjM4N2Q3LWY3YWItNDAwMi05YmJhLWQzMDNkM2UxOGU4NSJ9" target="_blank" rel="noopener noreferrer">Meu Pix</a>
+      </div>
+    </dialog>
   </body>
 </html>
