@@ -8,7 +8,7 @@ Catálogo estático em português, pronto para o GitHub Pages. A cliente consult
 - `catalogo.json`: 364 produtos únicos extraídos da planilha, sem preço nem quantidade de estoque.
 - `logo.png`: identidade visual no cabeçalho e no ícone da página.
 - `capa.png`: imagem de fundo da área de destaque, abaixo do cabeçalho; recebe uma camada clara ou escura conforme o tema.
-- `pix.png`: QR Code no cabeçalho. Toque/clique ou clique com o botão direito para ampliá-lo; o link “Meu Pix” abre o endereço de pagamento.
+- `pix.png`: QR Code no cabeçalho. Toque/clique ou clique com o botão direito para ampliá-lo; o link “Meu Pix” abre `https://linkspix.app/rosany`.
 - `Imagens/`: fotos e ilustrações verticais para as linhas. Cada linha tem uma imagem exclusiva; tipos de produto e variantes são exibidos somente como texto.
 - `scripts/gerar_ilustracoes_linha.py`: recria as ilustrações SVG exclusivas das linhas sem foto específica.
 

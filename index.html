@@ -6,7 +6,7 @@
     <meta name="theme-color" content="#fff7fa">
     <meta name="description" content="Conheça os produtos da Rosany Boutique e combine seu pedido diretamente pelo WhatsApp.">
     <title>Rosany Boutique</title>
-    <link rel="icon" href="./logo.png" type="image/png">
+    <link rel="icon" href="./logo.png?v=2" type="image/png">
     <link rel="stylesheet" href="./styles.css">
     <script src="./app.js" defer></script>
   </head>
@@ -16,12 +16,8 @@
     <header class="site-header">
       <div class="header-inner">
         <a class="brand" href="#inicio" aria-label="Rosany Boutique — início">
-          <img src="./logo.png" alt="Rosany Boutique">
+          <img src="./logo.png?v=2" alt="Rosany Boutique">
         </a>
-
-        <nav class="main-nav" aria-label="Navegação principal">
-          <a href="#catalogo">Catálogo</a>
-        </nav>
 
         <div class="header-actions">
           <button class="theme-toggle" id="themeToggle" type="button" aria-label="Ativar modo escuro" aria-pressed="false">
@@ -29,12 +25,12 @@
             <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"/></svg>
             <span class="theme-label">Modo escuro</span>
           </button>
-          <a class="button button-small button-primary whatsapp-link" data-message="Olá! Vim pelo site Rosany Boutique e gostaria de conhecer os produtos." href="https://wa.me/5584999050467">
+          <a class="button button-small button-primary whatsapp-link" aria-label="Meu WhatsApp" data-message="Olá! Vim pelo site Rosany Boutique e gostaria de conhecer os produtos." href="https://wa.me/5584999050467">
             <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 11.8a8.4 8.4 0 0 1-12.4 7.4l-4.1 1.1 1.1-4A8.4 8.4 0 1 1 20.5 11.8Z"/><path d="M9 8.2c.2-.4.4-.4.7-.4h.4c.2 0 .3.1.4.4l.6 1.5c.1.2 0 .4-.1.6l-.5.6c-.1.1-.2.3 0 .5.3.5.8 1.1 1.4 1.5.5.4 1 .7 1.5.8.2.1.4 0 .5-.2l.6-.7c.2-.2.3-.2.6-.1l1.4.7c.2.1.3.2.3.4 0 .3-.2 1.2-.7 1.6-.5.4-1.1.6-1.8.5-.5-.1-1.2-.3-2.1-.7-1-.5-1.9-1.3-2.7-2.1-.7-.8-1.3-1.8-1.5-2.5-.2-.7 0-1.4.3-1.9.2-.3.5-.5.7-.5Z"/></svg>
-            Meu WhatsApp
+            <span class="whatsapp-label">Meu WhatsApp</span>
           </a>
           <button class="pix-qr-trigger" id="pixQrTrigger" type="button" aria-label="Ampliar QR Code do Pix" aria-haspopup="dialog" title="Toque ou clique com o botão direito para ampliar o QR Code do Pix">
-            <img src="./pix.png" alt="" draggable="false">
+            <img src="./pix.png?v=2" alt="" draggable="false">
             <span>Pix</span>
           </button>
         </div>
@@ -85,9 +81,9 @@
       <div class="pix-dialog-shell">
         <button class="pix-dialog-close" id="pixDialogClose" type="button" aria-label="Fechar QR Code">×</button>
         <div class="pix-dialog-qr-wrap">
-          <img src="./pix.png" alt="QR Code para pagamento pelo Pix" class="pix-dialog-qr" draggable="false">
+          <img src="./pix.png?v=2" alt="QR Code para pagamento pelo Pix" class="pix-dialog-qr" draggable="false">
         </div>
-        <a class="pix-dialog-link" href="https://pagamentospix.apps.bb.com.br/fallback#/cm49eyJvcHIiOiJQSVhRUkMiLCJpZCI6ImY1MjM4N2Q3LWY3YWItNDAwMi05YmJhLWQzMDNkM2UxOGU4NSJ9" target="_blank" rel="noopener noreferrer">Meu Pix</a>
+        <a class="pix-dialog-link" href="https://linkspix.app/rosany" target="_blank" rel="noopener noreferrer">Meu Pix</a>
       </div>
     </dialog>
   </body>
