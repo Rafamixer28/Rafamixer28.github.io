@@ -1,0 +1,3642 @@
+[
+  {
+    "marca": "Natura",
+    "produto": "Body Splash",
+    "linha": "Tododia",
+    "variacao": "Algodão",
+    "detalhe": "",
+    "categoria": "Perfumaria",
+    "imagem": "./Imagens/perfumaria.jpg",
+    "imagemAlt": "Imagem ilustrativa de produto da categoria Perfumaria"
+  },
+  {
+    "marca": "Natura",
+    "produto": "Body Splash",
+    "linha": "Tododia",
+    "variacao": "Chá de Camomila e Lavanda",
+    "detalhe": "Todanoite",
+    "categoria": "Perfumaria",
+    "imagem": "./Imagens/perfumaria.jpg",
+    "imagemAlt": "Imagem ilustrativa de produto da categoria Perfumaria"
+  },
+  {
+    "marca": "Natura",
+    "produto": "Body Splash",
+    "linha": "Tododia",
+    "variacao": "Noz Pecã e Cacau",
+    "detalhe": "",
+    "categoria": "Perfumaria",
+    "imagem": "./Imagens/perfumaria.jpg",
+    "imagemAlt": "Imagem ilustrativa de produto da categoria Perfumaria"
+  },
+  {
+    "marca": "Natura",
+    "produto": "Body Splash",
+    "linha": "Tododia",
+    "variacao": "Amora Vermelha e Jabuticaba",
+    "detalhe": "",
+    "categoria": "Perfumaria",
+    "imagem": "./Imagens/perfumaria.jpg",
+    "imagemAlt": "Imagem ilustrativa de produto da categoria Perfumaria"
+  },
+  {
+    "marca": "Natura",
+    "produto": "Body Splash",
+    "linha": "Tododia",
+    "variacao": "Cereja Negra e Praliné",
+    "detalhe": "",
+    "categoria": "Perfumaria",
+    "imagem": "./Imagens/perfumaria.jpg",
+    "imagemAlt": "Imagem ilustrativa de produto da categoria Perfumaria"
+  },
+  {
+    "marca": "Natura",
+    "produto": "Body Splash",
+    "linha": "Tododia",
+    "variacao": "Romã e Amêndoas Glaceadas",
+    "detalhe": "Edição Especial",
+    "categoria": "Perfumaria",
+    "imagem": "./Imagens/perfumaria.jpg",
+    "imagemAlt": "Imagem ilustrativa de produto da categoria Perfumaria"
+  },
+  {
+    "marca": "Natura",
+    "produto": "Body Splash",
+    "linha": "Tododia",
+    "variacao": "Amora e Flor de Pêssego",
+    "detalhe": "Noites de Verão",
+    "categoria": "Perfumaria",
+    "imagem": "./Imagens/perfumaria.jpg",
+    "imagemAlt": "Imagem ilustrativa de produto da categoria Perfumaria"
+  },
+  {
+    "marca": "Natura",
+    "produto": "Body Splash",
+    "linha": "Tododia",
+    "variacao": "Acerola e Hibisco",
+    "detalhe": "",
+    "categoria": "Perfumaria",
+    "imagem": "./Imagens/perfumaria.jpg",
+    "imagemAlt": "Imagem ilustrativa de produto da categoria Perfumaria"
+  },
+  {
+    "marca": "Natura",
+    "produto": "Body Splash",
+    "linha": "Tododia",
+    "variacao": "Cereja e Avelã",
+    "detalhe": "",
+    "categoria": "Perfumaria",
+    "imagem": "./Imagens/perfumaria.jpg",
+    "imagemAlt": "Imagem ilustrativa de produto da categoria Perfumaria"
+  },
+  {
+    "marca": "Natura",
+    "produto": "Body Splash",
+    "linha": "Tododia",
+    "variacao": "Manga Rosa e Água de Coco",
+    "detalhe": "",
+    "categoria": "Perfumaria",
+    "imagem": "./Imagens/perfumaria.jpg",
+    "imagemAlt": "Imagem ilustrativa de produto da categoria Perfumaria"
+  },
+  {
+    "marca": "Natura",
+    "produto": "Body Splash",
+    "linha": "Tododia",
+    "variacao": "Limão Siciliano e Flor de Gardênia",
+    "detalhe": "",
+    "categoria": "Perfumaria",
+    "imagem": "./Imagens/perfumaria.jpg",
+    "imagemAlt": "Imagem ilustrativa de produto da categoria Perfumaria"
+  },
+  {
+    "marca": "Natura",
+    "produto": "Body Splash",
+    "linha": "Tododia",
+    "variacao": "Flor de Pera e Melissa",
+    "detalhe": "",
+    "categoria": "Perfumaria",
+    "imagem": "./Imagens/perfumaria.jpg",
+    "imagemAlt": "Imagem ilustrativa de produto da categoria Perfumaria"
+  },
+  {
+    "marca": "Natura",
+    "produto": "Body Splash",
+    "linha": "Tododia",
+    "variacao": "Macadâmia",
+    "detalhe": "",
+    "categoria": "Perfumaria",
+    "imagem": "./Imagens/perfumaria.jpg",
+    "imagemAlt": "Imagem ilustrativa de produto da categoria Perfumaria"
+  },
+  {
+    "marca": "Natura",
+    "produto": "Creme Para o Corpo",
+    "linha": "Tododia",
+    "variacao": "Cereja e Avelã",
+    "detalhe": "",
+    "categoria": "Cuidados pessoais",
+    "imagem": "./Imagens/creme-corporal.jpg",
+    "imagemAlt": "Imagem ilustrativa de produto da categoria Cuidados pessoais"
+  },
+  {
+    "marca": "Natura",
+    "produto": "Creme Para o Corpo",
+    "linha": "Tododia",
+    "variacao": "Tâmara e Canela",
+    "detalhe": "",
+    "categoria": "Cuidados pessoais",
+    "imagem": "./Imagens/creme-corporal.jpg",
+    "imagemAlt": "Imagem ilustrativa de produto da categoria Cuidados pessoais"
+  },
+  {
+    "marca": "Natura",
+    "produto": "Creme Para o Corpo",
+    "linha": "Tododia",
+    "variacao": "Maçã Caramelada e Baunilha",
+    "detalhe": "Edição Especial",
+    "categoria": "Cuidados pessoais",
+    "imagem": "./Imagens/creme-corporal.jpg",
+    "imagemAlt": "Imagem ilustrativa de produto da categoria Cuidados pessoais"
+  },
+  {
+    "marca": "Natura",
+    "produto": "Creme Para o Corpo",
+    "linha": "Tododia",
+    "variacao": "Acerola e Hibisco",
+    "detalhe": "",
+    "categoria": "Cuidados pessoais",
+    "imagem": "./Imagens/creme-corporal.jpg",
+    "imagemAlt": "Imagem ilustrativa de produto da categoria Cuidados pessoais"
+  },
+  {
+    "marca": "Natura",
+    "produto": "Creme Para o Corpo",
+    "linha": "Tododia",
+    "variacao": "Ameixa e Flor de Baunilha",
+    "detalhe": "",
+    "categoria": "Cuidados pessoais",
+    "imagem": "./Imagens/creme-corporal.jpg",
+    "imagemAlt": "Imagem ilustrativa de produto da categoria Cuidados pessoais"
+  },
+  {
+    "marca": "Natura",
+    "produto": "Creme Para o Corpo",
+    "linha": "Tododia",
+    "variacao": "Amora e Flor de Pêssego",
+    "detalhe": "Noites de Verão",
+    "categoria": "Cuidados pessoais",
+    "imagem": "./Imagens/creme-corporal.jpg",
+    "imagemAlt": "Imagem ilustrativa de produto da categoria Cuidados pessoais"
+  },
+  {
+    "marca": "Natura",
+    "produto": "Creme Para o Corpo",
+    "linha": "Tododia",
+    "variacao": "Chá de Camomila e Lavanda",
+    "detalhe": "Todanoite",
+    "categoria": "Cuidados pessoais",
+    "imagem": "./Imagens/creme-corporal.jpg",
+    "imagemAlt": "Imagem ilustrativa de produto da categoria Cuidados pessoais"
+  },
+  {
+    "marca": "Natura",
+    "produto": "Creme Para o Corpo",
+    "linha": "Tododia",
+    "variacao": "Flor de Pera e Melissa",
+    "detalhe": "",
+    "categoria": "Cuidados pessoais",
+    "imagem": "./Imagens/creme-corporal.jpg",
+    "imagemAlt": "Imagem ilustrativa de produto da categoria Cuidados pessoais"
+  },
+  {
+    "marca": "Natura",
+    "produto": "Creme Para o Corpo",
+    "linha": "Tododia",
+    "variacao": "Manga Rosa e Água de Coco",
+    "detalhe": "",
+    "categoria": "Cuidados pessoais",
+    "imagem": "./Imagens/creme-corporal.jpg",
+    "imagemAlt": "Imagem ilustrativa de produto da categoria Cuidados pessoais"
+  },
+  {
+    "marca": "Natura",
+    "produto": "Creme Para o Corpo",
+    "linha": "Tododia",
+    "variacao": "Flor de Maçã",
+    "detalhe": "",
+    "categoria": "Cuidados pessoais",
+    "imagem": "./Imagens/creme-corporal.jpg",
+    "imagemAlt": "Imagem ilustrativa de produto da categoria Cuidados pessoais"
+  },
+  {
+    "marca": "Natura",
+    "produto": "Creme Para o Corpo",
+    "linha": "Tododia",
+    "variacao": "Limão Siciliano e Flor de Gardênia",
+    "detalhe": "",
+    "categoria": "Cuidados pessoais",
+    "imagem": "./Imagens/creme-corporal.jpg",
+    "imagemAlt": "Imagem ilustrativa de produto da categoria Cuidados pessoais"
+  },
+  {
+    "marca": "Natura",
+    "produto": "Creme Para o Corpo",
+    "linha": "Tododia",
+    "variacao": "Jambo Rosa e Flor de Caju",
+    "detalhe": "",
+    "categoria": "Cuidados pessoais",
+    "imagem": "./Imagens/creme-corporal.jpg",
+    "imagemAlt": "Imagem ilustrativa de produto da categoria Cuidados pessoais"
+  },
+  {
+    "marca": "Natura",
+    "produto": "Creme Para o Corpo",
+    "linha": "Tododia",
+    "variacao": "Macadâmia",
+    "detalhe": "",
+    "categoria": "Cuidados pessoais",
+    "imagem": "./Imagens/creme-corporal.jpg",
+    "imagemAlt": "Imagem ilustrativa de produto da categoria Cuidados pessoais"
+  },
+  {
+    "marca": "Natura",
+    "produto": "Creme Para o Corpo",
+    "linha": "Tododia",
+    "variacao": "Amora Vermelha e Jabuticaba",
+    "detalhe": "",
+    "categoria": "Cuidados pessoais",
+    "imagem": "./Imagens/creme-corporal.jpg",
+    "imagemAlt": "Imagem ilustrativa de produto da categoria Cuidados pessoais"
+  },
+  {
+    "marca": "Natura",
+    "produto": "Creme Calmante Para a Pele",
+    "linha": "Ekos",
+    "variacao": "Maracujá",
+    "detalhe": "Natureza dos Sonhos",
+    "categoria": "Cuidados pessoais",
+    "imagem": "./Imagens/creme-corporal.jpg",
+    "imagemAlt": "Imagem ilustrativa de produto da categoria Cuidados pessoais"
+  },
+  {
+    "marca": "Natura",
+    "produto": "Creme Para o Corpo",
+    "linha": "Tododia",
+    "variacao": "Ameixa e Flor de Baunilha",
+    "detalhe": "Refil",
+    "categoria": "Cuidados pessoais",
+    "imagem": "./Imagens/creme-corporal.jpg",
+    "imagemAlt": "Imagem ilustrativa de produto da categoria Cuidados pessoais"
+  },
+  {
+    "marca": "Natura",
+    "produto": "Creme Para o Corpo",
+    "linha": "Tododia",
+    "variacao": "Cereja e Avelã",
+    "detalhe": "Refil",
+    "categoria": "Cuidados pessoais",
+    "imagem": "./Imagens/creme-corporal.jpg",
+    "imagemAlt": "Imagem ilustrativa de produto da categoria Cuidados pessoais"
+  },
+  {
+    "marca": "Natura",
+    "produto": "Sabonete em Barra",
+    "linha": "Tododia",
+    "variacao": "Maçã Caramelada e Baunilha",
+    "detalhe": "Puro Vegetal",
+    "categoria": "Cuidados pessoais",
+    "imagem": "./Imagens/sabonetes.jpg",
+    "imagemAlt": "Imagem ilustrativa de produto da categoria Cuidados pessoais"
+  },
+  {
+    "marca": "Natura",
+    "produto": "Sabonete em Barra",
+    "linha": "Tododia",
+    "variacao": "Amora e Flor de Pêssego",
+    "detalhe": "Puro Vegetal",
+    "categoria": "Cuidados pessoais",
+    "imagem": "./Imagens/sabonetes.jpg",
+    "imagemAlt": "Imagem ilustrativa de produto da categoria Cuidados pessoais"
+  },
+  {
+    "marca": "Natura",
+    "produto": "Sabonete em Barra",
+    "linha": "Tododia",
+    "variacao": "Algodão",
+    "detalhe": "Puro Vegetal",
+    "categoria": "Cuidados pessoais",
+    "imagem": "./Imagens/sabonetes.jpg",
+    "imagemAlt": "Imagem ilustrativa de produto da categoria Cuidados pessoais"
+  },
+  {
+    "marca": "Natura",
+    "produto": "Sabonete em Barra",
+    "linha": "Tododia",
+    "variacao": "Chá de Camomila e Lavanda",
+    "detalhe": "Puro Vegetal",
+    "categoria": "Cuidados pessoais",
+    "imagem": "./Imagens/sabonetes.jpg",
+    "imagemAlt": "Imagem ilustrativa de produto da categoria Cuidados pessoais"
+  },
+  {
+    "marca": "Natura",
+    "produto": "Sabonete em Barra",
+    "linha": "Tododia",
+    "variacao": "Romã e Amêndoas Glaceadas",
+    "detalhe": "Puro Vegetal",
+    "categoria": "Cuidados pessoais",
+    "imagem": "./Imagens/sabonetes.jpg",
+    "imagemAlt": "Imagem ilustrativa de produto da categoria Cuidados pessoais"
+  },
+  {
+    "marca": "Natura",
+    "produto": "Sabonete em Barra",
+    "linha": "Tododia",
+    "variacao": "Cereja Negra e Praliné",
+    "detalhe": "Puro Vegetal",
+    "categoria": "Cuidados pessoais",
+    "imagem": "./Imagens/sabonetes.jpg",
+    "imagemAlt": "Imagem ilustrativa de produto da categoria Cuidados pessoais"
+  },
+  {
+    "marca": "Natura",
+    "produto": "Sabonete em Barra",
+    "linha": "Tododia",
+    "variacao": "Variado",
+    "detalhe": "Lembrei de Você (Presente)",
+    "categoria": "Cuidados pessoais",
+    "imagem": "./Imagens/sabonetes.jpg",
+    "imagemAlt": "Imagem ilustrativa de produto da categoria Cuidados pessoais"
+  },
+  {
+    "marca": "Natura",
+    "produto": "Sabonete em Barra",
+    "linha": "Tododia",
+    "variacao": "Acerola e Hibisco",
+    "detalhe": "Puro Vegetal",
+    "categoria": "Cuidados pessoais",
+    "imagem": "./Imagens/sabonetes.jpg",
+    "imagemAlt": "Imagem ilustrativa de produto da categoria Cuidados pessoais"
+  },
+  {
+    "marca": "Natura",
+    "produto": "Sabonete em Barra",
+    "linha": "Tododia",
+    "variacao": "Macadâmia",
+    "detalhe": "Puro Vegetal",
+    "categoria": "Cuidados pessoais",
+    "imagem": "./Imagens/sabonetes.jpg",
+    "imagemAlt": "Imagem ilustrativa de produto da categoria Cuidados pessoais"
+  },
+  {
+    "marca": "Natura",
+    "produto": "Sabonete em Barra",
+    "linha": "Tododia",
+    "variacao": "Tâmara e Canela",
+    "detalhe": "Puro Vegetal",
+    "categoria": "Cuidados pessoais",
+    "imagem": "./Imagens/sabonetes.jpg",
+    "imagemAlt": "Imagem ilustrativa de produto da categoria Cuidados pessoais"
+  },
+  {
+    "marca": "Natura",
+    "produto": "Sabonete em Barra",
+    "linha": "Tododia",
+    "variacao": "Romã e Flor de Amora",
+    "detalhe": "Puro Vegetal",
+    "categoria": "Cuidados pessoais",
+    "imagem": "./Imagens/sabonetes.jpg",
+    "imagemAlt": "Imagem ilustrativa de produto da categoria Cuidados pessoais"
+  },
+  {
+    "marca": "Natura",
+    "produto": "Sabonete em Barra",
+    "linha": "Tododia",
+    "variacao": "Noz Pecã e Cacau",
+    "detalhe": "Puro Vegetal",
+    "categoria": "Cuidados pessoais",
+    "imagem": "./Imagens/sabonetes.jpg",
+    "imagemAlt": "Imagem ilustrativa de produto da categoria Cuidados pessoais"
+  },
+  {
+    "marca": "Natura",
+    "produto": "Sabonete em Barra",
+    "linha": "Tododia",
+    "variacao": "Ameixa e Flor de Baunilha",
+    "detalhe": "Puro Vegetal",
+    "categoria": "Cuidados pessoais",
+    "imagem": "./Imagens/sabonetes.jpg",
+    "imagemAlt": "Imagem ilustrativa de produto da categoria Cuidados pessoais"
+  },
+  {
+    "marca": "Natura",
+    "produto": "Sabonete em Barra",
+    "linha": "Tododia",
+    "variacao": "Cereja e Avelã",
+    "detalhe": "Puro Vegetal",
+    "categoria": "Cuidados pessoais",
+    "imagem": "./Imagens/sabonetes.jpg",
+    "imagemAlt": "Imagem ilustrativa de produto da categoria Cuidados pessoais"
+  },
+  {
+    "marca": "Natura",
+    "produto": "Sabonete em Barra",
+    "linha": "Naturé",
+    "variacao": "Quadradinhos",
+    "detalhe": "",
+    "categoria": "Cuidados pessoais",
+    "imagem": "./Imagens/sabonetes.jpg",
+    "imagemAlt": "Imagem ilustrativa de produto da categoria Cuidados pessoais"
+  },
+  {
+    "marca": "Natura",
+    "produto": "Deo Corporal Desodorante",
+    "linha": "Kriska",
+    "variacao": "Jeans",
+    "detalhe": "",
+    "categoria": "Perfumaria",
+    "imagem": "./Imagens/perfumaria.jpg",
+    "imagemAlt": "Imagem ilustrativa de produto da categoria Perfumaria"
+  },
+  {
+    "marca": "Natura",
+    "produto": "Desodorante Colônia Feminino",
+    "linha": "Kriska",
+    "variacao": "Jeans",
+    "detalhe": "",
+    "categoria": "Perfumaria",
+    "imagem": "./Imagens/perfumaria.jpg",
+    "imagemAlt": "Imagem ilustrativa de produto da categoria Perfumaria"
+  },
+  {
+    "marca": "Natura",
+    "produto": "Desodorante Colônia Feminino",
+    "linha": "Kriska",
+    "variacao": "Drama",
+    "detalhe": "",
+    "categoria": "Perfumaria",
+    "imagem": "./Imagens/perfumaria.jpg",
+    "imagemAlt": "Imagem ilustrativa de produto da categoria Perfumaria"
+  },
+  {
+    "marca": "Natura",
+    "produto": "Desodorante Colônia Feminino",
+    "linha": "Kriska",
+    "variacao": "Delírio",
+    "detalhe": "",
+    "categoria": "Perfumaria",
+    "imagem": "./Imagens/perfumaria.jpg",
+    "imagemAlt": "Imagem ilustrativa de produto da categoria Perfumaria"
+  },
+  {
+    "marca": "Natura",
+    "produto": "Desodorante Colônia Feminino",
+    "linha": "Kriska",
+    "variacao": "Tradicional",
+    "detalhe": "",
+    "categoria": "Perfumaria",
+    "imagem": "./Imagens/perfumaria.jpg",
+    "imagemAlt": "Imagem ilustrativa de produto da categoria Perfumaria"
+  },
+  {
+    "marca": "Natura",
+    "produto": "Desodorante Colônia Feminino",
+    "linha": "Kriska",
+    "variacao": "Shock",
+    "detalhe": "",
+    "categoria": "Perfumaria",
+    "imagem": "./Imagens/perfumaria.jpg",
+    "imagemAlt": "Imagem ilustrativa de produto da categoria Perfumaria"
+  },
+  {
+    "marca": "Natura",
+    "produto": "Desodorante Colônia Feminino",
+    "linha": "Kriska",
+    "variacao": "Romance",
+    "detalhe": "",
+    "categoria": "Perfumaria",
+    "imagem": "./Imagens/perfumaria.jpg",
+    "imagemAlt": "Imagem ilustrativa de produto da categoria Perfumaria"
+  },
+  {
+    "marca": "Natura",
+    "produto": "Desodorante Colônia Feminino",
+    "linha": "Kriska",
+    "variacao": "Flores",
+    "detalhe": "",
+    "categoria": "Perfumaria",
+    "imagem": "./Imagens/perfumaria.jpg",
+    "imagemAlt": "Imagem ilustrativa de produto da categoria Perfumaria"
+  },
+  {
+    "marca": "Natura",
+    "produto": "Hidratante",
+    "linha": "Mamãe e Bebê",
+    "variacao": "Tradicional",
+    "detalhe": "Refil",
+    "categoria": "Cuidados pessoais",
+    "imagem": "./Imagens/creme-corporal.jpg",
+    "imagemAlt": "Imagem ilustrativa de produto da categoria Cuidados pessoais"
+  },
+  {
+    "marca": "Natura",
+    "produto": "Sabonete Líquido em Gel",
+    "linha": "Tododia",
+    "variacao": "Alecrim e Sálvia",
+    "detalhe": "Refil",
+    "categoria": "Cuidados pessoais",
+    "imagem": "./Imagens/sabonetes.jpg",
+    "imagemAlt": "Imagem ilustrativa de produto da categoria Cuidados pessoais"
+  },
+  {
+    "marca": "Natura",
+    "produto": "Creme Noturno Para o Corpo",
+    "linha": "Tododia",
+    "variacao": "Chá de Camomila e Lavanda",
+    "detalhe": "Refil\nTodanoite",
+    "categoria": "Cuidados pessoais",
+    "imagem": "./Imagens/creme-corporal.jpg",
+    "imagemAlt": "Imagem ilustrativa de produto da categoria Cuidados pessoais"
+  },
+  {
+    "marca": "Natura",
+    "produto": "Sabonete Líquido em Gel",
+    "linha": "Tododia",
+    "variacao": "Cereja e Avelã",
+    "detalhe": "Refil",
+    "categoria": "Cuidados pessoais",
+    "imagem": "./Imagens/sabonetes.jpg",
+    "imagemAlt": "Imagem ilustrativa de produto da categoria Cuidados pessoais"
+  },
+  {
+    "marca": "Natura",
+    "produto": "Sabonete Líquido Cremoso Para o Corpo",
+    "linha": "Tododia",
+    "variacao": "Macadâmia",
+    "detalhe": "Refil",
+    "categoria": "Cuidados pessoais",
+    "imagem": "./Imagens/sabonetes.jpg",
+    "imagemAlt": "Imagem ilustrativa de produto da categoria Cuidados pessoais"
+  },
+  {
+    "marca": "Natura",
+    "produto": "Shampoo Restruturante",
+    "linha": "Lumina",
+    "variacao": "Quimicamente Danificados",
+    "detalhe": "Refil",
+    "categoria": "Cabelos",
+    "imagem": "./Imagens/cabelos.jpg",
+    "imagemAlt": "Imagem ilustrativa de produto da categoria Cabelos"
+  },
+  {
+    "marca": "Natura",
+    "produto": "Condicionador Provitalidade",
+    "linha": "Lumina",
+    "variacao": "Quimicamente Danificados",
+    "detalhe": "Refil",
+    "categoria": "Cabelos",
+    "imagem": "./Imagens/cabelos.jpg",
+    "imagemAlt": "Imagem ilustrativa de produto da categoria Cabelos"
+  },
+  {
+    "marca": "Natura",
+    "produto": "Shampoo Restruturante",
+    "linha": "Lumina",
+    "variacao": "Quimicamente Danificados",
+    "detalhe": "",
+    "categoria": "Cabelos",
+    "imagem": "./Imagens/cabelos.jpg",
+    "imagemAlt": "Imagem ilustrativa de produto da categoria Cabelos"
+  },
+  {
+    "marca": "Natura",
+    "produto": "Condicionador Provitalidade",
+    "linha": "Lumina",
+    "variacao": "Quimicamente Danificados",
+    "detalhe": "",
+    "categoria": "Cabelos",
+    "imagem": "./Imagens/cabelos.jpg",
+    "imagemAlt": "Imagem ilustrativa de produto da categoria Cabelos"
+  },
+  {
+    "marca": "Natura",
+    "produto": "Shampoo",
+    "linha": "Lumina",
+    "variacao": "Matização e Restauração",
+    "detalhe": "",
+    "categoria": "Cabelos",
+    "imagem": "./Imagens/cabelos.jpg",
+    "imagemAlt": "Imagem ilustrativa de produto da categoria Cabelos"
+  },
+  {
+    "marca": "Natura",
+    "produto": "Máscara Antiquebra",
+    "linha": "Lumina",
+    "variacao": "Antiqueda e Crescimento",
+    "detalhe": "",
+    "categoria": "Cabelos",
+    "imagem": "./Imagens/cabelos.jpg",
+    "imagemAlt": "Imagem ilustrativa de produto da categoria Cabelos"
+  },
+  {
+    "marca": "Natura",
+    "produto": "Máscara Reparadora",
+    "linha": "Lumina",
+    "variacao": "Cabelos Secos",
+    "detalhe": "",
+    "categoria": "Cabelos",
+    "imagem": "./Imagens/cabelos.jpg",
+    "imagemAlt": "Imagem ilustrativa de produto da categoria Cabelos"
+  },
+  {
+    "marca": "Natura",
+    "produto": "Máscara Antiquebra",
+    "linha": "Lumina",
+    "variacao": "Antiqueda e Crescimento",
+    "detalhe": "Refil",
+    "categoria": "Cabelos",
+    "imagem": "./Imagens/cabelos.jpg",
+    "imagemAlt": "Imagem ilustrativa de produto da categoria Cabelos"
+  },
+  {
+    "marca": "Natura",
+    "produto": "Desodorante Hidratante Corporal",
+    "linha": "Sève",
+    "variacao": "Amêndoas e Flor de Ameixa",
+    "detalhe": "",
+    "categoria": "Cuidados pessoais",
+    "imagem": "./Imagens/creme-corporal.jpg",
+    "imagemAlt": "Imagem ilustrativa de produto da categoria Cuidados pessoais"
+  },
+  {
+    "marca": "Natura",
+    "produto": "Óleo Corporal",
+    "linha": "Sève",
+    "variacao": "Amêndoas e Cereja",
+    "detalhe": "",
+    "categoria": "Cuidados pessoais",
+    "imagem": "./Imagens/creme-corporal.jpg",
+    "imagemAlt": "Imagem ilustrativa de produto da categoria Cuidados pessoais"
+  },
+  {
+    "marca": "Natura",
+    "produto": "Óleo Corporal",
+    "linha": "Sève",
+    "variacao": "Amêndoas e Orquidea Negra",
+    "detalhe": "",
+    "categoria": "Cuidados pessoais",
+    "imagem": "./Imagens/creme-corporal.jpg",
+    "imagemAlt": "Imagem ilustrativa de produto da categoria Cuidados pessoais"
+  },
+  {
+    "marca": "Natura",
+    "produto": "Óleo Corporal",
+    "linha": "Sève",
+    "variacao": "Amêndoas e Canela",
+    "detalhe": "",
+    "categoria": "Cuidados pessoais",
+    "imagem": "./Imagens/creme-corporal.jpg",
+    "imagemAlt": "Imagem ilustrativa de produto da categoria Cuidados pessoais"
+  },
+  {
+    "marca": "Natura",
+    "produto": "Óleo Corporal",
+    "linha": "Sève",
+    "variacao": "Rosas e Amêndoas",
+    "detalhe": "",
+    "categoria": "Cuidados pessoais",
+    "imagem": "./Imagens/creme-corporal.jpg",
+    "imagemAlt": "Imagem ilustrativa de produto da categoria Cuidados pessoais"
+  },
+  {
+    "marca": "Natura",
+    "produto": "Óleo Corporal",
+    "linha": "Sève",
+    "variacao": "Amêndoas Doces",
+    "detalhe": "",
+    "categoria": "Cuidados pessoais",
+    "imagem": "./Imagens/creme-corporal.jpg",
+    "imagemAlt": "Imagem ilustrativa de produto da categoria Cuidados pessoais"
+  },
+  {
+    "marca": "Natura",
+    "produto": "Sabonete Líquido",
+    "linha": "Mamãe e Bebê",
+    "variacao": "Tradicional",
+    "detalhe": "",
+    "categoria": "Cuidados pessoais",
+    "imagem": "./Imagens/sabonetes.jpg",
+    "imagemAlt": "Imagem ilustrativa de produto da categoria Cuidados pessoais"
+  },
+  {
+    "marca": "Natura",
+    "produto": "Desodorante Antitranspirante",
+    "linha": "Tododia",
+    "variacao": "Sem Perfume",
+    "detalhe": "Roll-On",
+    "categoria": "Cuidados pessoais",
+    "imagem": "./Imagens/creme-corporal.jpg",
+    "imagemAlt": "Imagem ilustrativa de produto da categoria Cuidados pessoais"
+  },
+  {
+    "marca": "Natura",
+    "produto": "Desodorante Antitranspirante",
+    "linha": "Homem",
+    "variacao": "Essence",
+    "detalhe": "Roll-On",
+    "categoria": "Cuidados pessoais",
+    "imagem": "./Imagens/creme-corporal.jpg",
+    "imagemAlt": "Imagem ilustrativa de produto da categoria Cuidados pessoais"
+  },
+  {
+    "marca": "Natura",
+    "produto": "Protetor Multiclareador",
+    "linha": "Chronos",
+    "variacao": "Claro-Médio",
+    "detalhe": "FPS 70",
+    "categoria": "Cuidados pessoais",
+    "imagem": "./Imagens/creme-corporal.jpg",
+    "imagemAlt": "Imagem ilustrativa de produto da categoria Cuidados pessoais"
+  },
+  {
+    "marca": "Natura",
+    "produto": "Protetor Solar Facial",
+    "linha": "Fotoequilíbrio Facial",
+    "variacao": "Pele Mista a Oleosa",
+    "detalhe": "FPS UVB 60 / FPUVA 20",
+    "categoria": "Cuidados pessoais",
+    "imagem": "./Imagens/skincare.jpg",
+    "imagemAlt": "Imagem ilustrativa de produto da categoria Cuidados pessoais"
+  },
+  {
+    "marca": "Natura",
+    "produto": "Desodorante Antitranspirante",
+    "linha": "Tododia",
+    "variacao": "Macadâmia",
+    "detalhe": "Roll-On",
+    "categoria": "Cuidados pessoais",
+    "imagem": "./Imagens/creme-corporal.jpg",
+    "imagemAlt": "Imagem ilustrativa de produto da categoria Cuidados pessoais"
+  },
+  {
+    "marca": "Natura",
+    "produto": "Protetor Solar Facial",
+    "linha": "Solar",
+    "variacao": "Pele Mista a Oleosa",
+    "detalhe": "FPS 70",
+    "categoria": "Cuidados pessoais",
+    "imagem": "./Imagens/skincare.jpg",
+    "imagemAlt": "Imagem ilustrativa de produto da categoria Cuidados pessoais"
+  },
+  {
+    "marca": "Natura",
+    "produto": "Creme Para Mãos",
+    "linha": "Tododia",
+    "variacao": "Ameixa e Flor de Baunilha",
+    "detalhe": "",
+    "categoria": "Cuidados pessoais",
+    "imagem": "./Imagens/creme-corporal.jpg",
+    "imagemAlt": "Imagem ilustrativa de produto da categoria Cuidados pessoais"
+  },
+  {
+    "marca": "Natura",
+    "produto": "Creme Para Mãos",
+    "linha": "Tododia",
+    "variacao": "Algodão",
+    "detalhe": "",
+    "categoria": "Cuidados pessoais",
+    "imagem": "./Imagens/creme-corporal.jpg",
+    "imagemAlt": "Imagem ilustrativa de produto da categoria Cuidados pessoais"
+  },
+  {
+    "marca": "Natura",
+    "produto": "Óleo Corporal",
+    "linha": "Sève",
+    "variacao": "Pimenta Rosa",
+    "detalhe": "Refil",
+    "categoria": "Cuidados pessoais",
+    "imagem": "./Imagens/creme-corporal.jpg",
+    "imagemAlt": "Imagem ilustrativa de produto da categoria Cuidados pessoais"
+  },
+  {
+    "marca": "Natura",
+    "produto": "Sabonete Líquido Cremoso Para o Corpo",
+    "linha": "Tododia",
+    "variacao": "Macadâmia",
+    "detalhe": "",
+    "categoria": "Cuidados pessoais",
+    "imagem": "./Imagens/sabonetes.jpg",
+    "imagemAlt": "Imagem ilustrativa de produto da categoria Cuidados pessoais"
+  },
+  {
+    "marca": "Natura",
+    "produto": "Sabonete Líquido Cremoso Para o Corpo",
+    "linha": "Ekos",
+    "variacao": "Andiro",
+    "detalhe": "",
+    "categoria": "Cuidados pessoais",
+    "imagem": "./Imagens/sabonetes.jpg",
+    "imagemAlt": "Imagem ilustrativa de produto da categoria Cuidados pessoais"
+  },
+  {
+    "marca": "Natura",
+    "produto": "Batom Cremoso",
+    "linha": "Faces",
+    "variacao": "Bege Fresh",
+    "detalhe": "",
+    "categoria": "Maquiagem",
+    "imagem": "./Imagens/maquiagem.jpg",
+    "imagemAlt": "Imagem ilustrativa de produto da categoria Maquiagem"
+  },
+  {
+    "marca": "Natura",
+    "produto": "Lápis Aqua Para Olhos",
+    "linha": "Faces",
+    "variacao": "Verde",
+    "detalhe": "",
+    "categoria": "Maquiagem",
+    "imagem": "./Imagens/maquiagem.jpg",
+    "imagemAlt": "Imagem ilustrativa de produto da categoria Maquiagem"
+  },
+  {
+    "marca": "Natura",
+    "produto": "Lápis Para Olhos",
+    "linha": "Una",
+    "variacao": "Preto",
+    "detalhe": "",
+    "categoria": "Maquiagem",
+    "imagem": "./Imagens/maquiagem.jpg",
+    "imagemAlt": "Imagem ilustrativa de produto da categoria Maquiagem"
+  },
+  {
+    "marca": "Natura",
+    "produto": "Estojo De Maquiagem",
+    "linha": "Faces",
+    "variacao": "Tradicional",
+    "detalhe": "",
+    "categoria": "Maquiagem",
+    "imagem": "./Imagens/maquiagem.jpg",
+    "imagemAlt": "Imagem ilustrativa de produto da categoria Maquiagem"
+  },
+  {
+    "marca": "Natura",
+    "produto": "Pó Solto",
+    "linha": "Una",
+    "variacao": "Translúcido",
+    "detalhe": "",
+    "categoria": "Maquiagem",
+    "imagem": "./Imagens/maquiagem.jpg",
+    "imagemAlt": "Imagem ilustrativa de produto da categoria Maquiagem"
+  },
+  {
+    "marca": "Natura",
+    "produto": "Caneta Delineadora Para Olhos",
+    "linha": "Faces",
+    "variacao": "Preto",
+    "detalhe": "",
+    "categoria": "Maquiagem",
+    "imagem": "./Imagens/maquiagem.jpg",
+    "imagemAlt": "Imagem ilustrativa de produto da categoria Maquiagem"
+  },
+  {
+    "marca": "Natura",
+    "produto": "Corretivo",
+    "linha": "Una",
+    "variacao": "15 N",
+    "detalhe": "",
+    "categoria": "Maquiagem",
+    "imagem": "./Imagens/maquiagem.jpg",
+    "imagemAlt": "Imagem ilustrativa de produto da categoria Maquiagem"
+  },
+  {
+    "marca": "Natura",
+    "produto": "Máscara Alongamento Pump Para Cílios",
+    "linha": "Faces",
+    "variacao": "Preto",
+    "detalhe": "",
+    "categoria": "Maquiagem",
+    "imagem": "./Imagens/maquiagem.jpg",
+    "imagemAlt": "Imagem ilustrativa de produto da categoria Maquiagem"
+  },
+  {
+    "marca": "Natura",
+    "produto": "Saboneteira",
+    "linha": "Crer Para Ver",
+    "variacao": "Tradicional",
+    "detalhe": "",
+    "categoria": "Cuidados pessoais",
+    "imagem": "./Imagens/creme-corporal.jpg",
+    "imagemAlt": "Imagem ilustrativa de produto da categoria Cuidados pessoais"
+  },
+  {
+    "marca": "Natura",
+    "produto": "Batom",
+    "linha": "Faces",
+    "variacao": "Rosa 280",
+    "detalhe": "FPS 8",
+    "categoria": "Maquiagem",
+    "imagem": "./Imagens/maquiagem.jpg",
+    "imagemAlt": "Imagem ilustrativa de produto da categoria Maquiagem"
+  },
+  {
+    "marca": "Natura",
+    "produto": "Batom",
+    "linha": "Faces",
+    "variacao": "Coral 805",
+    "detalhe": "FPS 8",
+    "categoria": "Maquiagem",
+    "imagem": "./Imagens/maquiagem.jpg",
+    "imagemAlt": "Imagem ilustrativa de produto da categoria Maquiagem"
+  },
+  {
+    "marca": "Natura",
+    "produto": "Batom",
+    "linha": "Una",
+    "variacao": "Nude 2C",
+    "detalhe": "FPS 25",
+    "categoria": "Maquiagem",
+    "imagem": "./Imagens/maquiagem.jpg",
+    "imagemAlt": "Imagem ilustrativa de produto da categoria Maquiagem"
+  },
+  {
+    "marca": "Natura",
+    "produto": "Batom Cremoso",
+    "linha": "Faces",
+    "variacao": "Cobre Sunset",
+    "detalhe": "",
+    "categoria": "Maquiagem",
+    "imagem": "./Imagens/maquiagem.jpg",
+    "imagemAlt": "Imagem ilustrativa de produto da categoria Maquiagem"
+  },
+  {
+    "marca": "Natura",
+    "produto": "Batom Cremoso",
+    "linha": "Faces",
+    "variacao": "Pink Paradise",
+    "detalhe": "",
+    "categoria": "Maquiagem",
+    "imagem": "./Imagens/maquiagem.jpg",
+    "imagemAlt": "Imagem ilustrativa de produto da categoria Maquiagem"
+  },
+  {
+    "marca": "Natura",
+    "produto": "Batom Cremoso",
+    "linha": "Faces",
+    "variacao": "Rosa Kiss Me",
+    "detalhe": "",
+    "categoria": "Maquiagem",
+    "imagem": "./Imagens/maquiagem.jpg",
+    "imagemAlt": "Imagem ilustrativa de produto da categoria Maquiagem"
+  },
+  {
+    "marca": "Natura",
+    "produto": "Batom Matte",
+    "linha": "Faces",
+    "variacao": "Cookie Nude",
+    "detalhe": "",
+    "categoria": "Maquiagem",
+    "imagem": "./Imagens/maquiagem.jpg",
+    "imagemAlt": "Imagem ilustrativa de produto da categoria Maquiagem"
+  },
+  {
+    "marca": "Natura",
+    "produto": "Batom Cremoso",
+    "linha": "Faces",
+    "variacao": "Rock Red",
+    "detalhe": "",
+    "categoria": "Maquiagem",
+    "imagem": "./Imagens/maquiagem.jpg",
+    "imagemAlt": "Imagem ilustrativa de produto da categoria Maquiagem"
+  },
+  {
+    "marca": "Natura",
+    "produto": "Batom Cremoso",
+    "linha": "Faces",
+    "variacao": "Coral Fun",
+    "detalhe": "",
+    "categoria": "Maquiagem",
+    "imagem": "./Imagens/maquiagem.jpg",
+    "imagemAlt": "Imagem ilustrativa de produto da categoria Maquiagem"
+  },
+  {
+    "marca": "Natura",
+    "produto": "Batom Cremoso",
+    "linha": "Faces",
+    "variacao": "Vermelho Hot",
+    "detalhe": "",
+    "categoria": "Maquiagem",
+    "imagem": "./Imagens/maquiagem.jpg",
+    "imagemAlt": "Imagem ilustrativa de produto da categoria Maquiagem"
+  },
+  {
+    "marca": "Natura",
+    "produto": "Batom",
+    "linha": "Una",
+    "variacao": "Fuscia 4M",
+    "detalhe": "",
+    "categoria": "Maquiagem",
+    "imagem": "./Imagens/maquiagem.jpg",
+    "imagemAlt": "Imagem ilustrativa de produto da categoria Maquiagem"
+  },
+  {
+    "marca": "Natura",
+    "produto": "Gloss Labial",
+    "linha": "Una",
+    "variacao": "Laranja N1",
+    "detalhe": "",
+    "categoria": "Maquiagem",
+    "imagem": "./Imagens/maquiagem.jpg",
+    "imagemAlt": "Imagem ilustrativa de produto da categoria Maquiagem"
+  },
+  {
+    "marca": "Natura",
+    "produto": "Gloss Labial",
+    "linha": "Una",
+    "variacao": "Rose 1",
+    "detalhe": "",
+    "categoria": "Maquiagem",
+    "imagem": "./Imagens/maquiagem.jpg",
+    "imagemAlt": "Imagem ilustrativa de produto da categoria Maquiagem"
+  },
+  {
+    "marca": "Natura",
+    "produto": "Gloss Labial",
+    "linha": "Una",
+    "variacao": "Pérola 1",
+    "detalhe": "",
+    "categoria": "Maquiagem",
+    "imagem": "./Imagens/maquiagem.jpg",
+    "imagemAlt": "Imagem ilustrativa de produto da categoria Maquiagem"
+  },
+  {
+    "marca": "Natura",
+    "produto": "Batom",
+    "linha": "Una",
+    "variacao": "Rouge",
+    "detalhe": "",
+    "categoria": "Maquiagem",
+    "imagem": "./Imagens/maquiagem.jpg",
+    "imagemAlt": "Imagem ilustrativa de produto da categoria Maquiagem"
+  },
+  {
+    "marca": "Natura",
+    "produto": "Batom Líquido",
+    "linha": "Faces",
+    "variacao": "Red Love",
+    "detalhe": "",
+    "categoria": "Maquiagem",
+    "imagem": "./Imagens/maquiagem.jpg",
+    "imagemAlt": "Imagem ilustrativa de produto da categoria Maquiagem"
+  },
+  {
+    "marca": "Natura",
+    "produto": "Batom Líquido",
+    "linha": "Faces",
+    "variacao": "Brown Star",
+    "detalhe": "",
+    "categoria": "Maquiagem",
+    "imagem": "./Imagens/maquiagem.jpg",
+    "imagemAlt": "Imagem ilustrativa de produto da categoria Maquiagem"
+  },
+  {
+    "marca": "Natura",
+    "produto": "Lip & Blush",
+    "linha": "Una",
+    "variacao": "Coral",
+    "detalhe": "Artisan",
+    "categoria": "Maquiagem",
+    "imagem": "./Imagens/maquiagem.jpg",
+    "imagemAlt": "Imagem ilustrativa de produto da categoria Maquiagem"
+  },
+  {
+    "marca": "Natura",
+    "produto": "Lip & Blush",
+    "linha": "Una",
+    "variacao": "Laranja 2C",
+    "detalhe": "Artisan",
+    "categoria": "Maquiagem",
+    "imagem": "./Imagens/maquiagem.jpg",
+    "imagemAlt": "Imagem ilustrativa de produto da categoria Maquiagem"
+  },
+  {
+    "marca": "Natura",
+    "produto": "Esmalte",
+    "linha": "Faces",
+    "variacao": "Verde Paramaribo",
+    "detalhe": "Vegano",
+    "categoria": "Maquiagem",
+    "imagem": "./Imagens/maquiagem.jpg",
+    "imagemAlt": "Imagem ilustrativa de produto da categoria Maquiagem"
+  },
+  {
+    "marca": "Natura",
+    "produto": "Duo Superbrilho",
+    "linha": "Faces",
+    "variacao": "Golden Rubi",
+    "detalhe": "",
+    "categoria": "Cuidados pessoais",
+    "imagem": "./Imagens/creme-corporal.jpg",
+    "imagemAlt": "Imagem ilustrativa de produto da categoria Cuidados pessoais"
+  },
+  {
+    "marca": "Natura",
+    "produto": "Duo Superbrilho",
+    "linha": "Faces",
+    "variacao": "Quartzo Rosa",
+    "detalhe": "",
+    "categoria": "Cuidados pessoais",
+    "imagem": "./Imagens/creme-corporal.jpg",
+    "imagemAlt": "Imagem ilustrativa de produto da categoria Cuidados pessoais"
+  },
+  {
+    "marca": "Natura",
+    "produto": "Pincel Pró Lábios",
+    "linha": "Una",
+    "variacao": "Tradicional",
+    "detalhe": "",
+    "categoria": "Maquiagem",
+    "imagem": "./Imagens/maquiagem.jpg",
+    "imagemAlt": "Imagem ilustrativa de produto da categoria Maquiagem"
+  },
+  {
+    "marca": "Natura",
+    "produto": "Matização e Restauração",
+    "linha": "Lumina",
+    "variacao": "Cabelos Loiros ou Grisalhos",
+    "detalhe": "Ampola",
+    "categoria": "Cabelos",
+    "imagem": "./Imagens/cabelos.jpg",
+    "imagemAlt": "Imagem ilustrativa de produto da categoria Cabelos"
+  },
+  {
+    "marca": "Natura",
+    "produto": "Desodorante Colônia Feminino",
+    "linha": "Luna",
+    "variacao": "Liberdade",
+    "detalhe": "",
+    "categoria": "Perfumaria",
+    "imagem": "./Imagens/perfumaria.jpg",
+    "imagemAlt": "Imagem ilustrativa de produto da categoria Perfumaria"
+  },
+  {
+    "marca": "Natura",
+    "produto": "Desodorante Colônia Feminino",
+    "linha": "Humor",
+    "variacao": "Previsão do Tempo: Frio na Barriga!",
+    "detalhe": "Meu Primeiro Humor!",
+    "categoria": "Perfumaria",
+    "imagem": "./Imagens/perfumaria.jpg",
+    "imagemAlt": "Imagem ilustrativa de produto da categoria Perfumaria"
+  },
+  {
+    "marca": "Natura",
+    "produto": "Deo Colônia",
+    "linha": "Kaiak",
+    "variacao": "Pulso",
+    "detalhe": "",
+    "categoria": "Perfumaria",
+    "imagem": "./Imagens/colonia-kaiak.jpg",
+    "imagemAlt": "Imagem ilustrativa de produto da categoria Perfumaria"
+  },
+  {
+    "marca": "Natura",
+    "produto": "Deo Colônia",
+    "linha": "Kaiak",
+    "variacao": "O2",
+    "detalhe": "",
+    "categoria": "Perfumaria",
+    "imagem": "./Imagens/colonia-kaiak.jpg",
+    "imagemAlt": "Imagem ilustrativa de produto da categoria Perfumaria"
+  },
+  {
+    "marca": "Natura",
+    "produto": "Deo Parfum",
+    "linha": "Homem",
+    "variacao": "Intentidad",
+    "detalhe": "",
+    "categoria": "Perfumaria",
+    "imagem": "./Imagens/perfumaria.jpg",
+    "imagemAlt": "Imagem ilustrativa de produto da categoria Perfumaria"
+  },
+  {
+    "marca": "Natura",
+    "produto": "Deo Parfum Feminino",
+    "linha": "Ilía",
+    "variacao": "Secreto",
+    "detalhe": "",
+    "categoria": "Perfumaria",
+    "imagem": "./Imagens/perfumaria.jpg",
+    "imagemAlt": "Imagem ilustrativa de produto da categoria Perfumaria"
+  },
+  {
+    "marca": "Natura",
+    "produto": "Deo Parfum Feminino",
+    "linha": "Ilía",
+    "variacao": "Ser",
+    "detalhe": "",
+    "categoria": "Perfumaria",
+    "imagem": "./Imagens/perfumaria.jpg",
+    "imagemAlt": "Imagem ilustrativa de produto da categoria Perfumaria"
+  },
+  {
+    "marca": "Natura",
+    "produto": "Desodorante Colônia Feminino",
+    "linha": "Ekos",
+    "variacao": "Amazô",
+    "detalhe": "",
+    "categoria": "Perfumaria",
+    "imagem": "./Imagens/perfumaria.jpg",
+    "imagemAlt": "Imagem ilustrativa de produto da categoria Perfumaria"
+  },
+  {
+    "marca": "Natura",
+    "produto": "Desodorante Colônia",
+    "linha": "Ekos",
+    "variacao": "Baunilha Amazônica",
+    "detalhe": "",
+    "categoria": "Perfumaria",
+    "imagem": "./Imagens/perfumaria.jpg",
+    "imagemAlt": "Imagem ilustrativa de produto da categoria Perfumaria"
+  },
+  {
+    "marca": "Natura",
+    "produto": "Deo Parfum Feminino",
+    "linha": "Luna",
+    "variacao": "Ilumina",
+    "detalhe": "",
+    "categoria": "Perfumaria",
+    "imagem": "./Imagens/perfumaria.jpg",
+    "imagemAlt": "Imagem ilustrativa de produto da categoria Perfumaria"
+  },
+  {
+    "marca": "Natura",
+    "produto": "Deo Parfum Feminino",
+    "linha": "Ilía",
+    "variacao": "Laços",
+    "detalhe": "",
+    "categoria": "Perfumaria",
+    "imagem": "./Imagens/perfumaria.jpg",
+    "imagemAlt": "Imagem ilustrativa de produto da categoria Perfumaria"
+  },
+  {
+    "marca": "Natura",
+    "produto": "Deo Parfum Feminino",
+    "linha": "Ilía",
+    "variacao": "Dual",
+    "detalhe": "",
+    "categoria": "Perfumaria",
+    "imagem": "./Imagens/perfumaria.jpg",
+    "imagemAlt": "Imagem ilustrativa de produto da categoria Perfumaria"
+  },
+  {
+    "marca": "Natura",
+    "produto": "Desodorante Colônia Feminino",
+    "linha": "Ekos",
+    "variacao": "Pitanga",
+    "detalhe": "",
+    "categoria": "Perfumaria",
+    "imagem": "./Imagens/perfumaria.jpg",
+    "imagemAlt": "Imagem ilustrativa de produto da categoria Perfumaria"
+  },
+  {
+    "marca": "Natura",
+    "produto": "Desodorante Colônia Feminino",
+    "linha": "Ekos",
+    "variacao": "Maracujá",
+    "detalhe": "A Natureza dos Sonhos",
+    "categoria": "Perfumaria",
+    "imagem": "./Imagens/perfumaria.jpg",
+    "imagemAlt": "Imagem ilustrativa de produto da categoria Perfumaria"
+  },
+  {
+    "marca": "Natura",
+    "produto": "Deo Parfum Feminino",
+    "linha": "Luna",
+    "variacao": "Intenso",
+    "detalhe": "",
+    "categoria": "Perfumaria",
+    "imagem": "./Imagens/perfumaria.jpg",
+    "imagemAlt": "Imagem ilustrativa de produto da categoria Perfumaria"
+  },
+  {
+    "marca": "Natura",
+    "produto": "Deo Colônia",
+    "linha": "Kaiak",
+    "variacao": "Oceano",
+    "detalhe": "",
+    "categoria": "Perfumaria",
+    "imagem": "./Imagens/colonia-kaiak.jpg",
+    "imagemAlt": "Imagem ilustrativa de produto da categoria Perfumaria"
+  },
+  {
+    "marca": "Natura",
+    "produto": "Deo Colônia",
+    "linha": "Kaiak",
+    "variacao": "Urbe",
+    "detalhe": "",
+    "categoria": "Perfumaria",
+    "imagem": "./Imagens/colonia-kaiak.jpg",
+    "imagemAlt": "Imagem ilustrativa de produto da categoria Perfumaria"
+  },
+  {
+    "marca": "Natura",
+    "produto": "Deo Parfum Masculino",
+    "linha": "Essencial",
+    "variacao": "Supreme",
+    "detalhe": "",
+    "categoria": "Perfumaria",
+    "imagem": "./Imagens/perfumaria.jpg",
+    "imagemAlt": "Imagem ilustrativa de produto da categoria Perfumaria"
+  },
+  {
+    "marca": "Natura",
+    "produto": "Desodorante Colônia Feminino",
+    "linha": "Luna",
+    "variacao": "Absoluta",
+    "detalhe": "",
+    "categoria": "Perfumaria",
+    "imagem": "./Imagens/perfumaria.jpg",
+    "imagemAlt": "Imagem ilustrativa de produto da categoria Perfumaria"
+  },
+  {
+    "marca": "Natura",
+    "produto": "Desodorante Colônia Feminino",
+    "linha": "Luna",
+    "variacao": "Coragem",
+    "detalhe": "",
+    "categoria": "Perfumaria",
+    "imagem": "./Imagens/perfumaria.jpg",
+    "imagemAlt": "Imagem ilustrativa de produto da categoria Perfumaria"
+  },
+  {
+    "marca": "Natura",
+    "produto": "Deo Parfum Feminino",
+    "linha": "Essencial",
+    "variacao": "Supreme",
+    "detalhe": "",
+    "categoria": "Perfumaria",
+    "imagem": "./Imagens/perfumaria.jpg",
+    "imagemAlt": "Imagem ilustrativa de produto da categoria Perfumaria"
+  },
+  {
+    "marca": "Natura",
+    "produto": "Desodorante Perfume Feminino",
+    "linha": "Essencial",
+    "variacao": "Atrai",
+    "detalhe": "",
+    "categoria": "Perfumaria",
+    "imagem": "./Imagens/perfumaria.jpg",
+    "imagemAlt": "Imagem ilustrativa de produto da categoria Perfumaria"
+  },
+  {
+    "marca": "Natura",
+    "produto": "Deo Corporal Masculino",
+    "linha": "Essencial",
+    "variacao": "Exclusivo",
+    "detalhe": "",
+    "categoria": "Perfumaria",
+    "imagem": "./Imagens/perfumaria.jpg",
+    "imagemAlt": "Imagem ilustrativa de produto da categoria Perfumaria"
+  },
+  {
+    "marca": "Natura",
+    "produto": "Deo Corporal Masculino",
+    "linha": "Kaiak",
+    "variacao": "Extremo",
+    "detalhe": "",
+    "categoria": "Perfumaria",
+    "imagem": "./Imagens/colonia-kaiak.jpg",
+    "imagemAlt": "Imagem ilustrativa de produto da categoria Perfumaria"
+  },
+  {
+    "marca": "Natura",
+    "produto": "Deo Corporal Masculino",
+    "linha": "Kaiak",
+    "variacao": "O2",
+    "detalhe": "",
+    "categoria": "Perfumaria",
+    "imagem": "./Imagens/colonia-kaiak.jpg",
+    "imagemAlt": "Imagem ilustrativa de produto da categoria Perfumaria"
+  },
+  {
+    "marca": "Natura",
+    "produto": "Deo Corporal Masculino",
+    "linha": "Kaiak",
+    "variacao": "Aventura",
+    "detalhe": "",
+    "categoria": "Perfumaria",
+    "imagem": "./Imagens/colonia-kaiak.jpg",
+    "imagemAlt": "Imagem ilustrativa de produto da categoria Perfumaria"
+  },
+  {
+    "marca": "Natura",
+    "produto": "Deo Corporal Masculino",
+    "linha": "Kaiak",
+    "variacao": "Pulso",
+    "detalhe": "",
+    "categoria": "Perfumaria",
+    "imagem": "./Imagens/colonia-kaiak.jpg",
+    "imagemAlt": "Imagem ilustrativa de produto da categoria Perfumaria"
+  },
+  {
+    "marca": "Natura",
+    "produto": "Deo Corporal Masculino",
+    "linha": "Kaiak",
+    "variacao": "Tradicional",
+    "detalhe": "",
+    "categoria": "Perfumaria",
+    "imagem": "./Imagens/colonia-kaiak.jpg",
+    "imagemAlt": "Imagem ilustrativa de produto da categoria Perfumaria"
+  },
+  {
+    "marca": "Natura",
+    "produto": "Gel Para Barbear e Pós Barba",
+    "linha": "Kaiak",
+    "variacao": "Tradicional",
+    "detalhe": "",
+    "categoria": "Cuidados pessoais",
+    "imagem": "./Imagens/colonia-kaiak.jpg",
+    "imagemAlt": "Imagem ilustrativa de produto da categoria Cuidados pessoais"
+  },
+  {
+    "marca": "Natura",
+    "produto": "Deo Corporal Masculino",
+    "linha": "Biografia",
+    "variacao": "Tradicional",
+    "detalhe": "Refil",
+    "categoria": "Perfumaria",
+    "imagem": "./Imagens/perfumaria.jpg",
+    "imagemAlt": "Imagem ilustrativa de produto da categoria Perfumaria"
+  },
+  {
+    "marca": "Natura",
+    "produto": "Desodorante Antitranspirante",
+    "linha": "Homem",
+    "variacao": "Tradicional",
+    "detalhe": "Roll-On",
+    "categoria": "Cuidados pessoais",
+    "imagem": "./Imagens/creme-corporal.jpg",
+    "imagemAlt": "Imagem ilustrativa de produto da categoria Cuidados pessoais"
+  },
+  {
+    "marca": "Natura",
+    "produto": "Desodorante Antitranspirante",
+    "linha": "Homem",
+    "variacao": "Sagaz",
+    "detalhe": "Roll-On",
+    "categoria": "Cuidados pessoais",
+    "imagem": "./Imagens/creme-corporal.jpg",
+    "imagemAlt": "Imagem ilustrativa de produto da categoria Cuidados pessoais"
+  },
+  {
+    "marca": "Natura",
+    "produto": "Desodorante Antitranspirante",
+    "linha": "Homem",
+    "variacao": "Nós",
+    "detalhe": "Roll-On",
+    "categoria": "Cuidados pessoais",
+    "imagem": "./Imagens/creme-corporal.jpg",
+    "imagemAlt": "Imagem ilustrativa de produto da categoria Cuidados pessoais"
+  },
+  {
+    "marca": "Natura",
+    "produto": "Desodorante Antitranspirante",
+    "linha": "Tododia",
+    "variacao": "Pele Uniforme",
+    "detalhe": "Roll-On",
+    "categoria": "Cuidados pessoais",
+    "imagem": "./Imagens/creme-corporal.jpg",
+    "imagemAlt": "Imagem ilustrativa de produto da categoria Cuidados pessoais"
+  },
+  {
+    "marca": "Natura",
+    "produto": "Deo Colônia",
+    "linha": "Kaiak",
+    "variacao": "Aventura",
+    "detalhe": "",
+    "categoria": "Perfumaria",
+    "imagem": "./Imagens/colonia-kaiak.jpg",
+    "imagemAlt": "Imagem ilustrativa de produto da categoria Perfumaria"
+  },
+  {
+    "marca": "Natura",
+    "produto": "Deo Colônia Feminino",
+    "linha": "Kaiak",
+    "variacao": "Aventura",
+    "detalhe": "",
+    "categoria": "Perfumaria",
+    "imagem": "./Imagens/colonia-kaiak.jpg",
+    "imagemAlt": "Imagem ilustrativa de produto da categoria Perfumaria"
+  },
+  {
+    "marca": "Natura",
+    "produto": "Saboneteira Plástica",
+    "linha": "Crer Para Ver",
+    "variacao": "Tradicional",
+    "detalhe": "",
+    "categoria": "Cuidados pessoais",
+    "imagem": "./Imagens/creme-corporal.jpg",
+    "imagemAlt": "Imagem ilustrativa de produto da categoria Cuidados pessoais"
+  },
+  {
+    "marca": "Natura",
+    "produto": "Base Líquida",
+    "linha": "Faces",
+    "variacao": "12 F",
+    "detalhe": "Checkmatte",
+    "categoria": "Maquiagem",
+    "imagem": "./Imagens/maquiagem.jpg",
+    "imagemAlt": "Imagem ilustrativa de produto da categoria Maquiagem"
+  },
+  {
+    "marca": "Natura",
+    "produto": "Blush",
+    "linha": "Faces",
+    "variacao": "Cookie Nude",
+    "detalhe": "",
+    "categoria": "Maquiagem",
+    "imagem": "./Imagens/maquiagem.jpg",
+    "imagemAlt": "Imagem ilustrativa de produto da categoria Maquiagem"
+  },
+  {
+    "marca": "Natura",
+    "produto": "Lápis Olhos",
+    "linha": "Faces",
+    "variacao": "Preto",
+    "detalhe": "",
+    "categoria": "Maquiagem",
+    "imagem": "./Imagens/maquiagem.jpg",
+    "imagemAlt": "Imagem ilustrativa de produto da categoria Maquiagem"
+  },
+  {
+    "marca": "Natura",
+    "produto": "Desodorante Colônia Feminino",
+    "linha": "Luna",
+    "variacao": "Tradicional",
+    "detalhe": "",
+    "categoria": "Perfumaria",
+    "imagem": "./Imagens/perfumaria.jpg",
+    "imagemAlt": "Imagem ilustrativa de produto da categoria Perfumaria"
+  },
+  {
+    "marca": "Natura",
+    "produto": "Desodorante Colônia Feminino",
+    "linha": "Luna",
+    "variacao": "Radiante",
+    "detalhe": "",
+    "categoria": "Perfumaria",
+    "imagem": "./Imagens/perfumaria.jpg",
+    "imagemAlt": "Imagem ilustrativa de produto da categoria Perfumaria"
+  },
+  {
+    "marca": "Natura",
+    "produto": "Desodorante Colônia Feminino",
+    "linha": "Biografia",
+    "variacao": "Tradicional",
+    "detalhe": "",
+    "categoria": "Perfumaria",
+    "imagem": "./Imagens/perfumaria.jpg",
+    "imagemAlt": "Imagem ilustrativa de produto da categoria Perfumaria"
+  },
+  {
+    "marca": "Natura",
+    "produto": "Sabonete Líquido Para o Corpo",
+    "linha": "Biografia",
+    "variacao": "Tradicional",
+    "detalhe": "",
+    "categoria": "Cuidados pessoais",
+    "imagem": "./Imagens/sabonetes.jpg",
+    "imagemAlt": "Imagem ilustrativa de produto da categoria Cuidados pessoais"
+  },
+  {
+    "marca": "Natura",
+    "produto": "Creme Hidratante Perfumado Para Mãos",
+    "linha": "Luna",
+    "variacao": "Tradicional",
+    "detalhe": "",
+    "categoria": "Cuidados pessoais",
+    "imagem": "./Imagens/creme-corporal.jpg",
+    "imagemAlt": "Imagem ilustrativa de produto da categoria Cuidados pessoais"
+  },
+  {
+    "marca": "Natura",
+    "produto": "Sabonete Massageador",
+    "linha": "Ekos",
+    "variacao": "Maracujá",
+    "detalhe": "",
+    "categoria": "Cuidados pessoais",
+    "imagem": "./Imagens/sabonetes.jpg",
+    "imagemAlt": "Imagem ilustrativa de produto da categoria Cuidados pessoais"
+  },
+  {
+    "marca": "Natura",
+    "produto": "Néctar Para Mãos",
+    "linha": "Ekos",
+    "variacao": "Maracujá",
+    "detalhe": "",
+    "categoria": "Cuidados pessoais",
+    "imagem": "./Imagens/creme-corporal.jpg",
+    "imagemAlt": "Imagem ilustrativa de produto da categoria Cuidados pessoais"
+  },
+  {
+    "marca": "Natura",
+    "produto": "Creme Hidratante Para Mãos",
+    "linha": "Biografia",
+    "variacao": "Tradicional",
+    "detalhe": "",
+    "categoria": "Cuidados pessoais",
+    "imagem": "./Imagens/creme-corporal.jpg",
+    "imagemAlt": "Imagem ilustrativa de produto da categoria Cuidados pessoais"
+  },
+  {
+    "marca": "Natura",
+    "produto": "Creme Hidratante Para Mãos",
+    "linha": "Luna",
+    "variacao": "Radiante",
+    "detalhe": "",
+    "categoria": "Cuidados pessoais",
+    "imagem": "./Imagens/creme-corporal.jpg",
+    "imagemAlt": "Imagem ilustrativa de produto da categoria Cuidados pessoais"
+  },
+  {
+    "marca": "Natura",
+    "produto": "Creme Sorbet Para o Corpo",
+    "linha": "Tododia",
+    "variacao": "Acerola e Hibisco",
+    "detalhe": "",
+    "categoria": "Cuidados pessoais",
+    "imagem": "./Imagens/creme-corporal.jpg",
+    "imagemAlt": "Imagem ilustrativa de produto da categoria Cuidados pessoais"
+  },
+  {
+    "marca": "Natura",
+    "produto": "Creme Sorbet Para o Corpo",
+    "linha": "Tododia",
+    "variacao": "Amora e Flor de Pêssego",
+    "detalhe": "Noites de Verão",
+    "categoria": "Cuidados pessoais",
+    "imagem": "./Imagens/creme-corporal.jpg",
+    "imagemAlt": "Imagem ilustrativa de produto da categoria Cuidados pessoais"
+  },
+  {
+    "marca": "Natura",
+    "produto": "Sabonete Líquido Em Gel Para o Corpo",
+    "linha": "Tododia",
+    "variacao": "Manga Rosa e Água e Coco",
+    "detalhe": "",
+    "categoria": "Cuidados pessoais",
+    "imagem": "./Imagens/sabonetes.jpg",
+    "imagemAlt": "Imagem ilustrativa de produto da categoria Cuidados pessoais"
+  },
+  {
+    "marca": "Natura",
+    "produto": "Sabonete Em Barra",
+    "linha": "Tododia",
+    "variacao": "Chá de Camomila e Lavanda",
+    "detalhe": "Todanoite\nPuro Vegetal",
+    "categoria": "Cuidados pessoais",
+    "imagem": "./Imagens/sabonetes.jpg",
+    "imagemAlt": "Imagem ilustrativa de produto da categoria Cuidados pessoais"
+  },
+  {
+    "marca": "Natura",
+    "produto": "Sabonete Em Barra",
+    "linha": "Tododia",
+    "variacao": "Manga Rosa e Água e Coco",
+    "detalhe": "Puro Vegetal",
+    "categoria": "Cuidados pessoais",
+    "imagem": "./Imagens/sabonetes.jpg",
+    "imagemAlt": "Imagem ilustrativa de produto da categoria Cuidados pessoais"
+  },
+  {
+    "marca": "Natura",
+    "produto": "Estojo Para Lápis",
+    "linha": "Crer Para Ver",
+    "variacao": "Variado",
+    "detalhe": "2023",
+    "categoria": "Maquiagem",
+    "imagem": "./Imagens/maquiagem.jpg",
+    "imagemAlt": "Imagem ilustrativa de produto da categoria Maquiagem"
+  },
+  {
+    "marca": "Natura",
+    "produto": "Garrafa",
+    "linha": "Crer Para Ver",
+    "variacao": "Tradicional",
+    "detalhe": "",
+    "categoria": "Garrafas e acessórios",
+    "imagem": "./Imagens/garrafas.jpg",
+    "imagemAlt": "Imagem ilustrativa de produto da categoria Garrafas e acessórios"
+  },
+  {
+    "marca": "Natura",
+    "produto": "Necessaire",
+    "linha": "Crer Para Ver",
+    "variacao": "Tradicional",
+    "detalhe": "",
+    "categoria": "Garrafas e acessórios",
+    "imagem": "./Imagens/acessorios.jpg",
+    "imagemAlt": "Imagem ilustrativa de produto da categoria Garrafas e acessórios"
+  },
+  {
+    "marca": "Natura",
+    "produto": "Bolsa Susteentável e Bolsinha",
+    "linha": "Crer Para Ver",
+    "variacao": "Tradicional",
+    "detalhe": "",
+    "categoria": "Garrafas e acessórios",
+    "imagem": "./Imagens/acessorios.jpg",
+    "imagemAlt": "Imagem ilustrativa de produto da categoria Garrafas e acessórios"
+  },
+  {
+    "marca": "Natura",
+    "produto": "Lápis e Caneta",
+    "linha": "Crer Para Ver",
+    "variacao": "Vinho",
+    "detalhe": "",
+    "categoria": "Maquiagem",
+    "imagem": "./Imagens/maquiagem.jpg",
+    "imagemAlt": "Imagem ilustrativa de produto da categoria Maquiagem"
+  },
+  {
+    "marca": "Natura",
+    "produto": "Lápis e Caneta",
+    "linha": "Crer Para Ver",
+    "variacao": "Verde",
+    "detalhe": "",
+    "categoria": "Maquiagem",
+    "imagem": "./Imagens/maquiagem.jpg",
+    "imagemAlt": "Imagem ilustrativa de produto da categoria Maquiagem"
+  },
+  {
+    "marca": "Natura",
+    "produto": "Frasqueira Térmica",
+    "linha": "Crer Para Ver",
+    "variacao": "Tradicional",
+    "detalhe": "",
+    "categoria": "Cuidados pessoais",
+    "imagem": "./Imagens/acessorios.jpg",
+    "imagemAlt": "Imagem ilustrativa de produto da categoria Cuidados pessoais"
+  },
+  {
+    "marca": "Avon",
+    "produto": "Pote Judite Café",
+    "linha": "Bandeirante",
+    "variacao": "Tradicional",
+    "detalhe": "",
+    "categoria": "Casa e cozinha",
+    "imagem": "./Imagens/casa.jpg",
+    "imagemAlt": "Imagem ilustrativa de produto da categoria Casa e cozinha"
+  },
+  {
+    "marca": "Avon",
+    "produto": "Pote Judite Arroz",
+    "linha": "Bandeirante",
+    "variacao": "Tradicional",
+    "detalhe": "",
+    "categoria": "Casa e cozinha",
+    "imagem": "./Imagens/casa.jpg",
+    "imagemAlt": "Imagem ilustrativa de produto da categoria Casa e cozinha"
+  },
+  {
+    "marca": "Avon",
+    "produto": "Pote Judite Feijão",
+    "linha": "Bandeirante",
+    "variacao": "Tradicional",
+    "detalhe": "",
+    "categoria": "Casa e cozinha",
+    "imagem": "./Imagens/casa.jpg",
+    "imagemAlt": "Imagem ilustrativa de produto da categoria Casa e cozinha"
+  },
+  {
+    "marca": "Avon",
+    "produto": "Pote Mantimentos Sal",
+    "linha": "Rose Gold",
+    "variacao": "Rosa",
+    "detalhe": "",
+    "categoria": "Casa e cozinha",
+    "imagem": "./Imagens/casa.jpg",
+    "imagemAlt": "Imagem ilustrativa de produto da categoria Casa e cozinha"
+  },
+  {
+    "marca": "Avon",
+    "produto": "Pote Mantimento Açúcar",
+    "linha": "Rose Gold",
+    "variacao": "Rosa",
+    "detalhe": "",
+    "categoria": "Casa e cozinha",
+    "imagem": "./Imagens/casa.jpg",
+    "imagemAlt": "Imagem ilustrativa de produto da categoria Casa e cozinha"
+  },
+  {
+    "marca": "Avon",
+    "produto": "Pote Mantimento Café",
+    "linha": "Rose Gold",
+    "variacao": "Rosa",
+    "detalhe": "",
+    "categoria": "Casa e cozinha",
+    "imagem": "./Imagens/casa.jpg",
+    "imagemAlt": "Imagem ilustrativa de produto da categoria Casa e cozinha"
+  },
+  {
+    "marca": "Avon",
+    "produto": "Potes Flex Retangulares",
+    "linha": "Tritec",
+    "variacao": "Verde",
+    "detalhe": "",
+    "categoria": "Casa e cozinha",
+    "imagem": "./Imagens/casa.jpg",
+    "imagemAlt": "Imagem ilustrativa de produto da categoria Casa e cozinha"
+  },
+  {
+    "marca": "Avon",
+    "produto": "Pote",
+    "linha": "Jogo Potes Tampa Fixa New",
+    "variacao": "Verde, Rosa e Amarelo",
+    "detalhe": "",
+    "categoria": "Casa e cozinha",
+    "imagem": "./Imagens/casa.jpg",
+    "imagemAlt": "Imagem ilustrativa de produto da categoria Casa e cozinha"
+  },
+  {
+    "marca": "Avon",
+    "produto": "Pote Snack Com Espatula Invw",
+    "linha": "MK",
+    "variacao": "Azul",
+    "detalhe": "",
+    "categoria": "Casa e cozinha",
+    "imagem": "./Imagens/casa.jpg",
+    "imagemAlt": "Imagem ilustrativa de produto da categoria Casa e cozinha"
+  },
+  {
+    "marca": "Avon",
+    "produto": "Bolsa Térmica To Go",
+    "linha": "MK",
+    "variacao": "Rosa",
+    "detalhe": "",
+    "categoria": "Garrafas e acessórios",
+    "imagem": "./Imagens/acessorios.jpg",
+    "imagemAlt": "Imagem ilustrativa de produto da categoria Garrafas e acessórios"
+  },
+  {
+    "marca": "Avon",
+    "produto": "Marmita Invw Retangular",
+    "linha": "Satrial",
+    "variacao": "Rosa",
+    "detalhe": "",
+    "categoria": "Casa e cozinha",
+    "imagem": "./Imagens/casa.jpg",
+    "imagemAlt": "Imagem ilustrativa de produto da categoria Casa e cozinha"
+  },
+  {
+    "marca": "Avon",
+    "produto": "Marmita Invw Retangular",
+    "linha": "Satrial",
+    "variacao": "Amarela / Roxa",
+    "detalhe": "",
+    "categoria": "Casa e cozinha",
+    "imagem": "./Imagens/casa.jpg",
+    "imagemAlt": "Imagem ilustrativa de produto da categoria Casa e cozinha"
+  },
+  {
+    "marca": "Avon",
+    "produto": "Porta Talher Bio",
+    "linha": "Satrial",
+    "variacao": "Azul",
+    "detalhe": "",
+    "categoria": "Casa e cozinha",
+    "imagem": "./Imagens/casa.jpg",
+    "imagemAlt": "Imagem ilustrativa de produto da categoria Casa e cozinha"
+  },
+  {
+    "marca": "Avon",
+    "produto": "Porta Talher Bio",
+    "linha": "Satrial",
+    "variacao": "Rosa",
+    "detalhe": "",
+    "categoria": "Casa e cozinha",
+    "imagem": "./Imagens/casa.jpg",
+    "imagemAlt": "Imagem ilustrativa de produto da categoria Casa e cozinha"
+  },
+  {
+    "marca": "Avon",
+    "produto": "Garrafa Innova Bio",
+    "linha": "Tritec",
+    "variacao": "Azul",
+    "detalhe": "",
+    "categoria": "Garrafas e acessórios",
+    "imagem": "./Imagens/garrafas.jpg",
+    "imagemAlt": "Imagem ilustrativa de produto da categoria Garrafas e acessórios"
+  },
+  {
+    "marca": "Avon",
+    "produto": "Garrafa Innova Bio",
+    "linha": "Tritec",
+    "variacao": "Verde Folha",
+    "detalhe": "",
+    "categoria": "Garrafas e acessórios",
+    "imagem": "./Imagens/garrafas.jpg",
+    "imagemAlt": "Imagem ilustrativa de produto da categoria Garrafas e acessórios"
+  },
+  {
+    "marca": "Avon",
+    "produto": "Garrafa Innovaware Mini",
+    "linha": "Tritec",
+    "variacao": "Pink",
+    "detalhe": "",
+    "categoria": "Garrafas e acessórios",
+    "imagem": "./Imagens/garrafas.jpg",
+    "imagemAlt": "Imagem ilustrativa de produto da categoria Garrafas e acessórios"
+  },
+  {
+    "marca": "Avon",
+    "produto": "Garrafa Innovaware Mini",
+    "linha": "Tritec",
+    "variacao": "Verde Tifany",
+    "detalhe": "",
+    "categoria": "Garrafas e acessórios",
+    "imagem": "./Imagens/garrafas.jpg",
+    "imagemAlt": "Imagem ilustrativa de produto da categoria Garrafas e acessórios"
+  },
+  {
+    "marca": "Avon",
+    "produto": "Garrafa Innovaware Giga",
+    "linha": "Tritec",
+    "variacao": "Preto",
+    "detalhe": "",
+    "categoria": "Garrafas e acessórios",
+    "imagem": "./Imagens/garrafas.jpg",
+    "imagemAlt": "Imagem ilustrativa de produto da categoria Garrafas e acessórios"
+  },
+  {
+    "marca": "Avon",
+    "produto": "Garrafa Innovaware Mini",
+    "linha": "Tritec",
+    "variacao": "Preta",
+    "detalhe": "",
+    "categoria": "Garrafas e acessórios",
+    "imagem": "./Imagens/garrafas.jpg",
+    "imagemAlt": "Imagem ilustrativa de produto da categoria Garrafas e acessórios"
+  },
+  {
+    "marca": "Avon",
+    "produto": "Copo Café",
+    "linha": "Plasútil",
+    "variacao": "Fim De Ano",
+    "detalhe": "",
+    "categoria": "Casa e cozinha",
+    "imagem": "./Imagens/casa.jpg",
+    "imagemAlt": "Imagem ilustrativa de produto da categoria Casa e cozinha"
+  },
+  {
+    "marca": "Avon",
+    "produto": "Organizador Armário e Geladeira Alto",
+    "linha": "Plasutil",
+    "variacao": "Branco Chantilly",
+    "detalhe": "",
+    "categoria": "Cuidados pessoais",
+    "imagem": "./Imagens/creme-corporal.jpg",
+    "imagemAlt": "Imagem ilustrativa de produto da categoria Cuidados pessoais"
+  },
+  {
+    "marca": "Avon",
+    "produto": "Panela",
+    "linha": "Panela Oval",
+    "variacao": "Verde",
+    "detalhe": "",
+    "categoria": "Casa e cozinha",
+    "imagem": "./Imagens/casa.jpg",
+    "imagemAlt": "Imagem ilustrativa de produto da categoria Casa e cozinha"
+  },
+  {
+    "marca": "Avon",
+    "produto": "Pote",
+    "linha": "Pote Mantimento",
+    "variacao": "Azul",
+    "detalhe": "",
+    "categoria": "Casa e cozinha",
+    "imagem": "./Imagens/casa.jpg",
+    "imagemAlt": "Imagem ilustrativa de produto da categoria Casa e cozinha"
+  },
+  {
+    "marca": "Avon",
+    "produto": "Porta Metades Cebola",
+    "linha": "Porta Metades Cebola",
+    "variacao": "Roxo",
+    "detalhe": "",
+    "categoria": "Cuidados pessoais",
+    "imagem": "./Imagens/creme-corporal.jpg",
+    "imagemAlt": "Imagem ilustrativa de produto da categoria Cuidados pessoais"
+  },
+  {
+    "marca": "Avon",
+    "produto": "Porta Mortadela",
+    "linha": "Plasutil",
+    "variacao": "Vilho",
+    "detalhe": "",
+    "categoria": "Cuidados pessoais",
+    "imagem": "./Imagens/creme-corporal.jpg",
+    "imagemAlt": "Imagem ilustrativa de produto da categoria Cuidados pessoais"
+  },
+  {
+    "marca": "Avon",
+    "produto": "Panela",
+    "linha": "Panela De Microondas",
+    "variacao": "Rosa",
+    "detalhe": "",
+    "categoria": "Casa e cozinha",
+    "imagem": "./Imagens/casa.jpg",
+    "imagemAlt": "Imagem ilustrativa de produto da categoria Casa e cozinha"
+  },
+  {
+    "marca": "Avon",
+    "produto": "Panela",
+    "linha": "Panela De Microondas",
+    "variacao": "Roxo",
+    "detalhe": "",
+    "categoria": "Casa e cozinha",
+    "imagem": "./Imagens/casa.jpg",
+    "imagemAlt": "Imagem ilustrativa de produto da categoria Casa e cozinha"
+  },
+  {
+    "marca": "Avon",
+    "produto": "Panela",
+    "linha": "Panela De Microondas",
+    "variacao": "Vermelho",
+    "detalhe": "",
+    "categoria": "Casa e cozinha",
+    "imagem": "./Imagens/casa.jpg",
+    "imagemAlt": "Imagem ilustrativa de produto da categoria Casa e cozinha"
+  },
+  {
+    "marca": "Avon",
+    "produto": "Pote De Amaciante",
+    "linha": "Plasutil",
+    "variacao": "Azul",
+    "detalhe": "",
+    "categoria": "Casa e cozinha",
+    "imagem": "./Imagens/casa.jpg",
+    "imagemAlt": "Imagem ilustrativa de produto da categoria Casa e cozinha"
+  },
+  {
+    "marca": "Avon",
+    "produto": "Travessas De Vidro",
+    "linha": "Marinex",
+    "variacao": "Tradicional",
+    "detalhe": "",
+    "categoria": "Casa e cozinha",
+    "imagem": "./Imagens/casa.jpg",
+    "imagemAlt": "Imagem ilustrativa de produto da categoria Casa e cozinha"
+  },
+  {
+    "marca": "Avon",
+    "produto": "Canelado",
+    "linha": "Conjunto Canelado Oval PMG",
+    "variacao": "Rosa",
+    "detalhe": "",
+    "categoria": "Cuidados pessoais",
+    "imagem": "./Imagens/creme-corporal.jpg",
+    "imagemAlt": "Imagem ilustrativa de produto da categoria Cuidados pessoais"
+  },
+  {
+    "marca": "Avon",
+    "produto": "Potes Armazenar",
+    "linha": "Eco Embalagem",
+    "variacao": "Vermelho",
+    "detalhe": "Kit",
+    "categoria": "Casa e cozinha",
+    "imagem": "./Imagens/casa.jpg",
+    "imagemAlt": "Imagem ilustrativa de produto da categoria Casa e cozinha"
+  },
+  {
+    "marca": "Avon",
+    "produto": "Jogo De Potes",
+    "linha": "Eco Embalagem",
+    "variacao": "Vinho",
+    "detalhe": "Kit",
+    "categoria": "Casa e cozinha",
+    "imagem": "./Imagens/casa.jpg",
+    "imagemAlt": "Imagem ilustrativa de produto da categoria Casa e cozinha"
+  },
+  {
+    "marca": "Avon",
+    "produto": "Escorredor Extensível",
+    "linha": "Escorredor Extensível Trigo",
+    "variacao": "Azul",
+    "detalhe": "",
+    "categoria": "Casa e cozinha",
+    "imagem": "./Imagens/casa.jpg",
+    "imagemAlt": "Imagem ilustrativa de produto da categoria Casa e cozinha"
+  },
+  {
+    "marca": "Avon",
+    "produto": "Escorreddor Ajustavel De Pia",
+    "linha": "Eco Embalagem",
+    "variacao": "Verde Menta (Candy)",
+    "detalhe": "",
+    "categoria": "Cuidados pessoais",
+    "imagem": "./Imagens/creme-corporal.jpg",
+    "imagemAlt": "Imagem ilustrativa de produto da categoria Cuidados pessoais"
+  },
+  {
+    "marca": "Avon",
+    "produto": "Tampa Unitária Microondas",
+    "linha": "Eco Embalagem",
+    "variacao": "Verde",
+    "detalhe": "",
+    "categoria": "Casa e cozinha",
+    "imagem": "./Imagens/casa.jpg",
+    "imagemAlt": "Imagem ilustrativa de produto da categoria Casa e cozinha"
+  },
+  {
+    "marca": "Avon",
+    "produto": "Acendedor De Fogão",
+    "linha": "Eco Embalagem",
+    "variacao": "Azul, Branco e Amarelo (Esplendor)",
+    "detalhe": "",
+    "categoria": "Casa e cozinha",
+    "imagem": "./Imagens/casa.jpg",
+    "imagemAlt": "Imagem ilustrativa de produto da categoria Casa e cozinha"
+  },
+  {
+    "marca": "Avon",
+    "produto": "Acendedor De Fogão",
+    "linha": "Eco Embalagem",
+    "variacao": "Azul e Braco (Stitch)",
+    "detalhe": "",
+    "categoria": "Casa e cozinha",
+    "imagem": "./Imagens/casa.jpg",
+    "imagemAlt": "Imagem ilustrativa de produto da categoria Casa e cozinha"
+  },
+  {
+    "marca": "Avon",
+    "produto": "Espelho",
+    "linha": "Espelho Com Luz",
+    "variacao": "Tradicional",
+    "detalhe": "",
+    "categoria": "Casa e cozinha",
+    "imagem": "./Imagens/casa.jpg",
+    "imagemAlt": "Imagem ilustrativa de produto da categoria Casa e cozinha"
+  },
+  {
+    "marca": "Avon",
+    "produto": "Aromatizante De Ambientes",
+    "linha": "Celebração",
+    "variacao": "Figo, Orquídea & Musk",
+    "detalhe": "",
+    "categoria": "Casa e cozinha",
+    "imagem": "./Imagens/casa.jpg",
+    "imagemAlt": "Imagem ilustrativa de produto da categoria Casa e cozinha"
+  },
+  {
+    "marca": "Avon",
+    "produto": "Aromatizante De Ambientes",
+    "linha": "Alegria e Energia",
+    "variacao": "Lima, Pimenta Rosa & Ylang Ylang",
+    "detalhe": "",
+    "categoria": "Casa e cozinha",
+    "imagem": "./Imagens/casa.jpg",
+    "imagemAlt": "Imagem ilustrativa de produto da categoria Casa e cozinha"
+  },
+  {
+    "marca": "Avon",
+    "produto": "Porta Acetona",
+    "linha": "Landh's",
+    "variacao": "Tradicional",
+    "detalhe": "",
+    "categoria": "Casa e cozinha",
+    "imagem": "./Imagens/casa.jpg",
+    "imagemAlt": "Imagem ilustrativa de produto da categoria Casa e cozinha"
+  },
+  {
+    "marca": "Avon",
+    "produto": "Aromatizante De Ambientes",
+    "linha": "Frescor e Leveza",
+    "variacao": "Mente, Alecrim & Patchouli",
+    "detalhe": "",
+    "categoria": "Casa e cozinha",
+    "imagem": "./Imagens/casa.jpg",
+    "imagemAlt": "Imagem ilustrativa de produto da categoria Casa e cozinha"
+  },
+  {
+    "marca": "Avon",
+    "produto": "Saboneteira",
+    "linha": "Marilu",
+    "variacao": "Turquesa",
+    "detalhe": "",
+    "categoria": "Cuidados pessoais",
+    "imagem": "./Imagens/creme-corporal.jpg",
+    "imagemAlt": "Imagem ilustrativa de produto da categoria Cuidados pessoais"
+  },
+  {
+    "marca": "Avon",
+    "produto": "Saboneteira",
+    "linha": "Marilu",
+    "variacao": "Rosa",
+    "detalhe": "",
+    "categoria": "Cuidados pessoais",
+    "imagem": "./Imagens/creme-corporal.jpg",
+    "imagemAlt": "Imagem ilustrativa de produto da categoria Cuidados pessoais"
+  },
+  {
+    "marca": "Avon",
+    "produto": "Esponja Para Sabonete",
+    "linha": "Eco Embalagem",
+    "variacao": "Verde",
+    "detalhe": "",
+    "categoria": "Cuidados pessoais",
+    "imagem": "./Imagens/creme-corporal.jpg",
+    "imagemAlt": "Imagem ilustrativa de produto da categoria Cuidados pessoais"
+  },
+  {
+    "marca": "Avon",
+    "produto": "Cortador De Pepino Plastico Em Espiral",
+    "linha": "Suncook",
+    "variacao": "Azul Claro",
+    "detalhe": "",
+    "categoria": "Casa e cozinha",
+    "imagem": "./Imagens/casa.jpg",
+    "imagemAlt": "Imagem ilustrativa de produto da categoria Casa e cozinha"
+  },
+  {
+    "marca": "Avon",
+    "produto": "Porta Escova De Dentes",
+    "linha": "Plasutil",
+    "variacao": "Rosa",
+    "detalhe": "",
+    "categoria": "Casa e cozinha",
+    "imagem": "./Imagens/casa.jpg",
+    "imagemAlt": "Imagem ilustrativa de produto da categoria Casa e cozinha"
+  },
+  {
+    "marca": "Avon",
+    "produto": "Lixa Confort Redesenho",
+    "linha": "Landh's",
+    "variacao": "Azul Claro",
+    "detalhe": "",
+    "categoria": "Casa e cozinha",
+    "imagem": "./Imagens/casa.jpg",
+    "imagemAlt": "Imagem ilustrativa de produto da categoria Casa e cozinha"
+  },
+  {
+    "marca": "Avon",
+    "produto": "Escova Desembarçadora Color",
+    "linha": "Landh's",
+    "variacao": "Roxo",
+    "detalhe": "",
+    "categoria": "Cuidados pessoais",
+    "imagem": "./Imagens/creme-corporal.jpg",
+    "imagemAlt": "Imagem ilustrativa de produto da categoria Cuidados pessoais"
+  },
+  {
+    "marca": "Avon",
+    "produto": "Lixas",
+    "linha": "Landh's",
+    "variacao": "Variado",
+    "detalhe": "Kit",
+    "categoria": "Casa e cozinha",
+    "imagem": "./Imagens/casa.jpg",
+    "imagemAlt": "Imagem ilustrativa de produto da categoria Casa e cozinha"
+  },
+  {
+    "marca": "Avon",
+    "produto": "Pente Para Banho",
+    "linha": "Marilu",
+    "variacao": "Rosa",
+    "detalhe": "",
+    "categoria": "Cabelos",
+    "imagem": "./Imagens/cabelos.jpg",
+    "imagemAlt": "Imagem ilustrativa de produto da categoria Cabelos"
+  },
+  {
+    "marca": "Avon",
+    "produto": "Porta Escova",
+    "linha": "Marilu",
+    "variacao": "Turquesa",
+    "detalhe": "",
+    "categoria": "Cuidados pessoais",
+    "imagem": "./Imagens/creme-corporal.jpg",
+    "imagemAlt": "Imagem ilustrativa de produto da categoria Cuidados pessoais"
+  },
+  {
+    "marca": "Avon",
+    "produto": "Licha De Unha",
+    "linha": "BeBeauty",
+    "variacao": "Colorido",
+    "detalhe": "Com Cortador De Unha",
+    "categoria": "Cuidados pessoais",
+    "imagem": "./Imagens/creme-corporal.jpg",
+    "imagemAlt": "Imagem ilustrativa de produto da categoria Cuidados pessoais"
+  },
+  {
+    "marca": "Avon",
+    "produto": "Pente De Cabelo",
+    "linha": "Condor",
+    "variacao": "Essencial",
+    "detalhe": "Kit",
+    "categoria": "Cabelos",
+    "imagem": "./Imagens/cabelos.jpg",
+    "imagemAlt": "Imagem ilustrativa de produto da categoria Cabelos"
+  },
+  {
+    "marca": "Avon",
+    "produto": "Pente De Cabelo",
+    "linha": "Condor",
+    "variacao": "Life Cor Pink",
+    "detalhe": "Kit",
+    "categoria": "Cabelos",
+    "imagem": "./Imagens/cabelos.jpg",
+    "imagemAlt": "Imagem ilustrativa de produto da categoria Cabelos"
+  },
+  {
+    "marca": "Avon",
+    "produto": "Porta Escova De Dentes",
+    "linha": "Plasutil",
+    "variacao": "Preto",
+    "detalhe": "",
+    "categoria": "Casa e cozinha",
+    "imagem": "./Imagens/casa.jpg",
+    "imagemAlt": "Imagem ilustrativa de produto da categoria Casa e cozinha"
+  },
+  {
+    "marca": "Avon",
+    "produto": "Porta Escova De Dentes",
+    "linha": "Plasutil",
+    "variacao": "Verde",
+    "detalhe": "",
+    "categoria": "Casa e cozinha",
+    "imagem": "./Imagens/casa.jpg",
+    "imagemAlt": "Imagem ilustrativa de produto da categoria Casa e cozinha"
+  },
+  {
+    "marca": "Avon",
+    "produto": "Lima Para os Pés",
+    "linha": "Marco Boni",
+    "variacao": "Rosa",
+    "detalhe": "",
+    "categoria": "Casa e cozinha",
+    "imagem": "./Imagens/casa.jpg",
+    "imagemAlt": "Imagem ilustrativa de produto da categoria Casa e cozinha"
+  },
+  {
+    "marca": "Avon",
+    "produto": "Boxer",
+    "linha": "Modela Beaut",
+    "variacao": "Pink",
+    "detalhe": "",
+    "categoria": "Garrafas e acessórios",
+    "imagem": "./Imagens/acessorios.jpg",
+    "imagemAlt": "Imagem ilustrativa de produto da categoria Garrafas e acessórios"
+  },
+  {
+    "marca": "Avon",
+    "produto": "Só Pés",
+    "linha": "Meia Soft Gel",
+    "variacao": "Tradicional",
+    "detalhe": "",
+    "categoria": "Cuidados pessoais",
+    "imagem": "./Imagens/creme-corporal.jpg",
+    "imagemAlt": "Imagem ilustrativa de produto da categoria Cuidados pessoais"
+  },
+  {
+    "marca": "Avon",
+    "produto": "Só Pés",
+    "linha": "Biqueira Gel",
+    "variacao": "Tradicional",
+    "detalhe": "",
+    "categoria": "Cuidados pessoais",
+    "imagem": "./Imagens/creme-corporal.jpg",
+    "imagemAlt": "Imagem ilustrativa de produto da categoria Cuidados pessoais"
+  },
+  {
+    "marca": "Avon",
+    "produto": "Bermuda Alta",
+    "linha": "Model Up",
+    "variacao": "Areia",
+    "detalhe": "",
+    "categoria": "Garrafas e acessórios",
+    "imagem": "./Imagens/acessorios.jpg",
+    "imagemAlt": "Imagem ilustrativa de produto da categoria Garrafas e acessórios"
+  },
+  {
+    "marca": "Avon",
+    "produto": "Acendedor de Fogão",
+    "linha": "Eco Embalagem",
+    "variacao": "Branco, Rosa, e Vinho (Outono)",
+    "detalhe": "",
+    "categoria": "Casa e cozinha",
+    "imagem": "./Imagens/casa.jpg",
+    "imagemAlt": "Imagem ilustrativa de produto da categoria Casa e cozinha"
+  },
+  {
+    "marca": "Avon",
+    "produto": "Porta Escova De Dentes",
+    "linha": "Marilu",
+    "variacao": "Rosa",
+    "detalhe": "",
+    "categoria": "Casa e cozinha",
+    "imagem": "./Imagens/casa.jpg",
+    "imagemAlt": "Imagem ilustrativa de produto da categoria Casa e cozinha"
+  },
+  {
+    "marca": "Avon",
+    "produto": "Touca Metalizada",
+    "linha": "Hair Hydration",
+    "variacao": "Tradicional",
+    "detalhe": "Vertix Professional",
+    "categoria": "Cabelos",
+    "imagem": "./Imagens/cabelos.jpg",
+    "imagemAlt": "Imagem ilustrativa de produto da categoria Cabelos"
+  },
+  {
+    "marca": "Avon",
+    "produto": "Touca de Banho",
+    "linha": "Plast Leo",
+    "variacao": "Tradicional",
+    "detalhe": "",
+    "categoria": "Cabelos",
+    "imagem": "./Imagens/cabelos.jpg",
+    "imagemAlt": "Imagem ilustrativa de produto da categoria Cabelos"
+  },
+  {
+    "marca": "Avon",
+    "produto": "Touca Metalizada",
+    "linha": "Plast Leo",
+    "variacao": "Rosa",
+    "detalhe": "",
+    "categoria": "Cabelos",
+    "imagem": "./Imagens/cabelos.jpg",
+    "imagemAlt": "Imagem ilustrativa de produto da categoria Cabelos"
+  },
+  {
+    "marca": "Avon",
+    "produto": "Touca De Cetim",
+    "linha": "Eco Embalagem",
+    "variacao": "Rosa",
+    "detalhe": "",
+    "categoria": "Cabelos",
+    "imagem": "./Imagens/cabelos.jpg",
+    "imagemAlt": "Imagem ilustrativa de produto da categoria Cabelos"
+  },
+  {
+    "marca": "Avon",
+    "produto": "Toalha Para Cabelo",
+    "linha": "Eco Embalagem",
+    "variacao": "Nova",
+    "detalhe": "",
+    "categoria": "Cabelos",
+    "imagem": "./Imagens/cabelos.jpg",
+    "imagemAlt": "Imagem ilustrativa de produto da categoria Cabelos"
+  },
+  {
+    "marca": "Avon",
+    "produto": "Touca De Cetim",
+    "linha": "Eco Embalagem",
+    "variacao": "Verde",
+    "detalhe": "",
+    "categoria": "Cabelos",
+    "imagem": "./Imagens/cabelos.jpg",
+    "imagemAlt": "Imagem ilustrativa de produto da categoria Cabelos"
+  },
+  {
+    "marca": "Avon",
+    "produto": "Batom Líquido",
+    "linha": "Power Stay",
+    "variacao": "Púrpura Deslumbrante",
+    "detalhe": "",
+    "categoria": "Maquiagem",
+    "imagem": "./Imagens/maquiagem.jpg",
+    "imagemAlt": "Imagem ilustrativa de produto da categoria Maquiagem"
+  },
+  {
+    "marca": "Avon",
+    "produto": "Gloss Labial",
+    "linha": "Lip Gloss",
+    "variacao": "Marrom Must Have",
+    "detalhe": "",
+    "categoria": "Maquiagem",
+    "imagem": "./Imagens/maquiagem.jpg",
+    "imagemAlt": "Imagem ilustrativa de produto da categoria Maquiagem"
+  },
+  {
+    "marca": "Avon",
+    "produto": "Batom Líquido",
+    "linha": "Power Stay",
+    "variacao": "Nude Perola",
+    "detalhe": "",
+    "categoria": "Maquiagem",
+    "imagem": "./Imagens/maquiagem.jpg",
+    "imagemAlt": "Imagem ilustrativa de produto da categoria Maquiagem"
+  },
+  {
+    "marca": "Avon",
+    "produto": "Batom Líquido",
+    "linha": "Power Stay",
+    "variacao": "Marsala Radiante",
+    "detalhe": "",
+    "categoria": "Maquiagem",
+    "imagem": "./Imagens/maquiagem.jpg",
+    "imagemAlt": "Imagem ilustrativa de produto da categoria Maquiagem"
+  },
+  {
+    "marca": "Avon",
+    "produto": "Batom Líquido",
+    "linha": "Power Stay",
+    "variacao": "Malva Luminoso",
+    "detalhe": "",
+    "categoria": "Maquiagem",
+    "imagem": "./Imagens/maquiagem.jpg",
+    "imagemAlt": "Imagem ilustrativa de produto da categoria Maquiagem"
+  },
+  {
+    "marca": "Avon",
+    "produto": "Batom Líquido",
+    "linha": "Power Stay",
+    "variacao": "Nude Iluminado",
+    "detalhe": "",
+    "categoria": "Maquiagem",
+    "imagem": "./Imagens/maquiagem.jpg",
+    "imagemAlt": "Imagem ilustrativa de produto da categoria Maquiagem"
+  },
+  {
+    "marca": "Avon",
+    "produto": "Gloss Labial",
+    "linha": "Lip Gloss",
+    "variacao": "Nude Glow",
+    "detalhe": "",
+    "categoria": "Maquiagem",
+    "imagem": "./Imagens/maquiagem.jpg",
+    "imagemAlt": "Imagem ilustrativa de produto da categoria Maquiagem"
+  },
+  {
+    "marca": "Avon",
+    "produto": "Gloss Labial",
+    "linha": "Lip Gloss",
+    "variacao": "Rosa Impacto",
+    "detalhe": "",
+    "categoria": "Maquiagem",
+    "imagem": "./Imagens/maquiagem.jpg",
+    "imagemAlt": "Imagem ilustrativa de produto da categoria Maquiagem"
+  },
+  {
+    "marca": "Avon",
+    "produto": "Corretivo Líquido",
+    "linha": "Power Stay",
+    "variacao": "235 N",
+    "detalhe": "",
+    "categoria": "Maquiagem",
+    "imagem": "./Imagens/maquiagem.jpg",
+    "imagemAlt": "Imagem ilustrativa de produto da categoria Maquiagem"
+  },
+  {
+    "marca": "Avon",
+    "produto": "Corretivo Líquido",
+    "linha": "Power Stay",
+    "variacao": "135 N",
+    "detalhe": "",
+    "categoria": "Maquiagem",
+    "imagem": "./Imagens/maquiagem.jpg",
+    "imagemAlt": "Imagem ilustrativa de produto da categoria Maquiagem"
+  },
+  {
+    "marca": "Avon",
+    "produto": "Batom Líquido",
+    "linha": "Power Stay",
+    "variacao": "Magenta Reluzente",
+    "detalhe": "",
+    "categoria": "Maquiagem",
+    "imagem": "./Imagens/maquiagem.jpg",
+    "imagemAlt": "Imagem ilustrativa de produto da categoria Maquiagem"
+  },
+  {
+    "marca": "Avon",
+    "produto": "Gloss Labial",
+    "linha": "Lip Gloss",
+    "variacao": "Nude Rubi",
+    "detalhe": "",
+    "categoria": "Maquiagem",
+    "imagem": "./Imagens/maquiagem.jpg",
+    "imagemAlt": "Imagem ilustrativa de produto da categoria Maquiagem"
+  },
+  {
+    "marca": "Avon",
+    "produto": "Gloss Labial",
+    "linha": "Lip Gloss",
+    "variacao": "Rosa Wow",
+    "detalhe": "",
+    "categoria": "Maquiagem",
+    "imagem": "./Imagens/maquiagem.jpg",
+    "imagemAlt": "Imagem ilustrativa de produto da categoria Maquiagem"
+  },
+  {
+    "marca": "Avon",
+    "produto": "Batom Líquido",
+    "linha": "Power Stay",
+    "variacao": "Cereja Brilhante",
+    "detalhe": "",
+    "categoria": "Maquiagem",
+    "imagem": "./Imagens/maquiagem.jpg",
+    "imagemAlt": "Imagem ilustrativa de produto da categoria Maquiagem"
+  },
+  {
+    "marca": "Avon",
+    "produto": "Batom Líquido",
+    "linha": "Power Stay",
+    "variacao": "Framboesa Radiante",
+    "detalhe": "",
+    "categoria": "Maquiagem",
+    "imagem": "./Imagens/maquiagem.jpg",
+    "imagemAlt": "Imagem ilustrativa de produto da categoria Maquiagem"
+  },
+  {
+    "marca": "Avon",
+    "produto": "Batom Líquido",
+    "linha": "Power Stay",
+    "variacao": "Marrom Brilhante",
+    "detalhe": "",
+    "categoria": "Maquiagem",
+    "imagem": "./Imagens/maquiagem.jpg",
+    "imagemAlt": "Imagem ilustrativa de produto da categoria Maquiagem"
+  },
+  {
+    "marca": "Avon",
+    "produto": "Batom Líquido",
+    "linha": "Power Stay",
+    "variacao": "Rosa Luminoso",
+    "detalhe": "",
+    "categoria": "Maquiagem",
+    "imagem": "./Imagens/maquiagem.jpg",
+    "imagemAlt": "Imagem ilustrativa de produto da categoria Maquiagem"
+  },
+  {
+    "marca": "Avon",
+    "produto": "Corretivo Líquido",
+    "linha": "Power Stay",
+    "variacao": "115 Q",
+    "detalhe": "",
+    "categoria": "Maquiagem",
+    "imagem": "./Imagens/maquiagem.jpg",
+    "imagemAlt": "Imagem ilustrativa de produto da categoria Maquiagem"
+  },
+  {
+    "marca": "Avon",
+    "produto": "Máscara Pra Cílios",
+    "linha": "Extravagant",
+    "variacao": "Preto",
+    "detalhe": "Á Prova D'água",
+    "categoria": "Maquiagem",
+    "imagem": "./Imagens/maquiagem.jpg",
+    "imagemAlt": "Imagem ilustrativa de produto da categoria Maquiagem"
+  },
+  {
+    "marca": "Avon",
+    "produto": "Creme Para Mãos",
+    "linha": "Care",
+    "variacao": "Macadâmia",
+    "detalhe": "",
+    "categoria": "Cuidados pessoais",
+    "imagem": "./Imagens/creme-corporal.jpg",
+    "imagemAlt": "Imagem ilustrativa de produto da categoria Cuidados pessoais"
+  },
+  {
+    "marca": "Avon",
+    "produto": "Sérum de Tratamento Labial",
+    "linha": "Renew",
+    "variacao": "Tradicional",
+    "detalhe": "",
+    "categoria": "Cuidados pessoais",
+    "imagem": "./Imagens/skincare.jpg",
+    "imagemAlt": "Imagem ilustrativa de produto da categoria Cuidados pessoais"
+  },
+  {
+    "marca": "Avon",
+    "produto": "Creme Desodorante Hidratante Para Pés",
+    "linha": "Care",
+    "variacao": "Tradicional",
+    "detalhe": "",
+    "categoria": "Cuidados pessoais",
+    "imagem": "./Imagens/creme-corporal.jpg",
+    "imagemAlt": "Imagem ilustrativa de produto da categoria Cuidados pessoais"
+  },
+  {
+    "marca": "Avon",
+    "produto": "Lápis De Sombrancelhas",
+    "linha": "Color Trend",
+    "variacao": "Escuro",
+    "detalhe": "",
+    "categoria": "Maquiagem",
+    "imagem": "./Imagens/maquiagem.jpg",
+    "imagemAlt": "Imagem ilustrativa de produto da categoria Maquiagem"
+  },
+  {
+    "marca": "Avon",
+    "produto": "Lápis Delineador Para os Olhos",
+    "linha": "Color Trend",
+    "variacao": "Preto Matte",
+    "detalhe": "",
+    "categoria": "Maquiagem",
+    "imagem": "./Imagens/maquiagem.jpg",
+    "imagemAlt": "Imagem ilustrativa de produto da categoria Maquiagem"
+  },
+  {
+    "marca": "Avon",
+    "produto": "Lápis Delineador Para os Olhos",
+    "linha": "Color Trend",
+    "variacao": "Marrom Matte",
+    "detalhe": "",
+    "categoria": "Maquiagem",
+    "imagem": "./Imagens/maquiagem.jpg",
+    "imagemAlt": "Imagem ilustrativa de produto da categoria Maquiagem"
+  },
+  {
+    "marca": "Avon",
+    "produto": "Delineador Retrátil Para Olhos",
+    "linha": "Color Trend",
+    "variacao": "Vibes de Fogo",
+    "detalhe": "",
+    "categoria": "Maquiagem",
+    "imagem": "./Imagens/maquiagem.jpg",
+    "imagemAlt": "Imagem ilustrativa de produto da categoria Maquiagem"
+  },
+  {
+    "marca": "Avon",
+    "produto": "Lápis Delineador Para os Olhos e Boca",
+    "linha": "Color Trend",
+    "variacao": "Belga/Brownie",
+    "detalhe": "Kiss",
+    "categoria": "Maquiagem",
+    "imagem": "./Imagens/maquiagem.jpg",
+    "imagemAlt": "Imagem ilustrativa de produto da categoria Maquiagem"
+  },
+  {
+    "marca": "Avon",
+    "produto": "Delineador Líquido Para Olhos",
+    "linha": "Color Trend",
+    "variacao": "Rosa Verão",
+    "detalhe": "",
+    "categoria": "Maquiagem",
+    "imagem": "./Imagens/maquiagem.jpg",
+    "imagemAlt": "Imagem ilustrativa de produto da categoria Maquiagem"
+  },
+  {
+    "marca": "Avon",
+    "produto": "Esmalte",
+    "linha": "Color Trend",
+    "variacao": "Meu Pink Favorito",
+    "detalhe": "",
+    "categoria": "Maquiagem",
+    "imagem": "./Imagens/maquiagem.jpg",
+    "imagemAlt": "Imagem ilustrativa de produto da categoria Maquiagem"
+  },
+  {
+    "marca": "Avon",
+    "produto": "Maquiagem Facial em Barra",
+    "linha": "Color Trend",
+    "variacao": "Rose Pop",
+    "detalhe": "",
+    "categoria": "Maquiagem",
+    "imagem": "./Imagens/skincare.jpg",
+    "imagemAlt": "Imagem ilustrativa de produto da categoria Maquiagem"
+  },
+  {
+    "marca": "Avon",
+    "produto": "Creme Facial",
+    "linha": "Care",
+    "variacao": "Tradicional",
+    "detalhe": "Face",
+    "categoria": "Cuidados pessoais",
+    "imagem": "./Imagens/skincare.jpg",
+    "imagemAlt": "Imagem ilustrativa de produto da categoria Cuidados pessoais"
+  },
+  {
+    "marca": "Avon",
+    "produto": "Esmalte",
+    "linha": "Color Trend",
+    "variacao": "Prata Glitter",
+    "detalhe": "",
+    "categoria": "Maquiagem",
+    "imagem": "./Imagens/maquiagem.jpg",
+    "imagemAlt": "Imagem ilustrativa de produto da categoria Maquiagem"
+  },
+  {
+    "marca": "Avon",
+    "produto": "Esmalte",
+    "linha": "Color Trend",
+    "variacao": "Cappuccino Cremoso",
+    "detalhe": "",
+    "categoria": "Maquiagem",
+    "imagem": "./Imagens/maquiagem.jpg",
+    "imagemAlt": "Imagem ilustrativa de produto da categoria Maquiagem"
+  },
+  {
+    "marca": "Avon",
+    "produto": "Esmalte",
+    "linha": "Color Trend",
+    "variacao": "Nude Futurista",
+    "detalhe": "",
+    "categoria": "Maquiagem",
+    "imagem": "./Imagens/maquiagem.jpg",
+    "imagemAlt": "Imagem ilustrativa de produto da categoria Maquiagem"
+  },
+  {
+    "marca": "Avon",
+    "produto": "Cobertura Brilhante e Secagem Rápida Para Esmaltes",
+    "linha": "Color Trend",
+    "variacao": "Tradicional",
+    "detalhe": "",
+    "categoria": "Maquiagem",
+    "imagem": "./Imagens/maquiagem.jpg",
+    "imagemAlt": "Imagem ilustrativa de produto da categoria Maquiagem"
+  },
+  {
+    "marca": "Avon",
+    "produto": "Esmalte",
+    "linha": "Color Trend",
+    "variacao": "Flor do Campo",
+    "detalhe": "",
+    "categoria": "Maquiagem",
+    "imagem": "./Imagens/maquiagem.jpg",
+    "imagemAlt": "Imagem ilustrativa de produto da categoria Maquiagem"
+  },
+  {
+    "marca": "Avon",
+    "produto": "Sérum de Tratamento Finalizador",
+    "linha": "Advance Techniques",
+    "variacao": "Reconstrução Extrema",
+    "detalhe": "",
+    "categoria": "Cuidados pessoais",
+    "imagem": "./Imagens/skincare.jpg",
+    "imagemAlt": "Imagem ilustrativa de produto da categoria Cuidados pessoais"
+  },
+  {
+    "marca": "Avon",
+    "produto": "Esfoliante Facial de Argila",
+    "linha": "Clearskin",
+    "variacao": "Rosa",
+    "detalhe": "",
+    "categoria": "Cuidados pessoais",
+    "imagem": "./Imagens/skincare.jpg",
+    "imagemAlt": "Imagem ilustrativa de produto da categoria Cuidados pessoais"
+  },
+  {
+    "marca": "Avon",
+    "produto": "Creme Facial Antissinais",
+    "linha": "Care",
+    "variacao": "Tradicional",
+    "detalhe": "",
+    "categoria": "Cuidados pessoais",
+    "imagem": "./Imagens/skincare.jpg",
+    "imagemAlt": "Imagem ilustrativa de produto da categoria Cuidados pessoais"
+  },
+  {
+    "marca": "Avon",
+    "produto": "Base Compacta",
+    "linha": "Power Stay",
+    "variacao": "Tradicional",
+    "detalhe": "Refil",
+    "categoria": "Maquiagem",
+    "imagem": "./Imagens/maquiagem.jpg",
+    "imagemAlt": "Imagem ilustrativa de produto da categoria Maquiagem"
+  },
+  {
+    "marca": "Avon",
+    "produto": "Batom Líquido",
+    "linha": "Color Trend",
+    "variacao": "Merengue",
+    "detalhe": "",
+    "categoria": "Maquiagem",
+    "imagem": "./Imagens/maquiagem.jpg",
+    "imagemAlt": "Imagem ilustrativa de produto da categoria Maquiagem"
+  },
+  {
+    "marca": "Avon",
+    "produto": "Base Líquida",
+    "linha": "Color Trend",
+    "variacao": "140 Q",
+    "detalhe": "",
+    "categoria": "Maquiagem",
+    "imagem": "./Imagens/maquiagem.jpg",
+    "imagemAlt": "Imagem ilustrativa de produto da categoria Maquiagem"
+  },
+  {
+    "marca": "Avon",
+    "produto": "Base Líquida",
+    "linha": "Power Stay",
+    "variacao": "230 NF",
+    "detalhe": "",
+    "categoria": "Maquiagem",
+    "imagem": "./Imagens/maquiagem.jpg",
+    "imagemAlt": "Imagem ilustrativa de produto da categoria Maquiagem"
+  },
+  {
+    "marca": "Avon",
+    "produto": "Base em Bastão",
+    "linha": "Color Trend",
+    "variacao": "240 N",
+    "detalhe": "FPS 20",
+    "categoria": "Maquiagem",
+    "imagem": "./Imagens/maquiagem.jpg",
+    "imagemAlt": "Imagem ilustrativa de produto da categoria Maquiagem"
+  },
+  {
+    "marca": "Avon",
+    "produto": "Body Splash",
+    "linha": "Aqua Vibe",
+    "variacao": "Lichia e Baunilha",
+    "detalhe": "",
+    "categoria": "Perfumaria",
+    "imagem": "./Imagens/perfumaria.jpg",
+    "imagemAlt": "Imagem ilustrativa de produto da categoria Perfumaria"
+  },
+  {
+    "marca": "Avon",
+    "produto": "Condicionador",
+    "linha": "Advance Techniques",
+    "variacao": "Óleos de Argan & Coco",
+    "detalhe": "",
+    "categoria": "Cabelos",
+    "imagem": "./Imagens/cabelos.jpg",
+    "imagemAlt": "Imagem ilustrativa de produto da categoria Cabelos"
+  },
+  {
+    "marca": "Avon",
+    "produto": "Shampoo",
+    "linha": "Advance Techniques",
+    "variacao": "Óleos de Argan & Coco",
+    "detalhe": "",
+    "categoria": "Cabelos",
+    "imagem": "./Imagens/cabelos.jpg",
+    "imagemAlt": "Imagem ilustrativa de produto da categoria Cabelos"
+  },
+  {
+    "marca": "Avon",
+    "produto": "Creme Finalizador Capilar",
+    "linha": "Advance Techniques",
+    "variacao": "Tratamento Multibenefícios",
+    "detalhe": "",
+    "categoria": "Cabelos",
+    "imagem": "./Imagens/cabelos.jpg",
+    "imagemAlt": "Imagem ilustrativa de produto da categoria Cabelos"
+  },
+  {
+    "marca": "Avon",
+    "produto": "Creme Para Pentear Cabelos Cacheados",
+    "linha": "Advance Techniques",
+    "variacao": "Óleo de Rícino e Complexo de Proteínas",
+    "detalhe": "3ABC",
+    "categoria": "Cabelos",
+    "imagem": "./Imagens/cabelos.jpg",
+    "imagemAlt": "Imagem ilustrativa de produto da categoria Cabelos"
+  },
+  {
+    "marca": "Avon",
+    "produto": "Creme Para Pentear",
+    "linha": "Advance Techniques",
+    "variacao": "Óleos de Argan & Coco",
+    "detalhe": "",
+    "categoria": "Cabelos",
+    "imagem": "./Imagens/cabelos.jpg",
+    "imagemAlt": "Imagem ilustrativa de produto da categoria Cabelos"
+  },
+  {
+    "marca": "Avon",
+    "produto": "Body Splash",
+    "linha": "Aqua Vibe",
+    "variacao": "Pretty Blue",
+    "detalhe": "",
+    "categoria": "Perfumaria",
+    "imagem": "./Imagens/perfumaria.jpg",
+    "imagemAlt": "Imagem ilustrativa de produto da categoria Perfumaria"
+  },
+  {
+    "marca": "Avon",
+    "produto": "Body Splash",
+    "linha": "Aqua Vibe",
+    "variacao": "Baby Smell",
+    "detalhe": "",
+    "categoria": "Perfumaria",
+    "imagem": "./Imagens/perfumaria.jpg",
+    "imagemAlt": "Imagem ilustrativa de produto da categoria Perfumaria"
+  },
+  {
+    "marca": "Avon",
+    "produto": "Body Splash",
+    "linha": "Aqua Vibe",
+    "variacao": "Lavanda",
+    "detalhe": "",
+    "categoria": "Perfumaria",
+    "imagem": "./Imagens/perfumaria.jpg",
+    "imagemAlt": "Imagem ilustrativa de produto da categoria Perfumaria"
+  },
+  {
+    "marca": "Avon",
+    "produto": "Body Splash",
+    "linha": "Aqua Vibe",
+    "variacao": "Chypre",
+    "detalhe": "",
+    "categoria": "Perfumaria",
+    "imagem": "./Imagens/perfumaria.jpg",
+    "imagemAlt": "Imagem ilustrativa de produto da categoria Perfumaria"
+  },
+  {
+    "marca": "Avon",
+    "produto": "Pincel Para Pó",
+    "linha": "Maquiagem",
+    "variacao": "Tradicional",
+    "detalhe": "",
+    "categoria": "Maquiagem",
+    "imagem": "./Imagens/maquiagem.jpg",
+    "imagemAlt": "Imagem ilustrativa de produto da categoria Maquiagem"
+  },
+  {
+    "marca": "Avon",
+    "produto": "Pincel Sombra Duo Blacks",
+    "linha": "Maquiagem",
+    "variacao": "Tradicional",
+    "detalhe": "",
+    "categoria": "Maquiagem",
+    "imagem": "./Imagens/maquiagem.jpg",
+    "imagemAlt": "Imagem ilustrativa de produto da categoria Maquiagem"
+  },
+  {
+    "marca": "Avon",
+    "produto": "Eyebrow Duo Brush Blacks",
+    "linha": "Maquiagem",
+    "variacao": "Tradicional",
+    "detalhe": "",
+    "categoria": "Maquiagem",
+    "imagem": "./Imagens/maquiagem.jpg",
+    "imagemAlt": "Imagem ilustrativa de produto da categoria Maquiagem"
+  },
+  {
+    "marca": "Avon",
+    "produto": "Estojo De Maquiagem",
+    "linha": "Power Stay",
+    "variacao": "Tradicional",
+    "detalhe": "",
+    "categoria": "Maquiagem",
+    "imagem": "./Imagens/maquiagem.jpg",
+    "imagemAlt": "Imagem ilustrativa de produto da categoria Maquiagem"
+  },
+  {
+    "marca": "Avon",
+    "produto": "Lápis Delineador Para os Olhos e Boca",
+    "linha": "Color Trend",
+    "variacao": "Amargo/Dark",
+    "detalhe": "Kiss",
+    "categoria": "Maquiagem",
+    "imagem": "./Imagens/maquiagem.jpg",
+    "imagemAlt": "Imagem ilustrativa de produto da categoria Maquiagem"
+  },
+  {
+    "marca": "Avon",
+    "produto": "Batom",
+    "linha": "Color Trend",
+    "variacao": "Rosa Chiclete",
+    "detalhe": "Kiss Hidra",
+    "categoria": "Maquiagem",
+    "imagem": "./Imagens/maquiagem.jpg",
+    "imagemAlt": "Imagem ilustrativa de produto da categoria Maquiagem"
+  },
+  {
+    "marca": "Avon",
+    "produto": "Máscara Pra Cílios",
+    "linha": "Genius",
+    "variacao": "Multibenefício",
+    "detalhe": "",
+    "categoria": "Maquiagem",
+    "imagem": "./Imagens/maquiagem.jpg",
+    "imagemAlt": "Imagem ilustrativa de produto da categoria Maquiagem"
+  },
+  {
+    "marca": "Avon",
+    "produto": "Máscara Incolor Para Cílios e Sobrancelhas",
+    "linha": "Invisible",
+    "variacao": "Crush",
+    "detalhe": "",
+    "categoria": "Maquiagem",
+    "imagem": "./Imagens/maquiagem.jpg",
+    "imagemAlt": "Imagem ilustrativa de produto da categoria Maquiagem"
+  },
+  {
+    "marca": "Avon",
+    "produto": "Água Micelar de Limpeza Facial",
+    "linha": "Care",
+    "variacao": "Face",
+    "detalhe": "",
+    "categoria": "Cuidados pessoais",
+    "imagem": "./Imagens/skincare.jpg",
+    "imagemAlt": "Imagem ilustrativa de produto da categoria Cuidados pessoais"
+  },
+  {
+    "marca": "Avon",
+    "produto": "Pote Judite Sal",
+    "linha": "Bandeirante",
+    "variacao": "Tradicional",
+    "detalhe": "",
+    "categoria": "Casa e cozinha",
+    "imagem": "./Imagens/casa.jpg",
+    "imagemAlt": "Imagem ilustrativa de produto da categoria Casa e cozinha"
+  },
+  {
+    "marca": "Avon",
+    "produto": "Pote Judite Farrinha",
+    "linha": "Bandeirante",
+    "variacao": "Tradicional",
+    "detalhe": "",
+    "categoria": "Casa e cozinha",
+    "imagem": "./Imagens/casa.jpg",
+    "imagemAlt": "Imagem ilustrativa de produto da categoria Casa e cozinha"
+  },
+  {
+    "marca": "Avon",
+    "produto": "Pote Camélia Feijão",
+    "linha": "Bandeirante",
+    "variacao": "Tradicional",
+    "detalhe": "",
+    "categoria": "Casa e cozinha",
+    "imagem": "./Imagens/casa.jpg",
+    "imagemAlt": "Imagem ilustrativa de produto da categoria Casa e cozinha"
+  },
+  {
+    "marca": "Avon",
+    "produto": "Jogo De Travessas Duo",
+    "linha": "Plasutil",
+    "variacao": "Vermelho",
+    "detalhe": "",
+    "categoria": "Casa e cozinha",
+    "imagem": "./Imagens/casa.jpg",
+    "imagemAlt": "Imagem ilustrativa de produto da categoria Casa e cozinha"
+  },
+  {
+    "marca": "Avon",
+    "produto": "Pote",
+    "linha": "Kit Retangular Raso",
+    "variacao": "Azul",
+    "detalhe": "",
+    "categoria": "Casa e cozinha",
+    "imagem": "./Imagens/casa.jpg",
+    "imagemAlt": "Imagem ilustrativa de produto da categoria Casa e cozinha"
+  },
+  {
+    "marca": "Avon",
+    "produto": "Marmita",
+    "linha": "Marmita Fit Com Divisórias e Tampa",
+    "variacao": "Rosa",
+    "detalhe": "",
+    "categoria": "Casa e cozinha",
+    "imagem": "./Imagens/casa.jpg",
+    "imagemAlt": "Imagem ilustrativa de produto da categoria Casa e cozinha"
+  },
+  {
+    "marca": "Avon",
+    "produto": "Pote",
+    "linha": "Jogo De Potes Quadrado Botanique",
+    "variacao": "Laranja",
+    "detalhe": "",
+    "categoria": "Casa e cozinha",
+    "imagem": "./Imagens/casa.jpg",
+    "imagemAlt": "Imagem ilustrativa de produto da categoria Casa e cozinha"
+  },
+  {
+    "marca": "Avon",
+    "produto": "Pote",
+    "linha": "Jogo De Potes Redondo Botanique",
+    "variacao": "Laranja",
+    "detalhe": "",
+    "categoria": "Casa e cozinha",
+    "imagem": "./Imagens/casa.jpg",
+    "imagemAlt": "Imagem ilustrativa de produto da categoria Casa e cozinha"
+  },
+  {
+    "marca": "Avon",
+    "produto": "Pote",
+    "linha": "Kit De Potes",
+    "variacao": "Azul, Rosa, e Laranja",
+    "detalhe": "",
+    "categoria": "Casa e cozinha",
+    "imagem": "./Imagens/casa.jpg",
+    "imagemAlt": "Imagem ilustrativa de produto da categoria Casa e cozinha"
+  },
+  {
+    "marca": "Avon",
+    "produto": "Fôrma De Pudim",
+    "linha": "Fôrma De Pudim",
+    "variacao": "Vermelha",
+    "detalhe": "",
+    "categoria": "Casa e cozinha",
+    "imagem": "./Imagens/casa.jpg",
+    "imagemAlt": "Imagem ilustrativa de produto da categoria Casa e cozinha"
+  },
+  {
+    "marca": "Avon",
+    "produto": "Panela",
+    "linha": "Panela Para Cozimmento à Vapor",
+    "variacao": "Natural/Vinho/Laranja",
+    "detalhe": "",
+    "categoria": "Casa e cozinha",
+    "imagem": "./Imagens/casa.jpg",
+    "imagemAlt": "Imagem ilustrativa de produto da categoria Casa e cozinha"
+  },
+  {
+    "marca": "Avon",
+    "produto": "Kit Porta Temperos Plug",
+    "linha": "Plasutil",
+    "variacao": "Vermelho",
+    "detalhe": "",
+    "categoria": "Casa e cozinha",
+    "imagem": "./Imagens/casa.jpg",
+    "imagemAlt": "Imagem ilustrativa de produto da categoria Casa e cozinha"
+  },
+  {
+    "marca": "Avon",
+    "produto": "Jogo De Utensílios Culinário",
+    "linha": "Jogo De Utensílios Culinário",
+    "variacao": "Tradicional",
+    "detalhe": "",
+    "categoria": "Casa e cozinha",
+    "imagem": "./Imagens/casa.jpg",
+    "imagemAlt": "Imagem ilustrativa de produto da categoria Casa e cozinha"
+  },
+  {
+    "marca": "Avon",
+    "produto": "Porta Sabonete Líquido Floral",
+    "linha": "Plasutil",
+    "variacao": "Azul",
+    "detalhe": "",
+    "categoria": "Casa e cozinha",
+    "imagem": "./Imagens/sabonetes.jpg",
+    "imagemAlt": "Imagem ilustrativa de produto da categoria Casa e cozinha"
+  },
+  {
+    "marca": "Avon",
+    "produto": "Porta Escova De Dentes Floral",
+    "linha": "Plasutil",
+    "variacao": "Azul",
+    "detalhe": "",
+    "categoria": "Casa e cozinha",
+    "imagem": "./Imagens/casa.jpg",
+    "imagemAlt": "Imagem ilustrativa de produto da categoria Casa e cozinha"
+  },
+  {
+    "marca": "Avon",
+    "produto": "Porta Algodão Floral",
+    "linha": "Plasutil",
+    "variacao": "Azul",
+    "detalhe": "",
+    "categoria": "Casa e cozinha",
+    "imagem": "./Imagens/casa.jpg",
+    "imagemAlt": "Imagem ilustrativa de produto da categoria Casa e cozinha"
+  },
+  {
+    "marca": "Avon",
+    "produto": "Saboneteira Redonda",
+    "linha": "Plasutil",
+    "variacao": "Azul (Stitch)",
+    "detalhe": "",
+    "categoria": "Cuidados pessoais",
+    "imagem": "./Imagens/creme-corporal.jpg",
+    "imagemAlt": "Imagem ilustrativa de produto da categoria Cuidados pessoais"
+  },
+  {
+    "marca": "Avon",
+    "produto": "Garrafa Com Copo",
+    "linha": "Plasutil",
+    "variacao": "Tradicional (Minnie)",
+    "detalhe": "",
+    "categoria": "Garrafas e acessórios",
+    "imagem": "./Imagens/garrafas.jpg",
+    "imagemAlt": "Imagem ilustrativa de produto da categoria Garrafas e acessórios"
+  },
+  {
+    "marca": "Avon",
+    "produto": "Garrafa Com Copo",
+    "linha": "Plasutil",
+    "variacao": "Tradicional (Avengers)",
+    "detalhe": "",
+    "categoria": "Garrafas e acessórios",
+    "imagem": "./Imagens/garrafas.jpg",
+    "imagemAlt": "Imagem ilustrativa de produto da categoria Garrafas e acessórios"
+  },
+  {
+    "marca": "Avon",
+    "produto": "Kit Cozinha",
+    "linha": "Kit Cozinha",
+    "variacao": "Verde",
+    "detalhe": "",
+    "categoria": "Cuidados pessoais",
+    "imagem": "./Imagens/creme-corporal.jpg",
+    "imagemAlt": "Imagem ilustrativa de produto da categoria Cuidados pessoais"
+  },
+  {
+    "marca": "Avon",
+    "produto": "Ralador De Alho",
+    "linha": "Master Chef",
+    "variacao": "Tradicional",
+    "detalhe": "",
+    "categoria": "Casa e cozinha",
+    "imagem": "./Imagens/casa.jpg",
+    "imagemAlt": "Imagem ilustrativa de produto da categoria Casa e cozinha"
+  },
+  {
+    "marca": "Avon",
+    "produto": "Descascador e Fatiador 5 em 1",
+    "linha": "Descascador e Fatiador",
+    "variacao": "Tradicional",
+    "detalhe": "",
+    "categoria": "Casa e cozinha",
+    "imagem": "./Imagens/casa.jpg",
+    "imagemAlt": "Imagem ilustrativa de produto da categoria Casa e cozinha"
+  },
+  {
+    "marca": "Avon",
+    "produto": "Fôrma Para Hambúrguer Recheado",
+    "linha": "Plasutil",
+    "variacao": "Vermelho",
+    "detalhe": "",
+    "categoria": "Casa e cozinha",
+    "imagem": "./Imagens/casa.jpg",
+    "imagemAlt": "Imagem ilustrativa de produto da categoria Casa e cozinha"
+  },
+  {
+    "marca": "Avon",
+    "produto": "Omeleteira Para Micro-ondas",
+    "linha": "Fôrma Para Ovo e Omelete",
+    "variacao": "Vermelho",
+    "detalhe": "",
+    "categoria": "Casa e cozinha",
+    "imagem": "./Imagens/casa.jpg",
+    "imagemAlt": "Imagem ilustrativa de produto da categoria Casa e cozinha"
+  },
+  {
+    "marca": "Avon",
+    "produto": "Ovo Fácil Micro-ondas",
+    "linha": "Ovo Fácil Micro-ondas",
+    "variacao": "Amarelo",
+    "detalhe": "",
+    "categoria": "Casa e cozinha",
+    "imagem": "./Imagens/casa.jpg",
+    "imagemAlt": "Imagem ilustrativa de produto da categoria Casa e cozinha"
+  },
+  {
+    "marca": "Avon",
+    "produto": "Mini Fôrma Para Hambúrguer",
+    "linha": "Master Chef",
+    "variacao": "Vermelho",
+    "detalhe": "",
+    "categoria": "Casa e cozinha",
+    "imagem": "./Imagens/casa.jpg",
+    "imagemAlt": "Imagem ilustrativa de produto da categoria Casa e cozinha"
+  },
+  {
+    "marca": "Avon",
+    "produto": "Triturador De Alho",
+    "linha": "Triturador De Alho",
+    "variacao": "Vermelha",
+    "detalhe": "",
+    "categoria": "Casa e cozinha",
+    "imagem": "./Imagens/casa.jpg",
+    "imagemAlt": "Imagem ilustrativa de produto da categoria Casa e cozinha"
+  },
+  {
+    "marca": "Avon",
+    "produto": "Ralador Com Pote Aparador",
+    "linha": "Jaguar Plásticos",
+    "variacao": "Flórida",
+    "detalhe": "",
+    "categoria": "Casa e cozinha",
+    "imagem": "./Imagens/casa.jpg",
+    "imagemAlt": "Imagem ilustrativa de produto da categoria Casa e cozinha"
+  },
+  {
+    "marca": "Avon",
+    "produto": "Jarra Medidora",
+    "linha": "Top Mix",
+    "variacao": "Vermelho",
+    "detalhe": "",
+    "categoria": "Casa e cozinha",
+    "imagem": "./Imagens/casa.jpg",
+    "imagemAlt": "Imagem ilustrativa de produto da categoria Casa e cozinha"
+  },
+  {
+    "marca": "Avon",
+    "produto": "Ralador",
+    "linha": "Fashion & Home",
+    "variacao": "Laranja",
+    "detalhe": "",
+    "categoria": "Casa e cozinha",
+    "imagem": "./Imagens/casa.jpg",
+    "imagemAlt": "Imagem ilustrativa de produto da categoria Casa e cozinha"
+  },
+  {
+    "marca": "Avon",
+    "produto": "Utensilio Várias Formas De Uso",
+    "linha": "Fashion & Home",
+    "variacao": "Verde",
+    "detalhe": "",
+    "categoria": "Casa e cozinha",
+    "imagem": "./Imagens/casa.jpg",
+    "imagemAlt": "Imagem ilustrativa de produto da categoria Casa e cozinha"
+  },
+  {
+    "marca": "Avon",
+    "produto": "Faca Para Tomate",
+    "linha": "Tramontina",
+    "variacao": "Vermelho (Disney)",
+    "detalhe": "",
+    "categoria": "Casa e cozinha",
+    "imagem": "./Imagens/casa.jpg",
+    "imagemAlt": "Imagem ilustrativa de produto da categoria Casa e cozinha"
+  },
+  {
+    "marca": "Avon",
+    "produto": "Faca Para Legumes",
+    "linha": "Tramontina",
+    "variacao": "Vermelho (Disney)",
+    "detalhe": "",
+    "categoria": "Casa e cozinha",
+    "imagem": "./Imagens/casa.jpg",
+    "imagemAlt": "Imagem ilustrativa de produto da categoria Casa e cozinha"
+  },
+  {
+    "marca": "Avon",
+    "produto": "Faca Para Tornear",
+    "linha": "Tramontina",
+    "variacao": "Vermelho (Disney)",
+    "detalhe": "",
+    "categoria": "Casa e cozinha",
+    "imagem": "./Imagens/casa.jpg",
+    "imagemAlt": "Imagem ilustrativa de produto da categoria Casa e cozinha"
+  },
+  {
+    "marca": "Avon",
+    "produto": "Faca 4 Formas De Uso",
+    "linha": "Traavessa",
+    "variacao": "Rosa",
+    "detalhe": "",
+    "categoria": "Casa e cozinha",
+    "imagem": "./Imagens/casa.jpg",
+    "imagemAlt": "Imagem ilustrativa de produto da categoria Casa e cozinha"
+  },
+  {
+    "marca": "Avon",
+    "produto": "Espátula De Preparo",
+    "linha": "PFE",
+    "variacao": "Rosa",
+    "detalhe": "",
+    "categoria": "Cuidados pessoais",
+    "imagem": "./Imagens/creme-corporal.jpg",
+    "imagemAlt": "Imagem ilustrativa de produto da categoria Cuidados pessoais"
+  },
+  {
+    "marca": "Avon",
+    "produto": "Colher Cabo Longo",
+    "linha": "PFE",
+    "variacao": "Rosa",
+    "detalhe": "",
+    "categoria": "Casa e cozinha",
+    "imagem": "./Imagens/casa.jpg",
+    "imagemAlt": "Imagem ilustrativa de produto da categoria Casa e cozinha"
+  },
+  {
+    "marca": "Avon",
+    "produto": "Colher Cabo Longo",
+    "linha": "PFE",
+    "variacao": "Verde",
+    "detalhe": "",
+    "categoria": "Casa e cozinha",
+    "imagem": "./Imagens/casa.jpg",
+    "imagemAlt": "Imagem ilustrativa de produto da categoria Casa e cozinha"
+  },
+  {
+    "marca": "Avon",
+    "produto": "Colher Pão Duro",
+    "linha": "MGR",
+    "variacao": "Vermelha",
+    "detalhe": "",
+    "categoria": "Casa e cozinha",
+    "imagem": "./Imagens/casa.jpg",
+    "imagemAlt": "Imagem ilustrativa de produto da categoria Casa e cozinha"
+  },
+  {
+    "marca": "Avon",
+    "produto": "Colher Pão Duro Com Furo",
+    "linha": "MGR",
+    "variacao": "Vermelha",
+    "detalhe": "",
+    "categoria": "Casa e cozinha",
+    "imagem": "./Imagens/casa.jpg",
+    "imagemAlt": "Imagem ilustrativa de produto da categoria Casa e cozinha"
+  },
+  {
+    "marca": "Avon",
+    "produto": "Medidor De Espaguete",
+    "linha": "Medidor Culinário",
+    "variacao": "Verde",
+    "detalhe": "",
+    "categoria": "Casa e cozinha",
+    "imagem": "./Imagens/casa.jpg",
+    "imagemAlt": "Imagem ilustrativa de produto da categoria Casa e cozinha"
+  },
+  {
+    "marca": "Avon",
+    "produto": "Organizador De Maquiagem",
+    "linha": "Metaltru",
+    "variacao": "Tradicional",
+    "detalhe": "",
+    "categoria": "Maquiagem",
+    "imagem": "./Imagens/maquiagem.jpg",
+    "imagemAlt": "Imagem ilustrativa de produto da categoria Maquiagem"
+  },
+  {
+    "marca": "Avon",
+    "produto": "Ralador De Verduras Apontador",
+    "linha": "Ralador De Verduras",
+    "variacao": "Tradicional",
+    "detalhe": "",
+    "categoria": "Casa e cozinha",
+    "imagem": "./Imagens/casa.jpg",
+    "imagemAlt": "Imagem ilustrativa de produto da categoria Casa e cozinha"
+  },
+  {
+    "marca": "Avon",
+    "produto": "Cordão Garrafa Invw",
+    "linha": "Cordão Garrafa Invw",
+    "variacao": "4 Cores",
+    "detalhe": "",
+    "categoria": "Garrafas e acessórios",
+    "imagem": "./Imagens/garrafas.jpg",
+    "imagemAlt": "Imagem ilustrativa de produto da categoria Garrafas e acessórios"
+  },
+  {
+    "marca": "Avon",
+    "produto": "Descascador e Boleador",
+    "linha": "Descascador e Boleador",
+    "variacao": "Branco",
+    "detalhe": "",
+    "categoria": "Casa e cozinha",
+    "imagem": "./Imagens/casa.jpg",
+    "imagemAlt": "Imagem ilustrativa de produto da categoria Casa e cozinha"
+  },
+  {
+    "marca": "Avon",
+    "produto": "Kit Canudo Ecológico",
+    "linha": "Kit Canudo Ecológico",
+    "variacao": "Tradicional",
+    "detalhe": "1 Canudo, 1 Escova de Limpeza, 1 Case Para o Canudo Disney",
+    "categoria": "Casa e cozinha",
+    "imagem": "./Imagens/casa.jpg",
+    "imagemAlt": "Imagem ilustrativa de produto da categoria Casa e cozinha"
+  },
+  {
+    "marca": "Avon",
+    "produto": "Porta Rolos / Porta Condimentos",
+    "linha": "Porta Rolos / Porta Condimentos",
+    "variacao": "Branca",
+    "detalhe": "",
+    "categoria": "Casa e cozinha",
+    "imagem": "./Imagens/casa.jpg",
+    "imagemAlt": "Imagem ilustrativa de produto da categoria Casa e cozinha"
+  },
+  {
+    "marca": "Cool Gear",
+    "produto": "Garrafa",
+    "linha": "Garrafa de Hidratação",
+    "variacao": "Verde Escuro",
+    "detalhe": "",
+    "categoria": "Garrafas e acessórios",
+    "imagem": "./Imagens/garrafas.jpg",
+    "imagemAlt": "Imagem ilustrativa de produto da categoria Garrafas e acessórios"
+  },
+  {
+    "marca": "Cool Gear",
+    "produto": "Garrafa",
+    "linha": "Garrafa de Hidratação",
+    "variacao": "Verde Claro",
+    "detalhe": "",
+    "categoria": "Garrafas e acessórios",
+    "imagem": "./Imagens/garrafas.jpg",
+    "imagemAlt": "Imagem ilustrativa de produto da categoria Garrafas e acessórios"
+  },
+  {
+    "marca": "Cool Gear",
+    "produto": "Garrafa",
+    "linha": "Garrafa de Hidratação",
+    "variacao": "Rosa",
+    "detalhe": "",
+    "categoria": "Garrafas e acessórios",
+    "imagem": "./Imagens/garrafas.jpg",
+    "imagemAlt": "Imagem ilustrativa de produto da categoria Garrafas e acessórios"
+  },
+  {
+    "marca": "Cool Gear",
+    "produto": "Garrafa",
+    "linha": "Garrafa de Hidratação",
+    "variacao": "Azul",
+    "detalhe": "",
+    "categoria": "Garrafas e acessórios",
+    "imagem": "./Imagens/garrafas.jpg",
+    "imagemAlt": "Imagem ilustrativa de produto da categoria Garrafas e acessórios"
+  }
+]

@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#fff7fa">
+    <meta name="description" content="Conheça os produtos da Rosany Boutique e combine seu pedido diretamente pelo WhatsApp.">
+    <title>Rosany Boutique</title>
+    <link rel="icon" href="./logo.png" type="image/png">
+    <link rel="stylesheet" href="./styles.css">
+    <script src="./app.js" defer></script>
+  </head>
+  <body data-whatsapp-number="5584999050467">
+    <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
+
+    <header class="site-header">
+      <div class="header-inner">
+        <a class="brand" href="#inicio" aria-label="Rosany Boutique — início">
+          <img src="./logo.png" alt="Rosany Boutique">
+        </a>
+
+        <nav class="main-nav" aria-label="Navegação principal">
+          <a href="#catalogo">Catálogo</a>
+        </nav>
+
+        <div class="header-actions">
+          <button class="theme-toggle" id="themeToggle" type="button" aria-label="Ativar modo escuro" aria-pressed="false">
+            <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.4 15.4A8.7 8.7 0 0 1 8.6 3.6 8.8 8.8 0 1 0 20.4 15.4Z"/></svg>
+            <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"/></svg>
+            <span class="theme-label">Modo escuro</span>
+          </button>
+          <a class="button button-small button-primary whatsapp-link" data-message="Olá! Vim pelo site Rosany Boutique e gostaria de conhecer os produtos." href="https://wa.me/5584999050467">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 11.8a8.4 8.4 0 0 1-12.4 7.4l-4.1 1.1 1.1-4A8.4 8.4 0 1 1 20.5 11.8Z"/><path d="M9 8.2c.2-.4.4-.4.7-.4h.4c.2 0 .3.1.4.4l.6 1.5c.1.2 0 .4-.1.6l-.5.6c-.1.1-.2.3 0 .5.3.5.8 1.1 1.4 1.5.5.4 1 .7 1.5.8.2.1.4 0 .5-.2l.6-.7c.2-.2.3-.2.6-.1l1.4.7c.2.1.3.2.3.4 0 .3-.2 1.2-.7 1.6-.5.4-1.1.6-1.8.5-.5-.1-1.2-.3-2.1-.7-1-.5-1.9-1.3-2.7-2.1-.7-.8-1.3-1.8-1.5-2.5-.2-.7 0-1.4.3-1.9.2-.3.5-.5.7-.5Z"/></svg>
+            Fale comigo pelo WhatsApp
+          </a>
+        </div>
+      </div>
+    </header>
+
+    <main id="conteudo">
+      <section class="hero page-width" id="inicio" aria-labelledby="hero-title">
+        <div class="hero-copy">
+          <p class="eyebrow"><span class="eyebrow-dot"></span> Rosany Boutique</p>
+          <h1 id="hero-title">Um carinho a mais na sua rotina.</h1>
+          <p class="hero-description">Encontre fragrâncias, cuidados e pequenos presentes escolhidos com carinho. Você consulta e combina seu pedido diretamente comigo WhatsApp.</p>
+          <div class="hero-actions">
+            <a class="button button-primary" href="#catalogo">Explorar catálogo <span aria-hidden="true">↗</span></a>
+          </div>
+        </div>
+        <div class="hero-art">
+          <img src="./Imagens/perfumaria.jpg" alt="Frasco de Body Splash Tododia Algodão, da Natura" fetchpriority="high">
+          <div class="hero-caption"><span class="caption-line"></span><span>FRAGRÂNCIAS · CUIDADOS · PRESENTES</span></div>
+        </div>
+      </section>
+
+      <section class="catalog-section" id="catalogo" aria-labelledby="catalog-title">
+        <div class="page-width">
+          <div class="section-heading catalog-heading">
+            <div>
+              <p class="eyebrow">Produtos para você</p>
+              <h2 id="catalog-title">Catálogo</h2>
+              <p class="catalog-intro">Use a busca ou filtre por categoria para encontrar o que procura.</p>
+            </div>
+          </div>
+
+          <div class="catalog-tools" id="catalogTools" hidden>
+            <label class="search-field">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 5 5"/></svg>
+              <span class="sr-only">Buscar no catálogo</span>
+              <input id="searchInput" type="search" placeholder="Buscar produto, linha ou marca" autocomplete="off">
+            </label>
+            <label class="select-field"><span class="sr-only">Filtrar por categoria</span>
+              <select id="categoryFilter"><option value="">Todas as categorias</option></select>
+            </label>
+          </div>
+
+          <div class="product-grid" id="productGrid" aria-live="polite" aria-busy="true">
+            <div class="catalog-message"><p>Preparando catálogo…</p></div>
+          </div>
+        </div>
+      </section>
+    </main>
+  </body>
+</html>
