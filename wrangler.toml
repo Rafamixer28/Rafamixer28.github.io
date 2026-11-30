@@ -12,8 +12,4 @@ not_found_handling = "404-page"
 [[d1_databases]]
 binding = "DB"
 database_name = "rosanydb"
-database_id = ""d1_databases": [{
-    "binding": "DB",
-    "database_name": "rosanydb",
-    "database_id": "5995080e-2384-4001-8a25-8a9b1a330314"
- }]"
+database_id = "5995080e-2384-4001-8a25-8a9b1a330314"

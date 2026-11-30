@@ -26,7 +26,7 @@ Imagens enviadas pelo painel são gravadas em `Imagens/uploads/` no repositório
 
 O projeto que já aparece no painel é um **Worker** chamado `rosanyhomebeauty`, não um projeto Pages. Por isso, o comando correto é `wrangler deploy`; `wrangler pages deploy` falha porque não existe um projeto Pages com esse nome.
 
-1. Instale Node.js LTS e Python 3. No Cloudflare, crie o banco D1 `rosany-stock` se ainda não existir. Copie o `database_id` real para os dois arquivos `wrangler.toml` (raiz e `cloudflare-admin/`). Não publique com o texto placeholder.
+1. Instale Node.js LTS e Python 3. O banco D1 `rosanydb` já está configurado nos dois arquivos `wrangler.toml` com o mesmo ID. Confirme no painel Cloudflare que o UUID corresponde ao banco da conta.
 2. No terminal do projeto, instale dependências e aplique as migrações:
 
    ```powershell
