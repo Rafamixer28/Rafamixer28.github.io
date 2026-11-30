@@ -11,5 +11,9 @@ not_found_handling = "404-page"
 
 [[d1_databases]]
 binding = "DB"
-database_name = "rosany-stock"
-database_id = "PREENCHER_COM_O_ID_DO_D1"
+database_name = "rosanydb"
+database_id = ""d1_databases": [{
+    "binding": "DB",
+    "database_name": "rosanydb",
+    "database_id": "5995080e-2384-4001-8a25-8a9b1a330314"
+ }]"
