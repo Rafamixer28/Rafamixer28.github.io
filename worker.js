@@ -1,4 +1,4 @@
-export async function onRequestGet({ env }) {
+async function getPublicCatalog(env) {
   try {
     const result = await env.DB.prepare(`
       SELECT marca, produto, linha, fragrancia, extra, categoria, imagem_path
@@ -23,6 +23,34 @@ export async function onRequestGet({ env }) {
     });
   } catch (error) {
     console.error("Falha ao carregar o catálogo público", error);
-    return Response.json({ error: "catalog_unavailable" }, { status: 503 });
+    return Response.json({ error: "catalog_unavailable" }, {
+      status: 503,
+      headers: { "Cache-Control": "no-store" }
+    });
   }
 }
+
+export default {
+  async fetch(request, env) {
+    const url = new URL(request.url);
+
+    if (url.pathname === "/api/catalog") {
+      if (request.method !== "GET") {
+        return new Response("Method not allowed", {
+          status: 405,
+          headers: { Allow: "GET", "Cache-Control": "no-store" }
+        });
+      }
+      return getPublicCatalog(env);
+    }
+
+    if (url.pathname.startsWith("/api/")) {
+      return Response.json({ error: "not_found" }, {
+        status: 404,
+        headers: { "Cache-Control": "no-store" }
+      });
+    }
+
+    return env.ASSETS.fetch(request);
+  }
+};

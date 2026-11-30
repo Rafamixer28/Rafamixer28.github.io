@@ -3,6 +3,7 @@
   "private": true,
   "scripts": {
     "build": "node scripts/build-cloudflare-site.mjs",
+    "deploy:site": "wrangler deploy",
     "deploy:admin": "wrangler deploy --config cloudflare-admin/wrangler.toml",
     "migrate:remote": "wrangler d1 migrations apply rosany-stock --remote --config cloudflare-admin/wrangler.toml"
   },

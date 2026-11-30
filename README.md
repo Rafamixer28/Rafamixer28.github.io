@@ -1,72 +1,75 @@
 # Rosany Home & Beauty
 
-Loja pública com pedido manual pelo WhatsApp e painel administrativo privado. A vitrine nunca recebe unidades, validade ou preço. A disponibilidade vem do banco D1 e exibe somente produtos com estoque maior que zero.
+Vitrine pública com pedidos manuais pelo WhatsApp e um painel administrativo privado. A vitrine mostra somente produtos com unidades disponíveis; não recebe nem mostra unidades, validade ou preço.
 
 ## Estrutura
 
-- `index.html`, `styles.css`, `app.js`: vitrine responsiva, modo escuro como padrão, configurações, QR Pix, busca e hierarquia Marca → Produto → Linha → Fragrância.
-- `functions/api/catalog.js`: consulta pública que filtra itens sem estoque e omite campos internos.
-- `cloudflare-admin/`: Worker do painel, editor de estoque/produtos, banco D1 e migrações.
-- `site-config.js`: URL do painel protegido, preenchida depois do primeiro deploy do Worker.
-- `scripts/build-cloudflare-site.mjs`: monta `dist/` com apenas os arquivos públicos; `catalogo.json` e dados de estoque não são enviados à vitrine.
-- `scripts/generate-cloudflare-seed.py`: recria a migração inicial a partir do catálogo de produtos existente, sem preço e com unidades zeradas.
-- `logo.png`, `capa.png`, `pix.png`, `Imagens/`: identidade, capa, Pix e fotos/ilustrações públicas.
+- `index.html`, `styles.css`, `app.js`: vitrine responsiva, tema escuro como padrão, configurações, QR Pix, busca e hierarquia Marca → Produto → Linha → Fragrância.
+- `worker.js`: API pública do catálogo e encaminhamento dos arquivos estáticos do site.
+- `wrangler.toml`: configuração do Worker `rosanyhomebeauty`, dos arquivos em `dist/` e do banco D1.
+- `cloudflare-admin/`: Worker privado de administração, edição de estoque/produtos, upload de imagens e migrações D1.
+- `site-config.js`: URL do painel protegido, preenchida após publicar o Worker administrativo.
+- `scripts/build-cloudflare-site.mjs`: monta `dist/` só com arquivos públicos; não copia o catálogo-fonte nem as migrações.
+- `scripts/generate_cloudflare_seed.py`: gera o seed inicial a partir do catálogo, sem preço e com unidades zeradas.
 
 ## Segurança e dados
 
-O login usa Google via Cloudflare Access, com política que permite somente o endereço do administrador. Em cada requisição, o Worker valida a assinatura do token Access, o emissor, o Audience Tag, o prazo e o e-mail permitido antes de entregar o painel ou aceitar alterações. Nenhuma senha é incluída no JavaScript público.
+O Worker público consulta D1 e retorna somente marca, produto, linha, fragrância, detalhes, categoria e imagem dos itens com unidades positivas. Unidades e validade ficam no D1 e só são retornadas pelo Worker administrativo após a validação do token assinado do Cloudflare Access e do e-mail Google autorizado.
 
-Unidades, validade, quantidade de embalagem e outros campos do estoque ficam em D1 e só são retornados pelo endpoint protegido. A vitrine recebe marca, produto, linha, fragrância, detalhe, categoria e caminho da imagem apenas para itens com unidades disponíveis.
+O login administrativo usa Google via Cloudflare Access; não há senha no JavaScript público. A conta Google do Access pode ser diferente da conta que administra os builds no Cloudflare.
 
-O `CAE.html` anexado tem `INITIAL_DATA` vazio e salva em `localStorage`; portanto, não trouxe unidades nem validades para esta instalação. A migração inicial cadastra os 364 produtos com estoque zero. Use **Importar planilha** no painel para carregar o arquivo de estoque; a coluna Preço é ignorada. O importador também aceita planilhas antigas do CAE, mantendo a imagem quando ela não existir na planilha.
+O `CAE.html` anexado tem `INITIAL_DATA` vazio e salva em `localStorage`; a planilha atual não contém unidades nem validades. Assim, os 364 registros iniciais começam com estoque zero e nada aparece na vitrine até que o estoque real seja importado ou editado no painel. O importador ignora a coluna Preço.
 
-O painel aceita imagens JPG, PNG e WebP de até 8 MB. Para incluí-las no repositório sem expor um token no navegador, o Worker usa um Fine-grained Personal Access Token do GitHub guardado como segredo. O commit da imagem dispara uma nova publicação do Pages.
+Imagens enviadas pelo painel são gravadas em `Imagens/uploads/` no repositório por meio de um Fine-grained Personal Access Token do GitHub guardado como segredo no Worker administrativo.
 
-## Publicar gratuitamente no Cloudflare
+## Publicar no Worker Cloudflare existente
 
-Os limites gratuitos atuais são suficientes para um catálogo pequeno, dentro das cotas: Workers/Pages Functions têm limite diário, D1 tem cotas de leitura, gravação e armazenamento, e Cloudflare Access oferece plano gratuito para equipes pequenas. Se as cotas forem ultrapassadas, operações podem falhar ou exigir mudança de plano. Consulte [Workers](https://developers.cloudflare.com/workers/platform/limits/), [D1](https://developers.cloudflare.com/d1/platform/pricing/) e [Access](https://www.cloudflare.com/plans/zero-trust-services/).
+O projeto que já aparece no painel é um **Worker** chamado `rosanyhomebeauty`, não um projeto Pages. Por isso, o comando correto é `wrangler deploy`; `wrangler pages deploy` falha porque não existe um projeto Pages com esse nome.
 
-1. Instale Node.js LTS e Python 3 no computador. Crie uma conta gratuita Cloudflare e conecte o repositório GitHub `Rafamixer28/Rafamixer28.github.io` a um projeto **Pages**. Configure build command `npm run build` e diretório de saída `dist`. Isso transfere a publicação da vitrine do GitHub Pages para o Cloudflare Pages; o mesmo repositório continua sendo a fonte do site.
-2. No terminal do projeto, execute `npm install` e crie um banco D1 chamado `rosany-stock` pelo painel Cloudflare ou com `npx wrangler d1 create rosany-stock`. Copie o `database_id` gerado para `database_id` nos arquivos `wrangler.toml` da raiz e `cloudflare-admin/wrangler.toml`.
-3. Gere/aplique as migrações no banco remoto:
+1. Instale Node.js LTS e Python 3. No Cloudflare, crie o banco D1 `rosany-stock` se ainda não existir. Copie o `database_id` real para os dois arquivos `wrangler.toml` (raiz e `cloudflare-admin/`). Não publique com o texto placeholder.
+2. No terminal do projeto, instale dependências e aplique as migrações:
 
    ```powershell
+   npm install
    python scripts/generate_cloudflare_seed.py
    npm run migrate:remote
    ```
 
-   A migração cria os 364 registros sem preço e inicia unidades em zero. Nenhum item aparecerá na vitrine até que o estoque real seja importado ou editado.
+   A migração cria os 364 produtos com unidades zero. Importe o estoque real pelo painel para que os itens apareçam ao público.
 
-4. Publique o Pages. Anote a URL `https://<projeto>.pages.dev` e coloque-a em `PUBLIC_SITE_URL` no `cloudflare-admin/wrangler.toml`.
-5. Configure Google no Cloudflare Zero Trust → **Settings/Integrations → Identity providers**. Crie um OAuth client do tipo Web no Google Cloud; use `https://<equipe>.cloudflareaccess.com` como origem JavaScript autorizada e `https://<equipe>.cloudflareaccess.com/cdn-cgi/access/callback` como URI de redirecionamento. Guarde o Client Secret somente no painel Cloudflare, nunca no repositório. O Google pode ser usado sem conta Workspace.
-6. Preencha `ADMIN_EMAIL` em `cloudflare-admin/wrangler.toml` com o e-mail da conta Google autorizada e `ACCESS_TEAM_DOMAIN` com o domínio da equipe, no formato `https://<equipe>.cloudflareaccess.com`. Publique o Worker:
+3. No Worker `rosanyhomebeauty`, em **Settings → Builds**, configure:
+   - Build command: `npm run build`
+   - Deploy command: `npx wrangler deploy`
+   - Root directory: `/`
+
+   O build gera `dist/`; o deploy publica esse diretório como Worker Static Assets e carrega a API `/api/catalog` pelo `worker.js`.
+
+4. Em **Settings → Builds → API token**, substitua qualquer token inválido/pertencente a ex-membro. Use **Create new token** nessa própria tela para gerar um token de build válido para o Worker. Um token Pages não substitui o token de deploy do Worker.
+5. Depois do primeiro deploy, anote o endereço `https://rosanyhomebeauty.<sua-conta>.workers.dev` para configurar `PUBLIC_SITE_URL` em `cloudflare-admin/wrangler.toml`.
+6. Configure Google no Cloudflare Zero Trust → **Settings/Integrations → Identity providers**. Crie um OAuth client Web no Google Cloud, usando `https://<equipe>.cloudflareaccess.com` como origem autorizada e `https://<equipe>.cloudflareaccess.com/cdn-cgi/access/callback` como URI de redirecionamento. O Google pode ser usado sem conta Workspace. Guarde o Client Secret somente no painel Cloudflare.
+7. Preencha `ADMIN_EMAIL` com o e-mail Google autorizado e `ACCESS_TEAM_DOMAIN` com o domínio da equipe. Publique o painel:
 
    ```powershell
    npm run deploy:admin
    ```
 
-7. No Cloudflare Zero Trust, proteja o Worker `rosany-admin` com Access e crie política **Allow** somente para o e-mail autorizado; escolha Google como provedor. Copie o **Application Audience (AUD) Tag** e preencha `ACCESS_AUD` em `cloudflare-admin/wrangler.toml`; publique o Worker novamente. O código valida a assinatura do token no servidor e recusa qualquer e-mail diferente de `ADMIN_EMAIL`.
-8. Crie um Fine-grained Personal Access Token limitado ao repositório `Rafamixer28.github.io`, com `Contents: Read and write`. Configure-o sem colocá-lo em arquivo:
+8. Proteja o Worker `rosany-admin` com Cloudflare Access e uma política Allow somente para esse e-mail. Copie o **Application Audience (AUD) Tag** para `ACCESS_AUD` e publique o Worker novamente.
+9. Crie um Fine-grained Personal Access Token do GitHub limitado ao repositório `Rafamixer28.github.io`, com `Contents: Read and write`. Configure-o como segredo do Worker administrativo:
 
    ```powershell
    npx wrangler secret put GITHUB_TOKEN --config cloudflare-admin/wrangler.toml
    ```
 
-   Cole o token no prompt privado do Wrangler. Não o envie pelo chat nem grave no projeto.
+10. Após publicar o painel, coloque sua URL (`https://rosany-admin.<sua-conta>.workers.dev/admin`) em `site-config.js` e faça push ao GitHub.
 
-9. Depois de publicar o Worker, configure `window.ROSANY_ADMIN_URL` em `site-config.js` com a URL do painel, por exemplo `https://rosany-admin.<sua-conta>.workers.dev/admin`, e envie a alteração ao GitHub para reconstruir o Pages.
-10. No site, abra **Configurações** e toque três vezes no ícone “R” para entrar. O Cloudflare Access encaminha ao login Google. Importe a planilha com estoque ou ajuste os produtos no painel.
+O ícone “R” nas configurações é só um atalho discreto; cada acesso administrativo continua protegido no servidor. Para atualizar o site, faça push na branch `main`; o Cloudflare executará build e deploy com os comandos acima.
 
-11. Abra a URL `pages.dev` publicada e confirme o catálogo e o painel. Depois, se não for mais usar o endereço `github.io`, desative a publicação do GitHub Pages nas configurações do repositório. Se tiver domínio próprio, aponte o DNS para o Cloudflare Pages.
+## Custos e limites
 
-O ícone “R” é apenas um atalho discreto; a segurança não depende dele. Os endpoints administrativos exigem a identidade autorizada em todas as requisições.
-
-## Atualizar e pré-visualizar
-
-Edite a vitrine e faça `git push`; o Cloudflare Pages publica automaticamente. Imagens enviadas pelo painel entram em `Imagens/uploads/` e também acionam uma publicação. Para pré-visualizar localmente, configure o D1 local e use `npx wrangler pages dev dist`; abrir `index.html` diretamente não carrega funções nem banco.
-
-As fontes das fotos estão em [`Imagens/creditos.md`](Imagens/creditos.md).
+O plano gratuito tem cotas de Worker, D1 e Cloudflare Access adequadas para um catálogo pequeno, enquanto usadas dentro dos limites publicados. Workers Free permite até 100 mil requisições por dia; D1 Free tem limites diários de leitura e gravação. Consulte [Workers](https://developers.cloudflare.com/workers/platform/limits/), [D1](https://developers.cloudflare.com/d1/platform/pricing/) e [Zero Trust](https://www.cloudflare.com/plans/zero-trust-services/).
 
 ## Acesso pelo APK Android
 
-O login Google bloqueia autenticação dentro de WebViews embutidas. Para administrar pelo APK, configure o app para abrir o endereço `rosany-admin...workers.dev` no Chrome Custom Tab (ou no navegador externo); no iOS, use `SFSafariViewController` ou o navegador. Uma página web não consegue converter sozinha uma WebView nativa em Custom Tab. O catálogo público continua funcionando dentro do APK.
+O Google bloqueia login em WebViews embutidas. Para administrar pelo APK, abra o Worker administrativo no Chrome Custom Tab ou navegador externo. O catálogo público funciona dentro da WebView; o fluxo de login precisa ser aberto pelo navegador do sistema.
+
+As fontes das fotos estão em [`Imagens/creditos.md`](Imagens/creditos.md).
