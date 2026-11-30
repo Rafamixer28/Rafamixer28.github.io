@@ -1,13 +1,14 @@
 <!doctype html>
-<html lang="pt-BR">
+<html lang="pt-BR" data-theme="dark">
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-    <meta name="theme-color" content="#fff7fa">
+    <meta name="theme-color" content="#1d171b">
     <meta name="description" content="Conheça os produtos da Rosany Home & Beauty e combine seu pedido diretamente pelo WhatsApp.">
     <title>Rosany Home & Beauty</title>
     <link rel="icon" href="./logo.png?v=2" type="image/png">
     <link rel="stylesheet" href="./styles.css">
+    <script src="./site-config.js" defer></script>
     <script src="./app.js" defer></script>
   </head>
   <body data-whatsapp-number="5584999050467">
@@ -20,10 +21,9 @@
         </a>
 
         <div class="header-actions">
-          <button class="theme-toggle" id="themeToggle" type="button" aria-label="Ativar modo escuro" aria-pressed="false">
-            <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.4 15.4A8.7 8.7 0 0 1 8.6 3.6 8.8 8.8 0 1 0 20.4 15.4Z"/></svg>
-            <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"/></svg>
-            <span class="theme-label">Modo escuro</span>
+          <button class="settings-open" id="settingsOpen" type="button" aria-label="Configurações do site" aria-haspopup="dialog">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 8.2a3.8 3.8 0 1 0 0 7.6 3.8 3.8 0 0 0 0-7.6Z"/><path d="M19.4 13.5a7.6 7.6 0 0 0 0-3l1.7-1.3-1.7-3-2 .7a7.8 7.8 0 0 0-2.6-1.5L14.5 3h-3l-.3 2.4A7.8 7.8 0 0 0 8.6 7l-2-.7-1.7 3 1.7 1.3a7.6 7.6 0 0 0 0 3l-1.7 1.3 1.7 3 2-.7a7.8 7.8 0 0 0 2.6 1.5l.3 2.4h3l.3-2.4a7.8 7.8 0 0 0 2.6-1.5l2 .7 1.7-3-1.7-1.3Z"/></svg>
+            <span class="settings-label">Configurações</span>
           </button>
           <a class="button button-small button-primary whatsapp-link" aria-label="Meu WhatsApp" data-message="Olá Rosany! Eu gostaria de conhecer seus produtos!" href="https://wa.me/5584999050467">
             <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 11.8a8.4 8.4 0 0 1-12.4 7.4l-4.1 1.1 1.1-4A8.4 8.4 0 1 1 20.5 11.8Z"/><path d="M9 8.2c.2-.4.4-.4.7-.4h.4c.2 0 .3.1.4.4l.6 1.5c.1.2 0 .4-.1.6l-.5.6c-.1.1-.2.3 0 .5.3.5.8 1.1 1.4 1.5.5.4 1 .7 1.5.8.2.1.4 0 .5-.2l.6-.7c.2-.2.3-.2.6-.1l1.4.7c.2.1.3.2.3.4 0 .3-.2 1.2-.7 1.6-.5.4-1.1.6-1.8.5-.5-.1-1.2-.3-2.1-.7-1-.5-1.9-1.3-2.7-2.1-.7-.8-1.3-1.8-1.5-2.5-.2-.7 0-1.4.3-1.9.2-.3.5-.5.7-.5Z"/></svg>
@@ -76,6 +76,27 @@
         </div>
       </section>
     </main>
+
+    <dialog class="settings-dialog" id="settingsDialog" aria-labelledby="settingsTitle">
+      <section class="settings-panel">
+        <header class="settings-heading">
+          <h2 id="settingsTitle">Configurações</h2>
+          <button class="settings-close" id="settingsClose" type="button" aria-label="Fechar configurações">×</button>
+        </header>
+        <div class="settings-theme-row">
+          <div class="settings-theme-copy"><strong>Tema</strong><span>Escolha a aparência do catálogo</span></div>
+          <button class="theme-toggle" id="themeToggle" type="button" aria-label="Ativar modo claro" aria-pressed="true">
+            <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.4 15.4A8.7 8.7 0 0 1 8.6 3.6 8.8 8.8 0 1 0 20.4 15.4Z"/></svg>
+            <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l-1.42 1.42m11.3-11.3 1.42-1.42"/></svg>
+            <span class="theme-label">Modo claro</span>
+          </button>
+        </div>
+        <div class="admin-entry-row">
+          <span id="adminEntryHint" aria-live="polite"></span>
+          <button class="admin-r-trigger" id="adminRTrigger" type="button" aria-label="Acesso do administrador" title="Acesso do administrador">R</button>
+        </div>
+      </section>
+    </dialog>
 
     <dialog class="pix-dialog" id="pixDialog" aria-label="QR Code do Pix ampliado">
       <div class="pix-dialog-shell">

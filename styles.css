@@ -51,6 +51,9 @@ img { display: block; max-width: 100%; }
 .brand { display: block; flex: 0 0 auto; min-width: 0; }
 .brand img { width: auto; height: 84px; object-fit: contain; object-position: left center; }
 .header-actions { margin-left: auto; display: flex; align-items: center; gap: 10px; }
+.settings-open { min-height: 42px; padding: 0 13px; border: 1px solid var(--line); border-radius: 999px; display: inline-flex; align-items: center; justify-content: center; gap: 7px; color: var(--ink-soft); background: var(--surface); cursor: pointer; font-size: 11px; font-weight: 700; white-space: nowrap; touch-action: manipulation; }
+.settings-open:hover { border-color: var(--pink); color: var(--pink); }
+.settings-open svg { width: 17px; height: 17px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
 .theme-toggle { min-height: 42px; padding: 0 12px; border: 1px solid var(--line); border-radius: 999px; display: inline-flex; align-items: center; gap: 7px; color: var(--ink-soft); background: var(--surface); cursor: pointer; font-size: 11px; font-weight: 700; white-space: nowrap; }
 .theme-toggle:hover { border-color: var(--pink); color: var(--pink); }
 .theme-toggle svg { width: 17px; height: 17px; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
@@ -68,6 +71,24 @@ img { display: block; max-width: 100%; }
 .pix-qr-trigger:hover { background: var(--pink-pale); }
 .pix-qr-trigger img { width: 62px; height: 62px; border: 1px solid var(--line); border-radius: 6px; object-fit: contain; background: #fff; image-rendering: pixelated; -webkit-touch-callout: none; user-select: none; }
 .pix-qr-trigger span { font-size: 9px; font-weight: 800; line-height: 1; }
+
+.settings-dialog { width: min(92vw, 460px); max-width: none; max-height: min(86vh, 500px); margin: auto; padding: 0; overflow: visible; border: 1px solid var(--line); border-radius: 20px; color: var(--ink); background: var(--surface); box-shadow: var(--shadow); }
+.settings-dialog::backdrop { background: rgba(25, 16, 21, .62); backdrop-filter: blur(3px); }
+.settings-panel { padding: 21px; }
+.settings-heading { display: flex; align-items: center; justify-content: space-between; gap: 14px; margin-bottom: 18px; }
+.settings-heading h2 { margin: 0; font-size: 26px; }
+.settings-close { width: 42px; height: 42px; border: 1px solid var(--line); border-radius: 50%; color: var(--ink-soft); background: var(--surface); cursor: pointer; font-size: 25px; line-height: 1; touch-action: manipulation; }
+.settings-theme-row { min-height: 72px; padding: 13px 0; border-block: 1px solid var(--line); display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.settings-theme-copy { display: flex; flex-direction: column; gap: 3px; }
+.settings-theme-copy strong { font-size: 13px; }
+.settings-theme-copy span { color: var(--ink-soft); font-size: 11px; }
+.theme-toggle { flex: none; }
+.settings-theme-row .theme-label { display: inline; }
+.admin-entry-row { min-height: 48px; margin-top: 10px; display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.admin-entry-row span { color: var(--ink-soft); font-size: 11px; }
+.admin-r-trigger { width: 42px; height: 42px; border: 1px solid color-mix(in srgb, var(--line) 85%, transparent); border-radius: 13px; color: var(--ink); background: var(--surface-soft); opacity: .28; cursor: pointer; font-family: 'Playfair Display', Georgia, serif; font-size: 20px; font-weight: 700; touch-action: manipulation; transition: opacity .18s ease, transform .18s ease; }
+.admin-r-trigger:hover, .admin-r-trigger:focus-visible { opacity: .8; }
+.admin-r-trigger:active { transform: scale(.94); }
 
 .pix-dialog { position: fixed; inset: 0; width: 100%; max-width: none; height: 100vh; height: 100dvh; max-height: none; margin: 0; padding: max(14px, env(safe-area-inset-top)) clamp(14px, 3vw, 32px) max(14px, env(safe-area-inset-bottom)); overflow: hidden; border: 0; color: var(--ink); background: var(--page); }
 .pix-dialog::backdrop { background: rgba(25, 16, 21, .76); }
@@ -126,6 +147,7 @@ h1, h2 { font-family: 'Playfair Display', Georgia, serif; font-weight: 500; }
 .line-content { padding: 0 15px 15px; border-top: 1px solid var(--line); display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px 17px; }
 .type-group { min-width: 0; padding-top: 13px; }
 .type-name { margin: 0 0 8px; color: var(--ink); font-size: 12px; font-weight: 700; line-height: 1.4; }
+.fragrance-label { display: block; margin: 9px 0 4px; color: var(--muted); font-size: 9px; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; }
 .variant-list { margin: 0; padding: 0; list-style: none; }
 .variant-row { min-width: 0; padding: 7px 0; border-top: 1px solid color-mix(in srgb, var(--line) 65%, transparent); display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 7px; color: var(--ink-soft); font-size: 11px; line-height: 1.5; }
 .variant-name { overflow-wrap: anywhere; }
@@ -142,8 +164,8 @@ h1, h2 { font-family: 'Playfair Display', Georgia, serif; font-weight: 500; }
   .header-inner { width: calc(100% - 28px); min-height: 72px; gap: 10px; }
   .brand img { height: 66px; }
   .header-actions { margin-left: auto; gap: 6px; }
-  .theme-toggle { width: 44px; min-height: 44px; padding: 0; justify-content: center; }
-  .theme-label { display: none; }
+  .settings-open { width: 44px; min-height: 44px; padding: 0; }
+  .settings-label { display: none; }
   .button-small { width: 44px; min-height: 44px; padding: 0; }
   .button-small svg { width: 19px; height: 19px; }
   .whatsapp-label { display: none; }
@@ -173,7 +195,7 @@ h1, h2 { font-family: 'Playfair Display', Georgia, serif; font-weight: 500; }
 @media (max-width: 520px) {
   .page-width { width: calc(100% - 28px); }
   .header-actions { gap: 5px; }
-  .theme-toggle, .button-small { width: 44px; min-height: 44px; }
+  .settings-open, .button-small { width: 44px; min-height: 44px; }
   .header-inner { width: calc(100% - 20px); }
   .brand img { height: 66px; }
   .pix-qr-trigger { width: 60px; min-height: 66px; padding-inline: 1px; }

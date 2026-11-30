@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <meta name="theme-color" content="#29231f">
+    <meta name="public-site-url" content="https://PREENCHER-PAGES-URL">
+    <title>Administração · Rosany Home &amp; Beauty</title>
+    <link rel="stylesheet" href="/admin/admin.css">
+    <script src="https://cdn.jsdelivr.net/npm/xlsx-js-style@1.2.0/dist/xlsx.bundle.js" defer></script>
+    <script src="/admin/admin.js" defer></script>
+  </head>
+  <body>
+    <header class="admin-header">
+      <div><span class="admin-kicker">Área administrativa</span><h1>Rosany Home &amp; Beauty</h1></div>
+      <a class="logout-link" href="/cdn-cgi/access/logout">Sair</a>
+    </header>
+    <main class="admin-main">
+      <nav class="admin-tabs" aria-label="Seções administrativas">
+        <button class="admin-tab active" type="button" data-tab="stock">Estoque</button>
+        <button class="admin-tab product-tab" type="button" data-tab="products">Produtos</button>
+      </nav>
+
+      <section class="tab-panel" id="stockPanel" aria-labelledby="stockTitle">
+        <div class="panel-intro"><div><h2 id="stockTitle">Estoque</h2><p>Unidades e validade ficam visíveis somente nesta área.</p></div>
+          <div class="toolbar-actions">
+            <button class="btn secondary" id="importButton" type="button">Importar planilha</button>
+            <button class="btn secondary" id="exportButton" type="button">Exportar planilha</button>
+            <button class="btn primary" id="newProductButton" type="button">Adicionar produto</button>
+            <input id="importFile" type="file" accept=".xlsx,.xls,.csv" hidden>
+          </div>
+        </div>
+        <div class="stats-grid">
+          <article class="stat"><span>Produtos cadastrados</span><strong id="countProducts">—</strong></article>
+          <article class="stat"><span>Unidades disponíveis</span><strong id="countUnits">—</strong></article>
+          <article class="stat warning"><span>Em falta</span><strong id="countMissing">—</strong></article>
+        </div>
+        <div class="filter-panel">
+          <label>Marca<input id="filterMarca" type="search" placeholder="Natura, Avon…"></label>
+          <label>Produto<input id="filterProduto" type="search" placeholder="Tododia, Kriska…"></label>
+          <label>Linha<input id="filterLinha" type="search" placeholder="Body Splash…"></label>
+          <label>Fragrância<input id="filterFragrancia" type="search" placeholder="Tradicional…"></label>
+          <label>Disponibilidade<select id="stockFilter"><option value="all">Todos</option><option value="available">Com unidades</option><option value="missing">Em falta</option></select></label>
+        </div>
+        <div class="table-panel"><div class="table-scroll"><table>
+          <thead><tr><th data-sort="marca">Marca</th><th data-sort="produto">Produto</th><th data-sort="linha">Linha</th><th data-sort="fragrancia">Fragrância</th><th data-sort="unidades">Unidades</th><th data-sort="validade_min">Validade mín.</th><th data-sort="validade_max">Validade máx.</th><th></th></tr></thead>
+          <tbody id="stockRows"><tr><td colspan="8" class="empty-row">Carregando estoque…</td></tr></tbody>
+        </table></div></div>
+      </section>
+
+      <section class="tab-panel products-panel" id="productsPanel" aria-labelledby="productsTitle" hidden>
+        <div class="panel-intro"><div><h2 id="productsTitle">Produtos</h2><p>Edite informações completas e a imagem exclusiva de cada Produto (linha comercial).</p></div>
+          <button class="btn brown-button" id="newProductButtonAlt" type="button">Novo produto</button>
+        </div>
+        <div class="product-editor-layout">
+          <aside class="product-picker">
+            <label>Localizar no catálogo<input id="productSearch" type="search" placeholder="Buscar por marca ou produto"></label>
+            <div id="productPickerList" class="product-picker-list"></div>
+          </aside>
+          <form class="product-form" id="productForm">
+            <div class="form-heading"><div><span class="admin-kicker">Ficha completa</span><h3 id="formTitle">Novo produto</h3></div><button class="btn danger" id="deleteProduct" type="button" hidden>Excluir</button></div>
+            <input id="itemId" type="hidden">
+            <div class="form-grid">
+              <label>Marca<input id="marca" required autocomplete="off" placeholder="Natura, Avon…"></label>
+              <label>Produto<input id="produto" required autocomplete="off" placeholder="Tododia, Kriska…"></label>
+              <label>Linha<input id="linha" required autocomplete="off" placeholder="Body Splash, Creme…"></label>
+              <label>Fragrância<input id="fragrancia" autocomplete="off" placeholder="Ameixa, Tradicional…"></label>
+              <label>Categoria<input id="categoria" autocomplete="off"></label>
+              <label>Quantidade / tamanho<input id="quantidade" autocomplete="off" placeholder="200 ml, kit com 2…"></label>
+              <label class="full-field">Extra<textarea id="extra" rows="3" placeholder="Detalhes adicionais"></textarea></label>
+              <label>Unidades<input id="unidades" type="number" min="0" step="any" inputmode="decimal" value="0" required></label>
+              <label>Validade mínima<input id="validadeMin" inputmode="numeric" placeholder="MM/AAAA" maxlength="7"></label>
+              <label>Validade máxima<input id="validadeMax" inputmode="numeric" placeholder="MM/AAAA" maxlength="7"></label>
+            </div>
+            <fieldset class="image-editor"><legend>Imagem do produto</legend>
+              <div class="image-preview-wrap"><img id="imagePreview" alt="Prévia da imagem do produto" hidden><span id="imagePlaceholder">Sem imagem associada</span></div>
+              <label class="upload-label">Escolher imagem do dispositivo<input id="imageFile" type="file" accept="image/*"></label>
+              <small>JPG, PNG, WebP ou foto compatível do celular; até 8 MB antes da otimização. A imagem vai para Imagens/uploads no repositório.</small>
+            </fieldset>
+            <div class="form-actions"><span id="formMessage" role="status" aria-live="polite"></span><button class="btn brown-button" type="submit">Salvar alterações</button></div>
+          </form>
+        </div>
+      </section>
+      <div id="toast" class="toast" role="status" aria-live="polite"></div>
+    </main>
+  </body>
+</html>

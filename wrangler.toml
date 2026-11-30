@@ -1,0 +1,8 @@
+name = "rosany-home-beauty"
+compatibility_date = "2026-11-30"
+pages_build_output_dir = "./dist"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "rosany-stock"
+database_id = "PREENCHER_COM_O_ID_DO_D1"

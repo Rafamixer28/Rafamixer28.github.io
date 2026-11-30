@@ -1,15 +1,22 @@
-const themeToggle = document.querySelector("#themeToggle");
 const root = document.documentElement;
 const savedTheme = window.localStorage.getItem("rosany-theme");
 const themeColor = document.querySelector('meta[name="theme-color"]');
+const themeToggle = document.querySelector("#themeToggle");
+const settingsOpen = document.querySelector("#settingsOpen");
+const settingsDialog = document.querySelector("#settingsDialog");
+const settingsClose = document.querySelector("#settingsClose");
+const adminRTrigger = document.querySelector("#adminRTrigger");
+const adminEntryHint = document.querySelector("#adminEntryHint");
 
-if (savedTheme === "dark") root.dataset.theme = "dark";
+if (savedTheme === "light") delete root.dataset.theme;
+else root.dataset.theme = "dark";
 
 function updateThemeButton() {
   const dark = root.dataset.theme === "dark";
   themeToggle.setAttribute("aria-pressed", String(dark));
   themeToggle.setAttribute("aria-label", dark ? "Ativar modo claro" : "Ativar modo escuro");
   themeColor.content = dark ? "#1d171b" : "#fff7fa";
+  themeToggle.querySelector(".theme-label").textContent = dark ? "Modo claro" : "Modo escuro";
 }
 
 themeToggle.addEventListener("click", () => {
@@ -20,6 +27,31 @@ themeToggle.addEventListener("click", () => {
   updateThemeButton();
 });
 updateThemeButton();
+
+settingsOpen.addEventListener("click", () => settingsDialog.showModal());
+settingsClose.addEventListener("click", () => settingsDialog.close());
+settingsDialog.addEventListener("click", (event) => {
+  if (event.target === settingsDialog) settingsDialog.close();
+});
+
+let adminTapCount = 0;
+let adminTapTimer;
+adminRTrigger.addEventListener("click", () => {
+  adminTapCount += 1;
+  clearTimeout(adminTapTimer);
+  if (adminTapCount >= 3) {
+    adminTapCount = 0;
+    const adminUrl = String(window.ROSANY_ADMIN_URL || "").trim();
+    if (!adminUrl) {
+      adminEntryHint.textContent = "Painel será ativado após configurar a hospedagem.";
+      setTimeout(() => { adminEntryHint.textContent = ""; }, 3500);
+      return;
+    }
+    window.location.assign(adminUrl);
+    return;
+  }
+  adminTapTimer = setTimeout(() => { adminTapCount = 0; }, 900);
+});
 
 const whatsappNumber = document.body.dataset.whatsappNumber.replace(/\D/g, "");
 const whatsappUrl = (message) => `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(message)}`;
@@ -101,16 +133,20 @@ function appendVariantList(group, items) {
   const sorted = [...items].sort((a, b) => (a.variacao || "").localeCompare(b.variacao || "", "pt-BR") || (a.detalhe || "").localeCompare(b.detalhe || "", "pt-BR"));
 
   sorted.forEach((item) => {
+    if (!item.variacao && !item.detalhe) return;
     const row = makeElement("li", "variant-row");
-    row.append(makeElement("span", "variant-name", item.variacao || item.produto));
+    if (item.variacao) row.append(makeElement("span", "variant-name", item.variacao));
     if (item.detalhe) row.append(makeElement("span", "variant-detail", item.detalhe));
     list.append(row);
   });
 
-  group.append(list);
+  if (list.childElementCount) {
+    group.append(makeElement("span", "fragrance-label", "Fragrância"));
+    group.append(list);
+  }
 }
 
-function makeLineCard(brand, lineName, types, autoOpen) {
+function makeLineCard(brand, lineName, types, autoOpen, imagePath) {
   const card = document.createElement("details");
   card.className = "line-card";
   card.open = autoOpen;
@@ -118,7 +154,7 @@ function makeLineCard(brand, lineName, types, autoOpen) {
   const summary = document.createElement("summary");
   const image = document.createElement("img");
   image.className = "line-image";
-  image.src = lineImage(brand, lineName);
+  image.src = imagePath || lineImage(brand, lineName);
   image.alt = `Imagem ilustrativa da linha ${lineName}`;
   image.loading = "lazy";
   image.addEventListener("error", () => {
@@ -127,7 +163,7 @@ function makeLineCard(brand, lineName, types, autoOpen) {
   });
 
   const heading = makeElement("span", "line-heading");
-  heading.append(makeElement("span", "line-label", "Linha"));
+  heading.append(makeElement("span", "line-label", "Produto"));
   heading.append(makeElement("h4", "line-name", lineName));
   heading.append(makeElement("span", "line-open-label", "Ver produtos e variações"));
   summary.append(image, heading, makeElement("span", "line-chevron", "⌄"));
@@ -137,7 +173,7 @@ function makeLineCard(brand, lineName, types, autoOpen) {
   const sortedTypes = [...types.values()].sort((a, b) => a.name.localeCompare(b.name, "pt-BR"));
   sortedTypes.forEach((type) => {
     const typeGroup = makeElement("section", "type-group");
-    typeGroup.append(makeElement("h5", "type-name", type.name));
+    typeGroup.append(makeElement("h5", "type-name", `Linha · ${type.name}`));
     appendVariantList(typeGroup, type.items);
     content.append(typeGroup);
   });
@@ -152,7 +188,7 @@ function groupProducts(items) {
     if (!brands.has(brandKey)) brands.set(brandKey, { name: item.marca, lines: new Map() });
     const brand = brands.get(brandKey);
     const lineKey = normalize(item.linha);
-    if (!brand.lines.has(lineKey)) brand.lines.set(lineKey, { name: item.linha, types: new Map() });
+    if (!brand.lines.has(lineKey)) brand.lines.set(lineKey, { name: item.linha, image: item.imagem || "", types: new Map() });
     const line = brand.lines.get(lineKey);
     const typeKey = normalize(item.produto);
     if (!line.types.has(typeKey)) line.types.set(typeKey, { name: item.produto, items: [] });
@@ -188,7 +224,7 @@ function renderCatalog() {
     brandSection.append(makeElement("h3", "brand-title", brand.name));
     const lineGrid = makeElement("div", "line-grid");
     [...brand.lines.values()].sort((a, b) => a.name.localeCompare(b.name, "pt-BR")).forEach((line) => {
-      lineGrid.append(makeLineCard(brand.name, line.name, line.types, Boolean(query || selectedCategory)));
+      lineGrid.append(makeLineCard(brand.name, line.name, line.types, Boolean(query || selectedCategory), line.image));
     });
     brandSection.append(lineGrid);
     catalogTree.append(brandSection);
@@ -198,11 +234,19 @@ function renderCatalog() {
 
 async function loadCatalog() {
   try {
-    const response = await fetch("./catalogo.json", { cache: "no-store" });
+    const response = await fetch("/api/catalog", { cache: "no-store" });
     if (!response.ok) throw new Error("Não foi possível carregar o catálogo.");
     const data = await response.json();
     if (!Array.isArray(data)) throw new Error("O formato do catálogo está incorreto.");
-    products = data.filter((item) => item && typeof item === "object" && item.produto && item.marca && item.linha);
+    products = data
+      .filter((item) => item && typeof item === "object" && item.produto && item.marca && item.linha)
+      .map((item) => ({
+        ...item,
+        linha: item.produto,
+        produto: item.linha,
+        variacao: item.fragrancia || "",
+        detalhe: item.extra || ""
+      }));
 
     const categories = [...new Set(products.map((item) => item.categoria).filter(Boolean))].sort((a, b) => a.localeCompare(b, "pt-BR"));
     categories.forEach((category) => categoryFilter.add(new Option(category, category)));
@@ -211,7 +255,7 @@ async function loadCatalog() {
     categoryFilter.addEventListener("change", renderCatalog);
     renderCatalog();
   } catch (error) {
-    showMessage("Não foi possível abrir o catálogo", "Atualize a página ou tente novamente mais tarde.");
+    showMessage("Catálogo temporariamente indisponível", "Tente novamente em instantes.");
     console.error(error);
   }
 }

@@ -1,0 +1,15 @@
+{
+  "name": "rosany-home-beauty",
+  "private": true,
+  "scripts": {
+    "build": "node scripts/build-cloudflare-site.mjs",
+    "deploy:admin": "wrangler deploy --config cloudflare-admin/wrangler.toml",
+    "migrate:remote": "wrangler d1 migrations apply rosany-stock --remote --config cloudflare-admin/wrangler.toml"
+  },
+  "dependencies": {
+    "jose": "^6.1.0"
+  },
+  "devDependencies": {
+    "wrangler": "^4.0.0"
+  }
+}
