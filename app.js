@@ -7,6 +7,10 @@ const settingsDialog = document.querySelector("#settingsDialog");
 const settingsClose = document.querySelector("#settingsClose");
 const adminRTrigger = document.querySelector("#adminRTrigger");
 const adminEntryHint = document.querySelector("#adminEntryHint");
+const adminAccessDialog = document.querySelector("#adminAccessDialog");
+const adminAccessClose = document.querySelector("#adminAccessClose");
+const adminAccessCancel = document.querySelector("#adminAccessCancel");
+const adminAccessContinue = document.querySelector("#adminAccessContinue");
 
 if (savedTheme === "light") delete root.dataset.theme;
 else root.dataset.theme = "dark";
@@ -42,18 +46,29 @@ adminRTrigger.addEventListener("click", () => {
   clearTimeout(adminTapTimer);
   if (adminTapCount >= 3) {
     adminTapCount = 0;
-    const adminUrl = String(window.ROSANY_ADMIN_URL || "").trim();
-    if (!adminUrl) {
-      adminEntryHint.textContent = "Painel será ativado após configurar a hospedagem.";
-      setTimeout(() => { adminEntryHint.textContent = ""; }, 3500);
-      return;
-    }
-    const destination = new URL(adminUrl, window.location.href);
-    if (destination.pathname === "/") destination.pathname = "/admin";
-    window.location.assign(destination.href);
+    adminAccessDialog.showModal();
+    adminAccessContinue.focus({ preventScroll: true });
     return;
   }
   adminTapTimer = setTimeout(() => { adminTapCount = 0; }, adminTapWindowMs);
+});
+
+adminAccessClose.addEventListener("click", () => adminAccessDialog.close());
+adminAccessCancel.addEventListener("click", () => adminAccessDialog.close());
+adminAccessDialog.addEventListener("click", (event) => {
+  if (event.target === adminAccessDialog) adminAccessDialog.close();
+});
+adminAccessContinue.addEventListener("click", () => {
+  const adminUrl = String(window.ROSANY_ADMIN_URL || "").trim();
+  if (!adminUrl) {
+    adminAccessDialog.close();
+    adminEntryHint.textContent = "Painel administrativo indisponível no momento.";
+    setTimeout(() => { adminEntryHint.textContent = ""; }, 3500);
+    return;
+  }
+  const destination = new URL(adminUrl, window.location.href);
+  if (destination.pathname === "/") destination.pathname = "/admin";
+  window.location.assign(destination.href);
 });
 
 const whatsappNumber = document.body.dataset.whatsappNumber.replace(/\D/g, "");

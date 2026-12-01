@@ -1,6 +1,9 @@
 {
   "name": "rosany-home-beauty-admin",
   "private": true,
+  "scripts": {
+    "deploy": "wrangler d1 migrations apply rosanydb --remote && wrangler deploy"
+  },
   "dependencies": {
     "jose": "^6.1.0"
   },

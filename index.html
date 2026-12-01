@@ -98,6 +98,22 @@
       </section>
     </dialog>
 
+    <dialog class="admin-access-dialog" id="adminAccessDialog" aria-labelledby="adminAccessTitle" aria-describedby="adminAccessDescription">
+      <section class="admin-access-panel">
+        <header class="admin-access-heading">
+          <div>
+            <h2 id="adminAccessTitle">Área Administrativa</h2>
+            <p id="adminAccessDescription">Acesso Restrito</p>
+          </div>
+          <button class="settings-close" id="adminAccessClose" type="button" aria-label="Fechar acesso administrativo">×</button>
+        </header>
+        <div class="admin-access-actions">
+          <button class="admin-access-cancel" id="adminAccessCancel" type="button">Voltar</button>
+          <button class="button button-primary" id="adminAccessContinue" type="button">Acessar painel</button>
+        </div>
+      </section>
+    </dialog>
+
     <dialog class="pix-dialog" id="pixDialog" aria-label="QR Code do Pix ampliado">
       <div class="pix-dialog-shell">
         <button class="pix-dialog-close" id="pixDialogClose" type="button" aria-label="Fechar QR Code">×</button>
