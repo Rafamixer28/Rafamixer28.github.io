@@ -146,24 +146,53 @@ async function saveImport(env, payload) {
   };
 
   const grouped = new Map();
-  for (const source of records) {
-    const item = cleanItem(source);
-    const groupedItem = grouped.get(item.match_key);
-    if (groupedItem) {
-      groupedItem.unidades += item.unidades;
-      groupedItem.validade_min = chooseDate(groupedItem.validade_min, item.validade_min, "earliest");
-      groupedItem.validade_max = chooseDate(groupedItem.validade_max, item.validade_max, "latest");
-    } else {
-      grouped.set(item.match_key, { ...item });
+  try {
+    for (const source of records) {
+      const item = cleanItem(source);
+      const groupedItem = grouped.get(item.match_key);
+      if (groupedItem) {
+        groupedItem.unidades += item.unidades;
+        groupedItem.validade_min = chooseDate(groupedItem.validade_min, item.validade_min, "earliest");
+        groupedItem.validade_max = chooseDate(groupedItem.validade_max, item.validade_max, "latest");
+      } else {
+        grouped.set(item.match_key, { ...item });
+      }
     }
+  } catch (error) {
+    return json({ error: error.message || "A planilha contém um produto inválido." }, 400);
   }
 
+  const importedUnits = [...grouped.values()].reduce((sum, item) => sum + Number(item.unidades || 0), 0);
+  const session = env.DB.withSession("first-primary");
+  const current = await session.prepare("SELECT * FROM catalog_items").all();
+  const existingRows = current.results || [];
+  const existingByMatchKey = new Map(existingRows.map((row) => [row.match_key, row]));
+  const legacyByKey = new Map(existingRows
+    .filter((row) => row.match_key === legacyMatchKey(row))
+    .map((row) => [row.match_key, row]));
+  const effectiveKeysById = new Map(existingRows.map((row) => [row.id, row.match_key]));
+  const statements = [];
+  const updateSql = `UPDATE catalog_items SET
+    match_key=?, marca=?, produto=?, linha=?, fragrancia=?, extra=?, categoria=?, quantidade=?,
+    unidades=?, validade_min=?, validade_max=?, imagem_path=?, atualizado_em=CURRENT_TIMESTAMP
+    WHERE id=?`;
+  const insertSql = `INSERT INTO catalog_items
+    (id, match_key, marca, produto, linha, fragrancia, extra, categoria, quantidade, unidades,
+     validade_min, validade_max, imagem_path)
+    VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+    ON CONFLICT(match_key) DO UPDATE SET
+      marca=excluded.marca, produto=excluded.produto, linha=excluded.linha,
+      fragrancia=excluded.fragrancia, extra=excluded.extra, categoria=excluded.categoria,
+      quantidade=excluded.quantidade, unidades=excluded.unidades,
+      validade_min=excluded.validade_min, validade_max=excluded.validade_max,
+      imagem_path=excluded.imagem_path, atualizado_em=CURRENT_TIMESTAMP`;
+
   for (const keyItem of grouped.values()) {
-    let existing = await env.DB.prepare("SELECT * FROM catalog_items WHERE match_key=?").bind(keyItem.match_key).first();
+    let existing = existingByMatchKey.get(keyItem.match_key) || null;
     let metadataSource = existing;
     if (!existing) {
       const legacyKey = legacyMatchKey(keyItem);
-      const legacy = await env.DB.prepare("SELECT * FROM catalog_items WHERE match_key=?").bind(legacyKey).first();
+      const legacy = legacyByKey.get(legacyKey) || null;
       if (legacy) {
         metadataSource = legacy;
         const legacyQuantity = normalize(legacy.quantidade);
@@ -171,40 +200,53 @@ async function saveImport(env, payload) {
         if (!legacyQuantity || !incomingQuantity || legacyQuantity === incomingQuantity) {
           if (!incomingQuantity && legacyQuantity) keyItem.quantidade = legacy.quantidade;
           keyItem.match_key = matchKey(keyItem);
-          await env.DB.prepare("UPDATE catalog_items SET match_key=? WHERE id=?").bind(keyItem.match_key, legacy.id).run();
-          existing = { ...legacy, match_key: keyItem.match_key };
+          existing = legacy;
+          existingByMatchKey.set(keyItem.match_key, legacy);
+          effectiveKeysById.set(legacy.id, keyItem.match_key);
         } else {
           const migratedKey = matchKey(legacy);
-          await env.DB.prepare("UPDATE catalog_items SET match_key=? WHERE id=?").bind(migratedKey, legacy.id).run();
+          if (migratedKey !== legacy.match_key) {
+            statements.push(env.DB.prepare("UPDATE catalog_items SET match_key=? WHERE id=?").bind(migratedKey, legacy.id));
+            existingByMatchKey.delete(legacy.match_key);
+            existingByMatchKey.set(migratedKey, { ...legacy, match_key: migratedKey });
+            effectiveKeysById.set(legacy.id, migratedKey);
+          }
         }
+        legacyByKey.delete(legacyKey);
       }
     }
     for (const field of ["categoria", "imagem_path", "validade_min", "validade_max"]) {
       if (!suppliedFields.has(field)) keyItem[field] = metadataSource?.[field] || "";
     }
-    await saveItem(env, keyItem, existing?.id || "");
+    keyItem.match_key = matchKey(keyItem);
+    const values = dbValues(keyItem);
+    let id;
+    if (existing) {
+      statements.push(env.DB.prepare(updateSql).bind(...values, existing.id));
+      id = existing.id;
+      effectiveKeysById.set(existing.id, keyItem.match_key);
+    } else {
+      id = crypto.randomUUID();
+      statements.push(env.DB.prepare(insertSql).bind(id, ...values));
+      effectiveKeysById.set(id, keyItem.match_key);
+    }
+    existingByMatchKey.set(keyItem.match_key, { ...(existing || {}), id, ...keyItem });
   }
 
-  const importedUnits = [...grouped.values()].reduce((sum, item) => sum + Number(item.unidades || 0), 0);
   let deleted = 0;
   if (mode === "overwrite") {
     const importedKeys = new Set([...grouped.values()].map((item) => item.match_key));
-    const existingRows = await env.DB.prepare("SELECT id, match_key FROM catalog_items").all();
-    const staleRows = (existingRows.results || []).filter((row) => !importedKeys.has(row.match_key));
-    for (let offset = 0; offset < staleRows.length; offset += 100) {
-      const statements = staleRows.slice(offset, offset + 100).map((row) =>
-        env.DB.prepare("DELETE FROM catalog_items WHERE id=?").bind(row.id)
-      );
-      await env.DB.batch(statements);
-    }
+    const staleRows = existingRows.filter((row) => !importedKeys.has(effectiveKeysById.get(row.id)));
+    statements.push(...staleRows.map((row) => env.DB.prepare("DELETE FROM catalog_items WHERE id=?").bind(row.id)));
     deleted = staleRows.length;
   }
 
-  const session = env.DB.withSession("first-primary");
-  const summary = await session.prepare(`SELECT COUNT(*) AS products,
+  statements.push(env.DB.prepare(`SELECT COUNT(*) AS products,
     COALESCE(SUM(unidades), 0) AS units,
     COALESCE(SUM(CASE WHEN unidades > 0 THEN 1 ELSE 0 END), 0) AS available_products
-    FROM catalog_items`).first();
+    FROM catalog_items`));
+  const batch = await env.DB.batch(statements);
+  const summary = batch[batch.length - 1]?.results?.[0];
 
   return json({
     mode,
@@ -305,8 +347,14 @@ async function adminRoute(request, env, url) {
     } catch (error) { return json({ error: error.message }, 400); }
   }
   if (url.pathname === "/api/admin/import" && request.method === "POST") {
-    try { return await saveImport(env, await request.json()); }
-    catch (error) { return json({ error: error.message || "Não foi possível importar os produtos." }, 400); }
+    let payload;
+    try { payload = await request.json(); }
+    catch { return json({ error: "Não foi possível ler os dados da planilha enviados." }, 400); }
+    try { return await saveImport(env, payload); }
+    catch (error) {
+      console.error("Falha ao importar estoque em lote.", error);
+      return json({ error: "A importação não foi confirmada. Recarregue o estoque e confira os dados antes de tentar novamente." }, 500);
+    }
   }
   if (url.pathname === "/api/admin/image" && request.method === "POST") return uploadImage(request, env);
 
