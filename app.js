@@ -36,6 +36,7 @@ settingsDialog.addEventListener("click", (event) => {
 
 let adminTapCount = 0;
 let adminTapTimer;
+const adminTapWindowMs = 2000;
 adminRTrigger.addEventListener("click", () => {
   adminTapCount += 1;
   clearTimeout(adminTapTimer);
@@ -47,10 +48,12 @@ adminRTrigger.addEventListener("click", () => {
       setTimeout(() => { adminEntryHint.textContent = ""; }, 3500);
       return;
     }
-    window.location.assign(adminUrl);
+    const destination = new URL(adminUrl, window.location.href);
+    if (destination.pathname === "/") destination.pathname = "/admin";
+    window.location.assign(destination.href);
     return;
   }
-  adminTapTimer = setTimeout(() => { adminTapCount = 0; }, 900);
+  adminTapTimer = setTimeout(() => { adminTapCount = 0; }, adminTapWindowMs);
 });
 
 const whatsappNumber = document.body.dataset.whatsappNumber.replace(/\D/g, "");
