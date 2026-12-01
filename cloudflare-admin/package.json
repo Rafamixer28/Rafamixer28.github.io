@@ -1,0 +1,10 @@
+{
+  "name": "rosany-home-beauty-admin",
+  "private": true,
+  "dependencies": {
+    "jose": "^6.1.0"
+  },
+  "devDependencies": {
+    "wrangler": "^4.0.0"
+  }
+}

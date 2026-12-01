@@ -191,7 +191,7 @@ async function adminRoute(request, env, url) {
     const assetUrl = new URL("/admin/index.html", url);
     const asset = await env.ASSETS.fetch(new Request(assetUrl, { method: "GET" }));
     if (!asset.ok) return asset;
-    const html = (await asset.text()).replace("https://PREENCHER-PAGES-URL", env.PUBLIC_SITE_URL || "");
+    const html = (await asset.text()).replaceAll("https://PREENCHER-PAGES-URL", env.PUBLIC_SITE_URL || "");
     return new Response(html, { status: asset.status, headers: { "Content-Type": "text/html; charset=utf-8", "Cache-Control": "no-store" } });
   }
   if (url.pathname.startsWith("/admin/")) return env.ASSETS.fetch(request);
@@ -229,6 +229,7 @@ async function adminRoute(request, env, url) {
 export default {
   async fetch(request, env) {
     const url = new URL(request.url);
+    if (url.pathname === "/") return Response.redirect(new URL("/admin", url), 302);
     if (url.pathname.startsWith("/admin") || url.pathname.startsWith(PRIVATE_PREFIX)) {
       return adminRoute(request, env, url);
     }

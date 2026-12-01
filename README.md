@@ -45,22 +45,28 @@ O projeto que já aparece no painel é um **Worker** chamado `rosanyhomebeauty`,
    O build gera `dist/`; o deploy publica esse diretório como Worker Static Assets e carrega a API `/api/catalog` pelo `worker.js`.
 
 4. Em **Settings → Builds → API token**, substitua qualquer token inválido/pertencente a ex-membro. Use **Create new token** nessa própria tela para gerar um token de build válido para o Worker. Um token Pages não substitui o token de deploy do Worker.
-5. Depois do primeiro deploy, anote o endereço `https://rosanyhomebeauty.<sua-conta>.workers.dev` para configurar `PUBLIC_SITE_URL` em `cloudflare-admin/wrangler.toml`.
-6. Configure Google no Cloudflare Zero Trust → **Settings/Integrations → Identity providers**. Crie um OAuth client Web no Google Cloud, usando `https://<equipe>.cloudflareaccess.com` como origem autorizada e `https://<equipe>.cloudflareaccess.com/cdn-cgi/access/callback` como URI de redirecionamento. O Google pode ser usado sem conta Workspace. Guarde o Client Secret somente no painel Cloudflare.
-7. Preencha `ADMIN_EMAIL` com o e-mail Google autorizado e `ACCESS_TEAM_DOMAIN` com o domínio da equipe. Publique o painel:
+5. O endereço do catálogo já está definido como `https://rosanyhomebeauty.rafamixer28.workers.dev`. O painel administrativo usa o Worker `alternative`, no endereço `https://alternative.rafamixer28.workers.dev/admin`.
+6. Configure Google no Cloudflare Zero Trust → **Settings/Integrations → Identity providers**. Crie no Google Cloud um OAuth client do tipo Web, usando `https://<equipe>.cloudflareaccess.com` como origem autorizada e `https://<equipe>.cloudflareaccess.com/cdn-cgi/access/callback` como URI de redirecionamento. O Google pode ser usado sem conta Workspace. Guarde o Client Secret somente no painel Cloudflare. Consulte o [guia oficial de Google como Identity Provider](https://developers.cloudflare.com/cloudflare-one/integrations/identity-providers/google/).
+7. Publique o painel para substituir o Worker de exemplo “Hello World!” pelo código administrativo. Pelo terminal na pasta do projeto, use:
 
    ```powershell
    npm run deploy:admin
    ```
 
-8. Proteja o Worker `rosany-admin` com Cloudflare Access e uma política Allow somente para esse e-mail. Copie o **Application Audience (AUD) Tag** para `ACCESS_AUD` e publique o Worker novamente.
-9. Crie um Fine-grained Personal Access Token do GitHub limitado ao repositório `Rafamixer28.github.io`, com `Contents: Read and write`. Configure-o como segredo do Worker administrativo:
+   Para publicar automaticamente pelo Cloudflare Workers Builds, configure o Worker `alternative` com o mesmo repositório e branch `main`, diretório raiz `/cloudflare-admin`, comando de build vazio e comando de deploy `npx wrangler deploy`. Use um API token de Builds válido para esse Worker. O `package.json` dentro dessa pasta instala `jose` e Wrangler.
+
+8. Proteja o Worker `alternative` com Cloudflare Access. Adicione uma política **Allow** somente para o e-mail Google da administradora e habilite Google como método de login. Para o APK, habilite também **One-time PIN** como alternativa; o código temporário chega ao mesmo e-mail autorizado. Google e PIN podem coexistir no Access. Veja [Google](https://developers.cloudflare.com/cloudflare-one/integrations/identity-providers/google/) e [One-time PIN](https://developers.cloudflare.com/cloudflare-one/integrations/identity-providers/one-time-pin/).
+9. Em **Settings → Variables and Secrets** do Worker `alternative`, configure as variáveis `ADMIN_EMAIL` (e-mail autorizado), `ACCESS_TEAM_DOMAIN` (`https://<equipe>.cloudflareaccess.com`) e `ACCESS_AUD` (Application Audience Tag da aplicação Access). `keep_vars = true` mantém essas variáveis do painel quando o Worker for publicado novamente.
+10. Crie um Fine-grained Personal Access Token do GitHub limitado ao repositório `Rafamixer28.github.io`, com `Contents: Read and write`. Configure-o como segredo do Worker administrativo:
 
    ```powershell
    npx wrangler secret put GITHUB_TOKEN --config cloudflare-admin/wrangler.toml
    ```
 
-10. Após publicar o painel, coloque sua URL (`https://rosany-admin.<sua-conta>.workers.dev/admin`) em `site-config.js` e faça push ao GitHub.
+11. Aplique as migrações D1 no banco remoto se ainda não fez isso (`npm run migrate:remote`). Depois, configure o estoque pelo painel.
+12. A URL do painel já está em `site-config.js`. Publique o site principal para que o botão “R” abra o painel. No cabeçalho do painel, **Voltar ao catálogo** retorna à vitrine.
+
+O build do site principal continua usando a configuração da raiz, `npm run build` e `npx wrangler deploy`; ele publica o Worker `rosanyhomebeauty`. O painel é outro Worker, `alternative`, com configuração em `cloudflare-admin/wrangler.toml`.
 
 O ícone “R” nas configurações é só um atalho discreto; cada acesso administrativo continua protegido no servidor. Para atualizar o site, faça push na branch `main`; o Cloudflare executará build e deploy com os comandos acima.
 
@@ -70,6 +76,6 @@ O plano gratuito tem cotas de Worker, D1 e Cloudflare Access adequadas para um c
 
 ## Acesso pelo APK Android
 
-O Google bloqueia login em WebViews embutidas. Para administrar pelo APK, abra o Worker administrativo no Chrome Custom Tab ou navegador externo. O catálogo público funciona dentro da WebView; o fluxo de login precisa ser aberto pelo navegador do sistema.
+O Google bloqueia autenticação OAuth dentro de WebViews embutidas. Para entrar com Google pelo APK, o aplicativo precisa abrir o painel no Chrome Custom Tab ou navegador do sistema. Se o APK mantiver o painel em uma WebView, habilite **One-time PIN** no Cloudflare Access: a administradora informa o e-mail autorizado, recebe um código de uso único e o digita na própria WebView. Não há senha fixa no site; o Worker também valida a identidade autorizada no servidor.
 
 As fontes das fotos estão em [`Imagens/creditos.md`](Imagens/creditos.md).
