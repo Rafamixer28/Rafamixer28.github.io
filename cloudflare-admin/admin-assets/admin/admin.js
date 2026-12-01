@@ -296,11 +296,12 @@ async function importWorkbook(file) {
     unidades: headers.indexOf("unidades"), validade_min: headers.indexOf("validademin"), validade_max: headers.indexOf("validademax"),
     categoria: headers.indexOf("categoria")
   };
-  if (indexes.unidades < 0) {
-    throw new Error("Esta planilha não tem a coluna 'Unidades'. Para importar o estoque, use a planilha exportada pelo CAE com estoque e validade.");
+  const identityFields = ["marca", "produto", "linha", "fragrancia", "extra", "quantidade", "unidades"];
+  const missing = identityFields.filter((key) => indexes[key] < 0);
+  if (missing.length) {
+    const labels = { marca: "Marca", produto: "Produto", linha: "Linha", fragrancia: "Fragrância", extra: "Extra", quantidade: "Quantidade", unidades: "Unidades" };
+    throw new Error(`A planilha precisa incluir as colunas: ${missing.map((key) => labels[key]).join(", ")}.`);
   }
-  const missing = ["marca", "produto", "linha"].filter((key) => indexes[key] < 0);
-  if (missing.length) throw new Error(`Cabeçalhos obrigatórios ausentes: ${missing.join(", ")}.`);
   const records = rows.slice(1).map((row) => {
     const record = {};
     for (const key of Object.keys(indexes)) if (indexes[key] >= 0) record[key] = valueAt(row, indexes[key]);
@@ -310,18 +311,20 @@ async function importWorkbook(file) {
   const totalUnits = records.reduce((sum, record) => sum + (Number(String(record.unidades || "0").replace(",", ".")) || 0), 0);
   const stockedRows = records.filter((record) => (Number(String(record.unidades || "0").replace(",", ".")) || 0) > 0).length;
   const datedRows = records.filter((record) => record.validade_min || record.validade_max).length;
-  if (!confirm(`Importar ${records.length} linhas?\n\nDetectei ${totalUnits.toLocaleString("pt-BR")} unidades em ${stockedRows} linhas e validade em ${datedRows} linhas. Tamanhos diferentes serão mantidos separados; linhas do mesmo tamanho serão agrupadas. Colunas de preço serão ignoradas.`)) return;
+  if (!confirm(`Substituir o estoque atual pelos ${records.length} produtos desta planilha?\n\nDetectei ${totalUnits.toLocaleString("pt-BR")} unidades em ${stockedRows} linhas e validade em ${datedRows} linhas. Produtos que não estiverem no arquivo serão removidos. Tamanhos diferentes serão mantidos separados. Colunas de preço serão ignoradas.`)) return;
   const result = await api("/api/admin/import", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(records) });
   const loaded = await loadItems();
   const visibleUnits = items.reduce((sum, item) => sum + currentUnits(item), 0);
   const databaseUnits = Number(result.databaseUnits);
   const importedUnits = Number(result.importedUnits);
+  const databaseProducts = Number(result.databaseProducts);
   if (!loaded || !Number.isFinite(databaseUnits) || !Number.isFinite(importedUnits) ||
-      importedUnits !== totalUnits || visibleUnits !== databaseUnits) {
-    showToast(`Importação não conferiu: planilha ${totalUnits.toLocaleString("pt-BR")}; gravado ${Number.isFinite(importedUnits) ? importedUnits.toLocaleString("pt-BR") : "?"}; tela ${visibleUnits.toLocaleString("pt-BR")} unidades.`);
+      importedUnits !== totalUnits || databaseUnits !== importedUnits ||
+      Number(result.products) !== databaseProducts || items.length !== databaseProducts || visibleUnits !== databaseUnits) {
+    showToast(`Importação não conferiu: planilha ${records.length} produtos e ${totalUnits.toLocaleString("pt-BR")} unidades; banco ${databaseProducts} produtos e ${databaseUnits.toLocaleString("pt-BR")} unidades.`);
     return;
   }
-  showToast(`${result.imported} linhas · ${result.products} produtos/tamanhos · ${Number(result.importedUnits).toLocaleString("pt-BR")} unidades gravadas.`);
+  showToast(`${result.products} produtos importados. ${Number(result.importedUnits).toLocaleString("pt-BR")} unidades. ${Number(result.deleted || 0)} itens antigos removidos.`);
 }
 
 async function optimizeImage(file) {
