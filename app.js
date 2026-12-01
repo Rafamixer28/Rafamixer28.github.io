@@ -103,17 +103,7 @@ const catalogTree = document.querySelector("#productGrid");
 const catalogTools = document.querySelector("#catalogTools");
 const searchInput = document.querySelector("#searchInput");
 const categoryFilter = document.querySelector("#categoryFilter");
-const lineImageOverrides = {
-  "natura|tododia": "./Imagens/creme-corporal.jpg",
-  "natura|kriska": "./Imagens/kriska.jpg",
-  "natura|faces": "./Imagens/faces.jpg",
-  "natura|seve": "./Imagens/seve.jpg",
-  "natura|kaiak": "./Imagens/colonia-kaiak.jpg",
-  "natura|lumina": "./Imagens/cabelos.jpg",
-  "avon|color trend": "./Imagens/color-trend.jpg",
-  "avon|power stay": "./Imagens/maquiagem.jpg",
-  "cool gear|garrafa de hidratacao": "./Imagens/garrafas.jpg"
-};
+const placeholderImages = ["placeholder-rosa.png", "placeholder-lilas.png", "placeholder-pessego.png"];
 const brandOrder = ["natura", "avon", "cool gear"];
 let products = [];
 
@@ -128,10 +118,6 @@ function makeElement(tag, className, text) {
   return element;
 }
 
-function lineSlug(value) {
-  return normalize(value).replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
-}
-
 function showMessage(title, body) {
   catalogTree.replaceChildren();
   const card = makeElement("div", "catalog-message");
@@ -142,8 +128,11 @@ function showMessage(title, body) {
 }
 
 function lineImage(brand, line) {
-  const override = lineImageOverrides[`${normalize(brand)}|${normalize(line)}`];
-  return override || `./Imagens/linhas/${lineSlug(brand)}-${lineSlug(line)}.svg`;
+  let hash = 0;
+  for (const character of normalize(`${brand}|${line}`)) {
+    hash = (Math.imul(hash, 31) + character.charCodeAt(0)) >>> 0;
+  }
+  return `./Imagens/${placeholderImages[hash % placeholderImages.length]}`;
 }
 
 function appendVariantList(group, items) {
@@ -172,12 +161,18 @@ function makeLineCard(brand, lineName, types, autoOpen, imagePath) {
   const summary = document.createElement("summary");
   const image = document.createElement("img");
   image.className = "line-image";
-  image.src = imagePath || lineImage(brand, lineName);
+  const placeholder = lineImage(brand, lineName);
+  let usingPlaceholder = !imagePath;
+  image.src = imagePath || placeholder;
   image.alt = `Imagem ilustrativa da linha ${lineName}`;
   image.loading = "lazy";
   image.addEventListener("error", () => {
+    if (!usingPlaceholder) {
+      usingPlaceholder = true;
+      image.src = placeholder;
+      return;
+    }
     image.hidden = true;
-    image.onerror = null;
   });
 
   const heading = makeElement("span", "line-heading");

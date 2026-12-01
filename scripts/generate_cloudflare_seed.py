@@ -11,17 +11,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 CATALOG = ROOT / "catalogo.json"
 OUTPUT = ROOT / "cloudflare-admin" / "migrations" / "0002_seed_catalog.sql"
-PHOTO_LINES = {
-    ("natura", "tododia"): "./Imagens/creme-corporal.jpg",
-    ("natura", "kriska"): "./Imagens/kriska.jpg",
-    ("natura", "faces"): "./Imagens/faces.jpg",
-    ("natura", "seve"): "./Imagens/seve.jpg",
-    ("natura", "kaiak"): "./Imagens/colonia-kaiak.jpg",
-    ("natura", "lumina"): "./Imagens/cabelos.jpg",
-    ("avon", "color trend"): "./Imagens/color-trend.jpg",
-    ("avon", "power stay"): "./Imagens/maquiagem.jpg",
-    ("cool gear", "garrafa de hidratacao"): "./Imagens/garrafas.jpg",
-}
+PLACEHOLDERS = ("placeholder-rosa.png", "placeholder-lilas.png", "placeholder-pessego.png")
 
 
 def norm(value: str) -> str:
@@ -38,10 +28,11 @@ def sql(value: object) -> str:
 
 
 def image_for(brand: str, product: str) -> str:
-    photo = PHOTO_LINES.get((norm(brand), norm(product)))
-    if photo:
-        return photo
-    return f"./Imagens/linhas/{slug(brand)}-{slug(product)}.svg"
+    value = norm(f"{brand}|{product}")
+    digest = 0
+    for character in value:
+        digest = (digest * 31 + ord(character)) & 0xFFFFFFFF
+    return "./Imagens/" + PLACEHOLDERS[digest % len(PLACEHOLDERS)]
 
 
 def main() -> None:
