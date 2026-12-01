@@ -273,7 +273,12 @@ function base64(bytes) {
 }
 
 async function uploadImage(request, env) {
-  if (!env.GITHUB_TOKEN) return json({ error: "A conexão segura com o repositório ainda não foi configurada." }, 503);
+  if (!env.GITHUB_TOKEN) {
+    return json({ error: "Falta configurar o Secret GITHUB_TOKEN no Worker alternative para enviar imagens ao GitHub." }, 503);
+  }
+  if (!env.GITHUB_OWNER || !env.GITHUB_REPO) {
+    return json({ error: "Faltam configurar GITHUB_OWNER e GITHUB_REPO nas variáveis do Worker alternative." }, 503);
+  }
   const form = await request.formData();
   const id = String(form.get("id") || "");
   const record = await findItem(env, id);
