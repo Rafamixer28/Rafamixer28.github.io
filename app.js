@@ -159,7 +159,7 @@ function appendVariantList(group, items) {
   });
 
   if (list.childElementCount) {
-    group.append(makeElement("span", "fragrance-label", "Fragrância"));
+    group.append(makeElement("span", "fragrance-label", "Fragrância e apresentação"));
     group.append(list);
   }
 }
@@ -263,7 +263,7 @@ async function loadCatalog() {
         linha: item.produto,
         produto: item.linha,
         variacao: item.fragrancia || "",
-        detalhe: item.extra || ""
+        detalhe: [item.quantidade, item.extra].filter(Boolean).join(" · ")
       }));
 
     const categories = [...new Set(products.map((item) => item.categoria).filter(Boolean))].sort((a, b) => a.localeCompare(b, "pt-BR"));

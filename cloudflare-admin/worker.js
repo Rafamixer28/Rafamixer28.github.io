@@ -19,6 +19,10 @@ function normalize(value) {
 }
 
 function matchKey(item) {
+  return JSON.stringify([item.marca, item.produto, item.linha, item.fragrancia, item.extra, item.quantidade].map(normalize));
+}
+
+function legacyMatchKey(item) {
   return JSON.stringify([item.marca, item.produto, item.linha, item.fragrancia, item.extra].map(normalize));
 }
 
@@ -117,15 +121,69 @@ async function saveImport(env, records) {
   if (!Array.isArray(records) || records.length > 2000) {
     return json({ error: "A importação precisa conter até 2.000 produtos." }, 400);
   }
-  let count = 0;
+
+  const dateRank = (value) => {
+    const match = String(value || "").match(/^(\d{1,2})\/(\d{4})$/);
+    return match ? Number(match[2]) * 12 + Number(match[1]) : null;
+  };
+  const chooseDate = (first, second, mode) => {
+    const a = dateRank(first);
+    const b = dateRank(second);
+    if (a === null) return second || "";
+    if (b === null) return first || "";
+    return (mode === "earliest" ? a <= b : a >= b) ? first : second;
+  };
+
+  const grouped = new Map();
   for (const source of records) {
-    const keyItem = cleanItem(source);
-    const existing = await env.DB.prepare("SELECT * FROM catalog_items WHERE match_key=?").bind(keyItem.match_key).first();
-    const item = cleanItem(source, existing || {});
-    await saveItem(env, item, existing?.id || "");
-    count += 1;
+    const item = cleanItem(source);
+    const groupedItem = grouped.get(item.match_key);
+    if (groupedItem) {
+      groupedItem.unidades += item.unidades;
+      groupedItem.validade_min = chooseDate(groupedItem.validade_min, item.validade_min, "earliest");
+      groupedItem.validade_max = chooseDate(groupedItem.validade_max, item.validade_max, "latest");
+    } else {
+      grouped.set(item.match_key, { ...item });
+    }
   }
-  return json({ imported: count });
+
+  for (const keyItem of grouped.values()) {
+    let existing = await env.DB.prepare("SELECT * FROM catalog_items WHERE match_key=?").bind(keyItem.match_key).first();
+    if (!existing) {
+      const legacyKey = legacyMatchKey(keyItem);
+      const legacy = await env.DB.prepare("SELECT * FROM catalog_items WHERE match_key=?").bind(legacyKey).first();
+      if (legacy) {
+        const legacyQuantity = normalize(legacy.quantidade);
+        const incomingQuantity = normalize(keyItem.quantidade);
+        if (!legacyQuantity || !incomingQuantity || legacyQuantity === incomingQuantity) {
+          if (!incomingQuantity && legacyQuantity) keyItem.quantidade = legacy.quantidade;
+          keyItem.match_key = matchKey(keyItem);
+          await env.DB.prepare("UPDATE catalog_items SET match_key=? WHERE id=?").bind(keyItem.match_key, legacy.id).run();
+          existing = { ...legacy, match_key: keyItem.match_key };
+        } else {
+          const migratedKey = matchKey(legacy);
+          await env.DB.prepare("UPDATE catalog_items SET match_key=? WHERE id=?").bind(migratedKey, legacy.id).run();
+        }
+      }
+    }
+    await saveItem(env, keyItem, existing?.id || "");
+  }
+
+  const importedUnits = [...grouped.values()].reduce((sum, item) => sum + Number(item.unidades || 0), 0);
+  const session = env.DB.withSession("first-primary");
+  const summary = await session.prepare(`SELECT COUNT(*) AS products,
+    COALESCE(SUM(unidades), 0) AS units,
+    COALESCE(SUM(CASE WHEN unidades > 0 THEN 1 ELSE 0 END), 0) AS available_products
+    FROM catalog_items`).first();
+
+  return json({
+    imported: records.length,
+    products: grouped.size,
+    importedUnits,
+    databaseProducts: Number(summary?.products || 0),
+    databaseUnits: Number(summary?.units || 0),
+    availableProducts: Number(summary?.available_products || 0)
+  });
 }
 
 function slug(value) {
@@ -200,7 +258,8 @@ async function adminRoute(request, env, url) {
   if (url.pathname.startsWith("/admin/")) return env.ASSETS.fetch(request);
 
   if (url.pathname === "/api/admin/items" && request.method === "GET") {
-    const rows = await env.DB.prepare("SELECT * FROM catalog_items ORDER BY marca COLLATE NOCASE, produto COLLATE NOCASE, linha COLLATE NOCASE, fragrancia COLLATE NOCASE").all();
+    const session = env.DB.withSession("first-primary");
+    const rows = await session.prepare("SELECT * FROM catalog_items ORDER BY marca COLLATE NOCASE, produto COLLATE NOCASE, linha COLLATE NOCASE, fragrancia COLLATE NOCASE, quantidade COLLATE NOCASE").all();
     return json(rows.results || []);
   }
   if (url.pathname === "/api/admin/items" && request.method === "POST") {

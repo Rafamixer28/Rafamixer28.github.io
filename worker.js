@@ -1,7 +1,7 @@
 async function getPublicCatalog(env) {
   try {
     const result = await env.DB.prepare(`
-      SELECT marca, produto, linha, fragrancia, extra, categoria, imagem_path
+      SELECT marca, produto, linha, fragrancia, extra, categoria, quantidade, imagem_path
       FROM catalog_items
       WHERE CAST(unidades AS REAL) > 0
       ORDER BY marca COLLATE NOCASE, produto COLLATE NOCASE, linha COLLATE NOCASE,
@@ -15,6 +15,7 @@ async function getPublicCatalog(env) {
       fragrancia: item.fragrancia,
       extra: item.extra,
       categoria: item.categoria,
+      quantidade: item.quantidade,
       imagem: item.imagem_path
     }));
 

@@ -79,7 +79,7 @@ function renderStock() {
   if (!visible.length) {
     const row = document.createElement("tr");
     const td = document.createElement("td");
-    td.colSpan = 8;
+    td.colSpan = 9;
     td.className = "empty-row";
     td.textContent = "Nenhum produto encontrado.";
     row.append(td);
@@ -91,6 +91,7 @@ function renderStock() {
     cell(row, item.marca);
     cell(row, item.produto);
     cell(row, item.linha);
+    cell(row, item.quantidade);
     cell(row, item.fragrancia);
     const unitsCell = document.createElement("td");
     const units = document.createElement("input");
@@ -100,7 +101,7 @@ function renderStock() {
     units.step = "any";
     units.inputMode = "decimal";
     units.value = text(item.unidades || 0);
-    units.setAttribute("aria-label", `Unidades em estoque de ${item.produto} ${item.linha}`);
+    units.setAttribute("aria-label", `Unidades em estoque de ${item.produto} ${item.linha} ${item.quantidade || ""}`.trim());
     units.addEventListener("change", async () => {
       try {
         const saved = await api(`/api/admin/items/${encodeURIComponent(item.id)}`, {
@@ -137,13 +138,13 @@ function renderPicker() {
   const query = normalize($("#productSearch").value);
   const list = $("#productPickerList");
   list.replaceChildren();
-  const filtered = items.filter((item) => normalize([item.marca, item.produto, item.linha, item.fragrancia].join(" ")).includes(query));
+  const filtered = items.filter((item) => normalize([item.marca, item.produto, item.linha, item.fragrancia, item.quantidade, item.extra].join(" ")).includes(query));
   for (const item of filtered) {
     const button = document.createElement("button");
     button.type = "button";
     button.className = `picker-item${item.id === selectedId ? " selected" : ""}`;
     const title = document.createElement("strong");
-    title.textContent = `${item.produto} · ${item.linha}`;
+    title.textContent = `${item.produto} · ${item.linha}${item.quantidade ? ` · ${item.quantidade}` : ""}`;
     const subtitle = document.createElement("span");
     subtitle.textContent = `${item.marca}${item.fragrancia ? ` · ${item.fragrancia}` : ""}`;
     button.append(title, subtitle);
@@ -295,6 +296,9 @@ async function importWorkbook(file) {
     unidades: headers.indexOf("unidades"), validade_min: headers.indexOf("validademin"), validade_max: headers.indexOf("validademax"),
     categoria: headers.indexOf("categoria")
   };
+  if (indexes.unidades < 0) {
+    throw new Error("Esta planilha não tem a coluna 'Unidades'. Para importar o estoque, use a planilha exportada pelo CAE com estoque e validade.");
+  }
   const missing = ["marca", "produto", "linha"].filter((key) => indexes[key] < 0);
   if (missing.length) throw new Error(`Cabeçalhos obrigatórios ausentes: ${missing.join(", ")}.`);
   const records = rows.slice(1).map((row) => {
@@ -303,10 +307,21 @@ async function importWorkbook(file) {
     return record;
   }).filter((record) => record.marca || record.produto || record.linha);
   if (!records.length) throw new Error("Nenhum produto encontrado na planilha.");
-  if (!confirm(`Importar ${records.length} linhas? Estoque e validade dos produtos correspondentes serão atualizados. Colunas de preço serão ignoradas.`)) return;
+  const totalUnits = records.reduce((sum, record) => sum + (Number(String(record.unidades || "0").replace(",", ".")) || 0), 0);
+  const stockedRows = records.filter((record) => (Number(String(record.unidades || "0").replace(",", ".")) || 0) > 0).length;
+  const datedRows = records.filter((record) => record.validade_min || record.validade_max).length;
+  if (!confirm(`Importar ${records.length} linhas?\n\nDetectei ${totalUnits.toLocaleString("pt-BR")} unidades em ${stockedRows} linhas e validade em ${datedRows} linhas. Tamanhos diferentes serão mantidos separados; linhas do mesmo tamanho serão agrupadas. Colunas de preço serão ignoradas.`)) return;
   const result = await api("/api/admin/import", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(records) });
-  await loadItems();
-  showToast(`${result.imported} produtos importados. Valores de preço não foram usados.`);
+  const loaded = await loadItems();
+  const visibleUnits = items.reduce((sum, item) => sum + currentUnits(item), 0);
+  const databaseUnits = Number(result.databaseUnits);
+  const importedUnits = Number(result.importedUnits);
+  if (!loaded || !Number.isFinite(databaseUnits) || !Number.isFinite(importedUnits) ||
+      importedUnits !== totalUnits || visibleUnits !== databaseUnits) {
+    showToast(`Importação não conferiu: planilha ${totalUnits.toLocaleString("pt-BR")}; gravado ${Number.isFinite(importedUnits) ? importedUnits.toLocaleString("pt-BR") : "?"}; tela ${visibleUnits.toLocaleString("pt-BR")} unidades.`);
+    return;
+  }
+  showToast(`${result.imported} linhas · ${result.products} produtos/tamanhos · ${Number(result.importedUnits).toLocaleString("pt-BR")} unidades gravadas.`);
 }
 
 async function optimizeImage(file) {
@@ -354,9 +369,11 @@ async function loadItems() {
     renderPicker();
     if (selectedId && items.some((item) => item.id === selectedId)) selectItem(selectedId);
     else if (!selectedId) newItem();
+    return true;
   } catch (error) {
     showToast(error.message);
     $("#stockRows").replaceChildren();
+    return false;
   }
 }
 
