@@ -51,9 +51,12 @@ function validDate(value) {
 async function requireAdmin(request, env) {
   const teamDomain = String(env.ACCESS_TEAM_DOMAIN || "").replace(/\/+$/, "");
   const audience = String(env.ACCESS_AUD || "").trim();
-  const allowed = normalize(env.ADMIN_EMAIL);
+  const allowedEmails = String(env.ADMIN_EMAIL || "")
+    .split(/[;,\n]+/)
+    .map(normalize)
+    .filter(Boolean);
   const token = request.headers.get("cf-access-jwt-assertion");
-  if (!teamDomain || !audience || !allowed || allowed.startsWith("preencher") || !token) return null;
+  if (!teamDomain || !audience || !allowedEmails.length || allowedEmails.some(email => email.startsWith("preencher")) || !token) return null;
 
   try {
     const domainUrl = new URL(teamDomain);
@@ -67,7 +70,7 @@ async function requireAdmin(request, env) {
     }
     const { payload } = await jwtVerify(token, accessJwks, { issuer: teamDomain, audience });
     const email = normalize(payload.email);
-    return email && email === allowed ? { email } : null;
+    return email && allowedEmails.includes(email) ? { email } : null;
   } catch {
     return null;
   }
