@@ -117,7 +117,12 @@ async function saveItem(env, source, id = "") {
   return saved;
 }
 
-async function saveImport(env, records) {
+async function saveImport(env, payload) {
+  const mode = Array.isArray(payload) ? "add" : String(payload?.mode || "");
+  const records = Array.isArray(payload) ? payload : payload?.records;
+  if (!["add", "overwrite"].includes(mode)) {
+    return json({ error: "Escolha adicionar produtos ou sobrescrever o estoque." }, 400);
+  }
   if (!Array.isArray(records) || !records.length || records.length > 2000) {
     return json({ error: "A importação precisa conter até 2.000 produtos." }, 400);
   }
@@ -181,14 +186,18 @@ async function saveImport(env, records) {
   }
 
   const importedUnits = [...grouped.values()].reduce((sum, item) => sum + Number(item.unidades || 0), 0);
-  const importedKeys = new Set([...grouped.values()].map((item) => item.match_key));
-  const existingRows = await env.DB.prepare("SELECT id, match_key FROM catalog_items").all();
-  const staleRows = (existingRows.results || []).filter((row) => !importedKeys.has(row.match_key));
-  for (let offset = 0; offset < staleRows.length; offset += 100) {
-    const statements = staleRows.slice(offset, offset + 100).map((row) =>
-      env.DB.prepare("DELETE FROM catalog_items WHERE id=?").bind(row.id)
-    );
-    await env.DB.batch(statements);
+  let deleted = 0;
+  if (mode === "overwrite") {
+    const importedKeys = new Set([...grouped.values()].map((item) => item.match_key));
+    const existingRows = await env.DB.prepare("SELECT id, match_key FROM catalog_items").all();
+    const staleRows = (existingRows.results || []).filter((row) => !importedKeys.has(row.match_key));
+    for (let offset = 0; offset < staleRows.length; offset += 100) {
+      const statements = staleRows.slice(offset, offset + 100).map((row) =>
+        env.DB.prepare("DELETE FROM catalog_items WHERE id=?").bind(row.id)
+      );
+      await env.DB.batch(statements);
+    }
+    deleted = staleRows.length;
   }
 
   const session = env.DB.withSession("first-primary");
@@ -198,13 +207,14 @@ async function saveImport(env, records) {
     FROM catalog_items`).first();
 
   return json({
+    mode,
     imported: records.length,
     products: grouped.size,
     importedUnits,
     databaseProducts: Number(summary?.products || 0),
     databaseUnits: Number(summary?.units || 0),
     availableProducts: Number(summary?.available_products || 0),
-    deleted: staleRows.length
+    deleted
   });
 }
 
@@ -283,6 +293,10 @@ async function adminRoute(request, env, url) {
     const session = env.DB.withSession("first-primary");
     const rows = await session.prepare("SELECT * FROM catalog_items ORDER BY marca COLLATE NOCASE, produto COLLATE NOCASE, linha COLLATE NOCASE, fragrancia COLLATE NOCASE, quantidade COLLATE NOCASE").all();
     return json(rows.results || []);
+  }
+  if (url.pathname === "/api/admin/items" && request.method === "DELETE") {
+    const result = await env.DB.prepare("DELETE FROM catalog_items").run();
+    return json({ deleted: Number(result.meta?.changes || 0) });
   }
   if (url.pathname === "/api/admin/items" && request.method === "POST") {
     try {

@@ -84,7 +84,41 @@
           </form>
         </div>
       </section>
+      <details class="advanced-clear-zone">
+        <summary>Opções avançadas</summary>
+        <div class="advanced-clear-content">
+          <p>Limpa todos os produtos e registros de estoque deste painel.</p>
+          <button class="btn clear-all-button" id="clearAllButton" type="button">Limpar todo o estoque</button>
+        </div>
+      </details>
       <div id="toast" class="toast" role="status" aria-live="polite"></div>
     </main>
+
+    <dialog class="import-choice-dialog" id="importModeDialog" aria-labelledby="importModeTitle">
+      <form method="dialog">
+        <span class="dialog-step-label">Importação de planilha</span>
+        <h2 id="importModeTitle">Como deseja importar?</h2>
+        <p id="importModeSummary">Escolha o que fazer com os produtos encontrados no arquivo.</p>
+        <div class="import-choice-actions">
+          <button class="btn primary" id="addImportButton" value="add">Adicionar / atualizar produtos</button>
+          <button class="btn overwrite-choice-button" id="overwriteImportButton" value="overwrite">Sobrescrever tudo</button>
+          <button class="btn secondary" value="cancel">Cancelar</button>
+        </div>
+        <small>Adicionar mantém os demais produtos. Sobrescrever substitui a lista atual pelos produtos da planilha.</small>
+      </form>
+    </dialog>
+
+    <dialog class="destructive-dialog" id="destructiveDialog" aria-labelledby="destructiveTitle">
+      <form method="dialog">
+        <span class="dialog-step-label" id="destructiveStep">Etapa 1 de 3</span>
+        <h2 id="destructiveTitle">Confirmar ação</h2>
+        <p class="destructive-question" id="destructiveQuestion"></p>
+        <p class="destructive-description" id="destructiveDescription"></p>
+        <div class="destructive-actions">
+          <button class="btn destructive-confirm" id="destructiveConfirm" value="confirm">Confirmar</button>
+          <button class="btn secondary destructive-cancel" id="destructiveCancel" value="cancel">Cancelar</button>
+        </div>
+      </form>
+    </dialog>
   </body>
 </html>

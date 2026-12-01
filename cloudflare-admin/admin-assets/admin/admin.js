@@ -2,6 +2,8 @@ const $ = (selector) => document.querySelector(selector);
 const fields = ["marca", "produto", "linha", "fragrancia", "extra", "categoria", "quantidade", "unidades", "validade_min", "validade_max"];
 const form = $("#productForm");
 const toast = $("#toast");
+const importModeDialog = $("#importModeDialog");
+const destructiveDialog = $("#destructiveDialog");
 const publicSite = $("meta[name='public-site-url']").content.replace(/\/$/, "");
 let items = [];
 let toastTimer;
@@ -263,6 +265,61 @@ async function deleteSelected() {
   } catch (error) { showToast(error.message); }
 }
 
+function chooseImportMode(productCount, unitCount) {
+  $("#importModeSummary").textContent = `A planilha contém ${productCount.toLocaleString("pt-BR")} produtos e ${unitCount.toLocaleString("pt-BR")} unidades. Escolha como aplicar esses dados.`;
+  const result = new Promise((resolve) => {
+    importModeDialog.addEventListener("close", () => resolve(importModeDialog.returnValue), { once: true });
+  });
+  importModeDialog.returnValue = "";
+  importModeDialog.showModal();
+  return result;
+}
+
+async function confirmDestructiveAction(action) {
+  const isOverwrite = action === "overwrite";
+  const questions = [
+    "Isso irá limpar todo o estoque atual, tem certeza?",
+    "Não tem como reverter essa ação, continuar?",
+    "Última chance!"
+  ];
+  const cancelLabels = ["Cancelar", "Cancelar", isOverwrite ? "Na verdade eu prefiro tudo com está" : "Na verdade eu prefiro manter meus dados"];
+  const confirmLabels = ["Confirmar", "Confirmar", isOverwrite ? "Tenho certeza e quero sobrescrever tudo" : "Tenho certeza e quero apagar tudo"];
+
+  for (let step = 0; step < questions.length; step += 1) {
+    destructiveDialog.className = `destructive-dialog destructive-dialog--${isOverwrite ? "overwrite" : "clear"}`;
+    $("#destructiveStep").textContent = `Etapa ${step + 1} de 3`;
+    $("#destructiveTitle").textContent = isOverwrite ? "Sobrescrever estoque" : "Limpar todo o estoque";
+    $("#destructiveQuestion").textContent = questions[step];
+    $("#destructiveDescription").textContent = isOverwrite
+      ? "A planilha substituirá os produtos atuais. Os produtos que não estiverem no arquivo serão removidos."
+      : "Todos os produtos e registros de estoque deste painel serão apagados.";
+    $("#destructiveConfirm").textContent = confirmLabels[step];
+    $("#destructiveCancel").textContent = cancelLabels[step];
+    const result = new Promise((resolve) => {
+      destructiveDialog.addEventListener("close", () => resolve(destructiveDialog.returnValue), { once: true });
+    });
+    destructiveDialog.returnValue = "";
+    destructiveDialog.showModal();
+    if (await result !== "confirm") return false;
+  }
+  return true;
+}
+
+async function clearAllStock() {
+  if (!await confirmDestructiveAction("clear")) return;
+  const button = $("#clearAllButton");
+  button.disabled = true;
+  try {
+    const result = await api("/api/admin/items", { method: "DELETE" });
+    items = [];
+    selectedId = "";
+    newItem();
+    renderStock();
+    showToast(`${Number(result.deleted || 0).toLocaleString("pt-BR")} produtos removidos do estoque.`);
+  } catch (error) { showToast(error.message); }
+  finally { button.disabled = false; }
+}
+
 function selectTab(name) {
   for (const button of document.querySelectorAll(".admin-tab")) {
     const active = button.dataset.tab === name;
@@ -311,20 +368,26 @@ async function importWorkbook(file) {
   const totalUnits = records.reduce((sum, record) => sum + (Number(String(record.unidades || "0").replace(",", ".")) || 0), 0);
   const stockedRows = records.filter((record) => (Number(String(record.unidades || "0").replace(",", ".")) || 0) > 0).length;
   const datedRows = records.filter((record) => record.validade_min || record.validade_max).length;
-  if (!confirm(`Substituir o estoque atual pelos ${records.length} produtos desta planilha?\n\nDetectei ${totalUnits.toLocaleString("pt-BR")} unidades em ${stockedRows} linhas e validade em ${datedRows} linhas. Produtos que não estiverem no arquivo serão removidos. Tamanhos diferentes serão mantidos separados. Colunas de preço serão ignoradas.`)) return;
-  const result = await api("/api/admin/import", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(records) });
+  const mode = await chooseImportMode(records.length, totalUnits);
+  if (!["add", "overwrite"].includes(mode)) return;
+  if (mode === "overwrite" && !await confirmDestructiveAction("overwrite")) return;
+  const result = await api("/api/admin/import", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ mode, records }) });
   const loaded = await loadItems();
   const visibleUnits = items.reduce((sum, item) => sum + currentUnits(item), 0);
   const databaseUnits = Number(result.databaseUnits);
   const importedUnits = Number(result.importedUnits);
   const databaseProducts = Number(result.databaseProducts);
+  const snapshotMismatch = mode === "overwrite" && (databaseUnits !== importedUnits || Number(result.products) !== databaseProducts);
+  const invalidAddCount = mode === "add" && databaseProducts < Number(result.products);
   if (!loaded || !Number.isFinite(databaseUnits) || !Number.isFinite(importedUnits) ||
-      importedUnits !== totalUnits || databaseUnits !== importedUnits ||
-      Number(result.products) !== databaseProducts || items.length !== databaseProducts || visibleUnits !== databaseUnits) {
+      importedUnits !== totalUnits || snapshotMismatch || invalidAddCount ||
+      items.length !== databaseProducts || visibleUnits !== databaseUnits) {
     showToast(`Importação não conferiu: planilha ${records.length} produtos e ${totalUnits.toLocaleString("pt-BR")} unidades; banco ${databaseProducts} produtos e ${databaseUnits.toLocaleString("pt-BR")} unidades.`);
     return;
   }
-  showToast(`${result.products} produtos importados. ${Number(result.importedUnits).toLocaleString("pt-BR")} unidades. ${Number(result.deleted || 0)} itens antigos removidos.`);
+  showToast(mode === "overwrite"
+    ? `${result.products} produtos substituídos. ${Number(result.importedUnits).toLocaleString("pt-BR")} unidades. ${Number(result.deleted || 0)} itens antigos removidos.`
+    : `${result.products} produtos adicionados ou atualizados. Estoque atual: ${databaseProducts} produtos e ${databaseUnits.toLocaleString("pt-BR")} unidades.`);
 }
 
 async function optimizeImage(file) {
@@ -371,7 +434,7 @@ async function loadItems() {
     renderStock();
     renderPicker();
     if (selectedId && items.some((item) => item.id === selectedId)) selectItem(selectedId);
-    else if (!selectedId) newItem();
+    else newItem();
     return true;
   } catch (error) {
     showToast(error.message);
@@ -404,6 +467,7 @@ for (const heading of document.querySelectorAll("th[data-sort]")) {
 form.addEventListener("submit", submitProduct);
 $("#deleteProduct").addEventListener("click", deleteSelected);
 $("#importButton").addEventListener("click", () => $("#importFile").click());
+$("#clearAllButton").addEventListener("click", clearAllStock);
 $("#importFile").addEventListener("change", async (event) => {
   const file = event.target.files?.[0];
   if (!file) return;
