@@ -1,7 +1,7 @@
 import { createRemoteJWKSet, jwtVerify } from "jose";
 
 const FIELDS = [
-  "marca", "produto", "linha", "fragrancia", "extra", "categoria",
+  "marca", "produto", "apelido", "linha", "fragrancia", "extra", "categoria",
   "quantidade", "unidades", "validade_min", "validade_max", "imagem_path"
 ];
 const INVENTORY_FIELDS = new Set(["unidades", "validade_min", "validade_max"]);
@@ -85,7 +85,7 @@ async function findItem(env, id) {
 }
 
 function dbValues(item) {
-  return [item.match_key, item.marca, item.produto, item.linha, item.fragrancia, item.extra,
+  return [item.match_key, item.marca, item.produto, item.apelido, item.linha, item.fragrancia, item.extra,
     item.categoria, item.quantidade, item.unidades, item.validade_min, item.validade_max, item.imagem_path];
 }
 
@@ -96,18 +96,18 @@ async function saveItem(env, source, id = "") {
   const values = dbValues(item);
   if (previous) {
     await env.DB.prepare(`UPDATE catalog_items SET
-      match_key=?, marca=?, produto=?, linha=?, fragrancia=?, extra=?, categoria=?, quantidade=?,
+      match_key=?, marca=?, produto=?, apelido=?, linha=?, fragrancia=?, extra=?, categoria=?, quantidade=?,
       unidades=?, validade_min=?, validade_max=?, imagem_path=?, atualizado_em=CURRENT_TIMESTAMP
       WHERE id=?`).bind(...values, id).run();
     return { id, ...item };
   }
   const newId = crypto.randomUUID();
   await env.DB.prepare(`INSERT INTO catalog_items
-    (id, match_key, marca, produto, linha, fragrancia, extra, categoria, quantidade, unidades,
+    (id, match_key, marca, produto, apelido, linha, fragrancia, extra, categoria, quantidade, unidades,
      validade_min, validade_max, imagem_path)
-    VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+    VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
     ON CONFLICT(match_key) DO UPDATE SET
-      marca=excluded.marca, produto=excluded.produto, linha=excluded.linha,
+      marca=excluded.marca, produto=excluded.produto, apelido=excluded.apelido, linha=excluded.linha,
       fragrancia=excluded.fragrancia, extra=excluded.extra, categoria=excluded.categoria,
       quantidade=excluded.quantidade, unidades=excluded.unidades,
       validade_min=excluded.validade_min, validade_max=excluded.validade_max,
@@ -173,15 +173,15 @@ async function saveImport(env, payload) {
   const effectiveKeysById = new Map(existingRows.map((row) => [row.id, row.match_key]));
   const statements = [];
   const updateSql = `UPDATE catalog_items SET
-    match_key=?, marca=?, produto=?, linha=?, fragrancia=?, extra=?, categoria=?, quantidade=?,
+    match_key=?, marca=?, produto=?, apelido=?, linha=?, fragrancia=?, extra=?, categoria=?, quantidade=?,
     unidades=?, validade_min=?, validade_max=?, imagem_path=?, atualizado_em=CURRENT_TIMESTAMP
     WHERE id=?`;
   const insertSql = `INSERT INTO catalog_items
-    (id, match_key, marca, produto, linha, fragrancia, extra, categoria, quantidade, unidades,
+    (id, match_key, marca, produto, apelido, linha, fragrancia, extra, categoria, quantidade, unidades,
      validade_min, validade_max, imagem_path)
-    VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+    VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
     ON CONFLICT(match_key) DO UPDATE SET
-      marca=excluded.marca, produto=excluded.produto, linha=excluded.linha,
+      marca=excluded.marca, produto=excluded.produto, apelido=excluded.apelido, linha=excluded.linha,
       fragrancia=excluded.fragrancia, extra=excluded.extra, categoria=excluded.categoria,
       quantidade=excluded.quantidade, unidades=excluded.unidades,
       validade_min=excluded.validade_min, validade_max=excluded.validade_max,
@@ -215,7 +215,7 @@ async function saveImport(env, payload) {
         legacyByKey.delete(legacyKey);
       }
     }
-    for (const field of ["categoria", "imagem_path", "validade_min", "validade_max"]) {
+    for (const field of ["apelido", "categoria", "imagem_path", "validade_min", "validade_max"]) {
       if (!suppliedFields.has(field)) keyItem[field] = metadataSource?.[field] || "";
     }
     keyItem.match_key = matchKey(keyItem);

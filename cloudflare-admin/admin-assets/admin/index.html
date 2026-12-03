@@ -38,6 +38,7 @@
           <article class="stat"><span>Unidades disponíveis</span><strong id="countUnits">—</strong></article>
           <article class="stat warning"><span>Em falta</span><strong id="countMissing">—</strong></article>
         </div>
+        <label class="general-search-label">Busca geral<input id="globalSearch" type="search" placeholder="Busque por qualquer informação do produto, incluindo apelido e extra" autocomplete="off"></label>
         <div class="filter-panel">
           <label>Marca<input id="filterMarca" type="search" placeholder="Natura, Avon…"></label>
           <label>Produto<input id="filterProduto" type="search" placeholder="Tododia, Kriska…"></label>
@@ -46,8 +47,8 @@
           <label>Disponibilidade<select id="stockFilter"><option value="all">Todos</option><option value="available">Com unidades</option><option value="missing">Em falta</option></select></label>
         </div>
         <div class="table-panel"><div class="table-scroll"><table>
-          <thead><tr><th data-sort="marca">Marca</th><th data-sort="produto">Produto</th><th data-sort="linha">Linha</th><th data-sort="quantidade">Quantidade / tamanho</th><th data-sort="fragrancia">Fragrância</th><th data-sort="unidades">Unidades</th><th data-sort="validade_min">Validade mín.</th><th data-sort="validade_max">Validade máx.</th><th></th></tr></thead>
-          <tbody id="stockRows"><tr><td colspan="9" class="empty-row">Carregando estoque…</td></tr></tbody>
+          <thead><tr><th data-sort="marca">Marca</th><th data-sort="produto">Produto</th><th data-sort="apelido">Apelido</th><th data-sort="linha">Linha</th><th data-sort="quantidade">Quantidade / tamanho</th><th data-sort="fragrancia">Fragrância</th><th>Extra</th><th data-sort="unidades">Unidades</th><th data-sort="validade_min">Validade mín.</th><th data-sort="validade_max">Validade máx.</th><th></th></tr></thead>
+          <tbody id="stockRows"><tr><td colspan="11" class="empty-row">Carregando estoque…</td></tr></tbody>
         </table></div></div>
       </section>
 
@@ -64,17 +65,27 @@
             <div class="form-heading"><div><span class="admin-kicker">Ficha completa</span><h3 id="formTitle">Novo produto</h3></div><button class="btn danger" id="deleteProduct" type="button" hidden>Excluir</button></div>
             <input id="itemId" type="hidden">
             <div class="form-grid">
-              <label>Marca<input id="marca" required autocomplete="off" placeholder="Natura, Avon…"></label>
-              <label>Produto<input id="produto" required autocomplete="off" placeholder="Tododia, Kriska…"></label>
-              <label>Linha<input id="linha" required autocomplete="off" placeholder="Body Splash, Creme…"></label>
-              <label>Fragrância<input id="fragrancia" autocomplete="off" placeholder="Ameixa, Tradicional…"></label>
-              <label>Categoria<input id="categoria" autocomplete="off"></label>
-              <label>Quantidade / tamanho<input id="quantidade" autocomplete="off" placeholder="200 ml, kit com 2…"></label>
-              <label class="full-field">Extra<textarea id="extra" rows="3" placeholder="Detalhes adicionais"></textarea></label>
+              <label>Marca<input id="marca" list="marcaOptions" required autocomplete="off" placeholder="Natura, Avon…"></label>
+              <label>Produto<input id="produto" list="produtoOptions" required autocomplete="off" placeholder="Tododia, Kriska…"></label>
+              <label>Apelido<input id="apelido" list="apelidoOptions" autocomplete="off" placeholder="Outro nome para localizar este produto"></label>
+              <label>Linha<input id="linha" list="linhaOptions" required autocomplete="off" placeholder="Body Splash, Creme…"></label>
+              <label>Fragrância<input id="fragrancia" list="fragranciaOptions" autocomplete="off" placeholder="Amora, Tradicional…"></label>
+              <label>Categoria<input id="categoria" list="categoriaOptions" autocomplete="off"></label>
+              <label>Quantidade / tamanho<input id="quantidade" list="quantidadeOptions" autocomplete="off" placeholder="200 ml, kit com 2…"></label>
+              <label class="full-field">Extra<input id="extra" list="extraOptions" autocomplete="off" placeholder="Detalhes adicionais"></label>
               <label>Unidades<input id="unidades" type="number" min="0" step="any" inputmode="decimal" value="0" required></label>
               <label>Validade mínima<input id="validadeMin" inputmode="numeric" placeholder="MM/AAAA" maxlength="7"></label>
               <label>Validade máxima<input id="validadeMax" inputmode="numeric" placeholder="MM/AAAA" maxlength="7"></label>
             </div>
+            <datalist id="marcaOptions"></datalist>
+            <datalist id="produtoOptions"></datalist>
+            <datalist id="apelidoOptions"></datalist>
+            <datalist id="linhaOptions"></datalist>
+            <datalist id="fragranciaOptions"></datalist>
+            <datalist id="categoriaOptions"></datalist>
+            <datalist id="quantidadeOptions"></datalist>
+            <datalist id="extraOptions"></datalist>
+            <p class="suggestion-note">As sugestões vêm dos produtos já cadastrados. Salve um valor novo uma vez para ele aparecer nas próximas fichas.</p>
             <fieldset class="image-editor"><legend>Imagem do produto</legend>
               <div class="image-preview-wrap"><img id="imagePreview" alt="Prévia da imagem do produto" hidden><span id="imagePlaceholder">Sem imagem associada</span></div>
               <label class="upload-label">Escolher imagem do dispositivo<input id="imageFile" type="file" accept="image/*"></label>

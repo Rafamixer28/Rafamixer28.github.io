@@ -1,5 +1,9 @@
 const $ = (selector) => document.querySelector(selector);
-const fields = ["marca", "produto", "linha", "fragrancia", "extra", "categoria", "quantidade", "unidades", "validade_min", "validade_max"];
+const fields = ["marca", "produto", "apelido", "linha", "fragrancia", "extra", "categoria", "quantidade", "unidades", "validade_min", "validade_max"];
+const suggestionLists = {
+  marca: "marcaOptions", produto: "produtoOptions", apelido: "apelidoOptions", linha: "linhaOptions",
+  fragrancia: "fragranciaOptions", categoria: "categoriaOptions", quantidade: "quantidadeOptions", extra: "extraOptions"
+};
 const form = $("#productForm");
 const toast = $("#toast");
 const importModeDialog = $("#importModeDialog");
@@ -53,16 +57,18 @@ function updateStats() {
   $("#countMissing").textContent = items.filter((item) => currentUnits(item) === 0).length.toLocaleString("pt-BR");
 }
 
-function cell(row, value, className = "") {
+function cell(row, value, className = "", extraHint = "") {
   const td = document.createElement("td");
   td.textContent = text(value) || "—";
   if (className) td.className = className;
+  if (extraHint) td.title = extraHint;
   row.append(td);
   return td;
 }
 
 function renderStock() {
   updateStats();
+  const generalTerms = normalize($("#globalSearch").value).split(/\s+/).filter(Boolean);
   const filters = {
     marca: normalize($("#filterMarca").value),
     produto: normalize($("#filterProduto").value),
@@ -73,7 +79,10 @@ function renderStock() {
   const visible = items.filter((item) => {
     const available = currentUnits(item) > 0;
     const matches = Object.entries(filters).every(([field, query]) => !query || normalize(item[field]).includes(query));
-    return matches && (mode === "all" || (mode === "available" ? available : !available));
+    const searchable = normalize([item.marca, item.produto, item.apelido, item.linha, item.fragrancia,
+      item.extra, item.categoria, item.quantidade, item.validade_min, item.validade_max].join(" "));
+    const matchesGeneral = generalTerms.every((term) => searchable.includes(term));
+    return matches && matchesGeneral && (mode === "all" || (mode === "available" ? available : !available));
   });
   visible.sort((a, b) => compareField(a, b, sortField));
   const tbody = $("#stockRows");
@@ -81,7 +90,7 @@ function renderStock() {
   if (!visible.length) {
     const row = document.createElement("tr");
     const td = document.createElement("td");
-    td.colSpan = 9;
+    td.colSpan = 11;
     td.className = "empty-row";
     td.textContent = "Nenhum produto encontrado.";
     row.append(td);
@@ -90,11 +99,34 @@ function renderStock() {
   }
   for (const item of visible) {
     const row = document.createElement("tr");
-    cell(row, item.marca);
-    cell(row, item.produto);
-    cell(row, item.linha);
-    cell(row, item.quantidade);
-    cell(row, item.fragrancia);
+    const extraHint = text(item.extra).trim() ? `Extra: ${text(item.extra).trim()}` : "";
+    if (extraHint) {
+      row.classList.add("has-extra");
+      row.title = extraHint;
+    }
+    cell(row, item.marca, "", extraHint);
+    cell(row, item.produto, "", extraHint);
+    cell(row, item.apelido, "", extraHint);
+    cell(row, item.linha, "", extraHint);
+    cell(row, item.quantidade, "", extraHint);
+    cell(row, item.fragrancia, "", extraHint);
+    const extraCell = document.createElement("td");
+    extraCell.className = "extra-cell";
+    if (extraHint) extraCell.title = extraHint;
+    const extraValue = document.createElement("span");
+    extraValue.className = "extra-value";
+    extraValue.textContent = text(item.extra).trim() || "—";
+    extraCell.append(extraValue);
+    row.append(extraCell);
+    if (extraHint) {
+      row.tabIndex = 0;
+      row.setAttribute("aria-label", `${item.marca}, ${item.produto}, ${item.linha}. ${extraHint}`);
+      row.addEventListener("click", (event) => {
+        if (matchMedia("(hover: none)").matches && !event.target.closest("button,input,a")) {
+          row.classList.toggle("extra-expanded");
+        }
+      });
+    }
     const unitsCell = document.createElement("td");
     const units = document.createElement("input");
     units.className = "unit-input";
@@ -104,6 +136,7 @@ function renderStock() {
     units.inputMode = "decimal";
     units.value = text(item.unidades || 0);
     units.setAttribute("aria-label", `Unidades em estoque de ${item.produto} ${item.linha} ${item.quantidade || ""}`.trim());
+    if (extraHint) units.title = extraHint;
     units.addEventListener("change", async () => {
       try {
         const saved = await api(`/api/admin/items/${encodeURIComponent(item.id)}`, {
@@ -116,9 +149,10 @@ function renderStock() {
     });
     unitsCell.append(units);
     row.append(unitsCell);
-    cell(row, item.validade_min);
-    cell(row, item.validade_max);
+    cell(row, item.validade_min, "", extraHint);
+    cell(row, item.validade_max, "", extraHint);
     const actions = document.createElement("td");
+    if (extraHint) actions.title = extraHint;
     const edit = document.createElement("button");
     edit.type = "button";
     edit.className = "row-action";
@@ -127,6 +161,41 @@ function renderStock() {
     actions.append(edit);
     row.append(actions);
     tbody.append(row);
+  }
+}
+
+function refreshSuggestions() {
+  const selectedBrand = normalize($("#marca").value);
+  const selectedProduct = normalize($("#produto").value);
+  const valuesByField = {
+    marca: items.map((item) => item.marca),
+    produto: items.filter((item) => !selectedBrand || normalize(item.marca) === selectedBrand).map((item) => item.produto),
+    apelido: items.map((item) => item.apelido),
+    linha: items.filter((item) => (!selectedBrand || normalize(item.marca) === selectedBrand) &&
+      (!selectedProduct || normalize(item.produto) === selectedProduct)).map((item) => item.linha),
+    fragrancia: items.filter((item) => (!selectedBrand || normalize(item.marca) === selectedBrand) &&
+      (!selectedProduct || normalize(item.produto) === selectedProduct) &&
+      (!normalize($("#linha").value) || normalize(item.linha) === normalize($("#linha").value))).map((item) => item.fragrancia),
+    categoria: items.map((item) => item.categoria),
+    extra: items.filter((item) => (!selectedBrand || normalize(item.marca) === selectedBrand) &&
+      (!selectedProduct || normalize(item.produto) === selectedProduct)).map((item) => item.extra),
+    quantidade: items.filter((item) => (!selectedBrand || normalize(item.marca) === selectedBrand) &&
+      (!selectedProduct || normalize(item.produto) === selectedProduct)).map((item) => item.quantidade)
+  };
+
+  for (const [field, listId] of Object.entries(suggestionLists)) {
+    const list = $(`#${listId}`);
+    const unique = new Map();
+    for (const value of valuesByField[field]) {
+      const clean = text(value).trim();
+      const key = normalize(clean);
+      if (key && !unique.has(key)) unique.set(key, clean);
+    }
+    list.replaceChildren(...[...unique.values()].sort((a, b) => a.localeCompare(b, "pt-BR")).map((value) => {
+      const option = document.createElement("option");
+      option.value = value;
+      return option;
+    }));
   }
 }
 
@@ -140,15 +209,15 @@ function renderPicker() {
   const query = normalize($("#productSearch").value);
   const list = $("#productPickerList");
   list.replaceChildren();
-  const filtered = items.filter((item) => normalize([item.marca, item.produto, item.linha, item.fragrancia, item.quantidade, item.extra].join(" ")).includes(query));
+  const filtered = items.filter((item) => normalize([item.marca, item.produto, item.apelido, item.linha, item.fragrancia, item.quantidade, item.extra].join(" ")).includes(query));
   for (const item of filtered) {
     const button = document.createElement("button");
     button.type = "button";
     button.className = `picker-item${item.id === selectedId ? " selected" : ""}`;
     const title = document.createElement("strong");
-    title.textContent = `${item.produto} · ${item.linha}${item.quantidade ? ` · ${item.quantidade}` : ""}`;
+    title.textContent = `${item.produto}${item.apelido ? ` (${item.apelido})` : ""} · ${item.linha}${item.quantidade ? ` · ${item.quantidade}` : ""}`;
     const subtitle = document.createElement("span");
-    subtitle.textContent = `${item.marca}${item.fragrancia ? ` · ${item.fragrancia}` : ""}`;
+    subtitle.textContent = `${item.marca}${item.fragrancia ? ` · ${item.fragrancia}` : ""}${item.extra ? ` · ${item.extra}` : ""}`;
     button.append(title, subtitle);
     button.addEventListener("click", () => selectItem(item.id));
     list.append(button);
@@ -182,6 +251,7 @@ function selectItem(id) {
   $("#formMessage").textContent = "";
   for (const field of fields) $(`#${field === "validade_min" ? "validadeMin" : field === "validade_max" ? "validadeMax" : field}`).value = text(item[field]);
   $("#itemId").value = item.id;
+  refreshSuggestions();
   setPreview(item.imagem_path);
   renderPicker();
 }
@@ -197,6 +267,7 @@ function newItem() {
   $("#formMessage").textContent = "";
   $("#imageFile").value = "";
   setPreview("");
+  refreshSuggestions();
   renderPicker();
 }
 
@@ -204,6 +275,7 @@ function formRecord() {
   return {
     marca: $("#marca").value.trim(),
     produto: $("#produto").value.trim(),
+    apelido: $("#apelido").value.trim(),
     linha: $("#linha").value.trim(),
     fragrancia: $("#fragrancia").value.trim(),
     extra: $("#extra").value.trim(),
@@ -221,6 +293,7 @@ function replaceItem(saved) {
   else items.unshift(saved);
   renderStock();
   renderPicker();
+  refreshSuggestions();
 }
 
 async function submitProduct(event) {
@@ -348,7 +421,7 @@ async function importWorkbook(file) {
   if (!rows.length) throw new Error("A planilha não contém linhas.");
   const headers = rows[0].map(headerKey);
   const indexes = {
-    marca: headers.indexOf("marca"), produto: headers.indexOf("produto"), linha: headers.indexOf("linha"),
+    marca: headers.indexOf("marca"), produto: headers.indexOf("produto"), apelido: headers.indexOf("apelido"), linha: headers.indexOf("linha"),
     fragrancia: headers.indexOf("fragrancia"), extra: headers.indexOf("extra"), quantidade: headers.indexOf("quantidade"),
     unidades: headers.indexOf("unidades"), validade_min: headers.indexOf("validademin"), validade_max: headers.indexOf("validademax"),
     categoria: headers.indexOf("categoria")
@@ -419,8 +492,8 @@ async function optimizeImage(file) {
 
 function exportWorkbook() {
   if (typeof XLSX === "undefined") { showToast("Biblioteca de planilhas indisponível."); return; }
-  const headers = ["Marca", "Produto", "Linha", "Fragrância", "Extra", "Categoria", "Quantidade", "Unidades", "Validade Min", "Validade Max"];
-  const rows = [headers, ...items.map((item) => [item.marca, item.produto, item.linha, item.fragrancia, item.extra, item.categoria, item.quantidade, item.unidades, item.validade_min, item.validade_max])];
+  const headers = ["Marca", "Produto", "Apelido", "Linha", "Fragrância", "Extra", "Categoria", "Quantidade", "Unidades", "Validade Min", "Validade Max"];
+  const rows = [headers, ...items.map((item) => [item.marca, item.produto, item.apelido || "", item.linha, item.fragrancia, item.extra, item.categoria, item.quantidade, item.unidades, item.validade_min, item.validade_max])];
   const worksheet = XLSX.utils.aoa_to_sheet(rows);
   worksheet["!cols"] = headers.map(() => ({ wch: 22 }));
   const workbook = XLSX.utils.book_new();
@@ -446,7 +519,9 @@ async function loadItems() {
 for (const button of document.querySelectorAll(".admin-tab")) button.addEventListener("click", () => selectTab(button.dataset.tab));
 $("#newProductButton").addEventListener("click", () => { selectTab("products"); newItem(); });
 $("#newProductButtonAlt").addEventListener("click", newItem);
+$("#globalSearch").addEventListener("input", renderStock);
 for (const id of ["filterMarca", "filterProduto", "filterLinha", "filterFragrancia"]) $(`#${id}`).addEventListener("input", renderStock);
+for (const id of ["marca", "produto", "linha"]) $(`#${id}`).addEventListener("input", refreshSuggestions);
 $("#stockFilter").addEventListener("change", renderStock);
 $("#productSearch").addEventListener("input", renderPicker);
 for (const heading of document.querySelectorAll("th[data-sort]")) {
