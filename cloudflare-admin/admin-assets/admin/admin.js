@@ -1,21 +1,32 @@
 const $ = (selector) => document.querySelector(selector);
-const fields = ["marca", "produto", "apelido", "linha", "fragrancia", "extra", "categoria", "quantidade", "unidades", "validade_min", "validade_max"];
-const suggestionLists = {
-  marca: "marcaOptions", produto: "produtoOptions", apelido: "apelidoOptions", linha: "linhaOptions",
-  fragrancia: "fragranciaOptions", categoria: "categoriaOptions", quantidade: "quantidadeOptions", extra: "extraOptions"
+const itemFields = ["marca", "produto", "apelido", "linha", "fragrancia", "extra", "categoria", "quantidade", "unidades", "validade_min", "validade_max"];
+const optionKinds = ["marca", "produto", "linha", "fragrancia", "quantidade", "extra"];
+const optionLabels = {
+  marca: "Marca", produto: "Produto", linha: "Linha", fragrancia: "Fragrância",
+  quantidade: "Quantidade / Tamanho", extra: "Extra"
+};
+const selectionButtons = {
+  marca: "selectMarca", produto: "selectProduto", linha: "selectLinha", fragrancia: "selectFragrancia",
+  quantidade: "selectQuantidade", extra: "selectExtra"
 };
 const form = $("#productForm");
 const toast = $("#toast");
 const importModeDialog = $("#importModeDialog");
 const destructiveDialog = $("#destructiveDialog");
+const optionDialog = $("#optionDialog");
 const publicSite = $("meta[name='public-site-url']").content.replace(/\/$/, "");
 let items = [];
+let options = Object.fromEntries(optionKinds.map((kind) => [kind, []]));
+let stockFilters = { marca: "", produto: "", linha: "", fragrancia: "" };
 let toastTimer;
 let selectedId = "";
 let pendingImage = null;
+let pendingOptionImage = null;
 let imageObjectUrl = "";
 let sortField = "marca";
 let sortDirection = 1;
+let optionContext = null;
+let editingOption = null;
 
 function text(value) { return String(value ?? ""); }
 function normalize(value) { return text(value).normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLocaleLowerCase("pt-BR").trim(); }
@@ -36,7 +47,17 @@ async function api(path, options = {}) {
 
 function currentUnits(item) {
   const value = Number(String(item.unidades ?? "0").replace(",", "."));
-  return Number.isFinite(value) && value > 0 ? value : 0;
+  return Number.isInteger(value) && value > 0 ? value : 0;
+}
+
+function monthFromStorage(value) {
+  const match = text(value).match(/^(\d{1,2})\/(\d{4})$/);
+  return match ? `${match[2]}-${String(match[1]).padStart(2, "0")}` : "";
+}
+
+function monthToStorage(value) {
+  const match = text(value).match(/^(\d{4})-(\d{2})$/);
+  return match ? `${match[2]}/${match[1]}` : text(value).trim();
 }
 
 function compareField(a, b, field) {
@@ -65,23 +86,41 @@ function cell(row, value, className = "") {
   return td;
 }
 
+function optionFor(kind, value, item = {}) {
+  const key = normalize(value);
+  if (!key) return null;
+  const scope = kind === "produto" ? normalize(item.marca) : "";
+  return (options[kind] || []).find((option) => normalize(option.value) === key &&
+    (kind !== "produto" || !scope || normalize(option.scope_label) === scope || normalize(option.scope_key) === scope)) || null;
+}
+
+function aliasesForItem(item) {
+  return optionKinds.map((kind) => optionFor(kind, item[kind], item)?.alias || "");
+}
+
+function renderStockFilters() {
+  for (const kind of Object.keys(stockFilters)) {
+    const button = $(`#filter${kind[0].toUpperCase()}${kind.slice(1)}`);
+    const value = stockFilters[kind];
+    button.textContent = value || (kind === "produto" ? "Todos" : "Todas");
+    button.setAttribute("aria-label", `${optionLabels[kind]}: ${button.textContent}. Clique para escolher.`);
+  }
+}
+
 function renderStock() {
   updateStats();
+  renderStockFilters();
   const generalTerms = normalize($("#globalSearch").value).split(/\s+/).filter(Boolean);
-  const filters = {
-    marca: normalize($("#filterMarca").value),
-    produto: normalize($("#filterProduto").value),
-    linha: normalize($("#filterLinha").value),
-    fragrancia: normalize($("#filterFragrancia").value)
-  };
   const mode = $("#stockFilter").value;
   const visible = items.filter((item) => {
     const available = currentUnits(item) > 0;
-    const matches = Object.entries(filters).every(([field, query]) => !query || normalize(item[field]).includes(query));
-    const searchable = normalize([item.marca, item.produto, item.apelido, item.linha, item.fragrancia,
-      item.extra, item.categoria, item.quantidade, item.validade_min, item.validade_max].join(" "));
+    const matchesOptions = Object.entries(stockFilters).every(([field, query]) => !query || normalize(item[field]) === normalize(query));
+    const searchable = normalize([
+      item.marca, item.produto, item.apelido, item.linha, item.fragrancia, item.extra,
+      item.categoria, item.quantidade, item.validade_min, item.validade_max, ...aliasesForItem(item)
+    ].join(" "));
     const matchesGeneral = generalTerms.every((term) => searchable.includes(term));
-    return matches && matchesGeneral && (mode === "all" || (mode === "available" ? available : !available));
+    return matchesOptions && matchesGeneral && (mode === "all" || (mode === "available" ? available : !available));
   });
   visible.sort((a, b) => compareField(a, b, sortField));
   const tbody = $("#stockRows");
@@ -89,7 +128,7 @@ function renderStock() {
   if (!visible.length) {
     const row = document.createElement("tr");
     const td = document.createElement("td");
-    td.colSpan = 11;
+    td.colSpan = 10;
     td.className = "empty-row";
     td.textContent = "Nenhum produto encontrado.";
     row.append(td);
@@ -100,7 +139,6 @@ function renderStock() {
     const row = document.createElement("tr");
     cell(row, item.marca);
     cell(row, item.produto);
-    cell(row, item.apelido);
     cell(row, item.linha);
     cell(row, item.quantidade);
     cell(row, item.fragrancia);
@@ -116,11 +154,16 @@ function renderStock() {
     units.className = "unit-input";
     units.type = "number";
     units.min = "0";
-    units.step = "any";
-    units.inputMode = "decimal";
+    units.step = "1";
+    units.inputMode = "numeric";
     units.value = text(item.unidades || 0);
     units.setAttribute("aria-label", `Unidades em estoque de ${item.produto} ${item.linha} ${item.quantidade || ""}`.trim());
     units.addEventListener("change", async () => {
+      if (!Number.isInteger(Number(units.value)) || Number(units.value) < 0) {
+        units.value = text(item.unidades || 0);
+        showToast("Unidades deve ser um número inteiro igual ou maior que zero.");
+        return;
+      }
       try {
         const saved = await api(`/api/admin/items/${encodeURIComponent(item.id)}`, {
           method: "PUT", headers: { "Content-Type": "application/json" },
@@ -146,41 +189,6 @@ function renderStock() {
   }
 }
 
-function refreshSuggestions() {
-  const selectedBrand = normalize($("#marca").value);
-  const selectedProduct = normalize($("#produto").value);
-  const valuesByField = {
-    marca: items.map((item) => item.marca),
-    produto: items.filter((item) => !selectedBrand || normalize(item.marca) === selectedBrand).map((item) => item.produto),
-    apelido: items.map((item) => item.apelido),
-    linha: items.filter((item) => (!selectedBrand || normalize(item.marca) === selectedBrand) &&
-      (!selectedProduct || normalize(item.produto) === selectedProduct)).map((item) => item.linha),
-    fragrancia: items.filter((item) => (!selectedBrand || normalize(item.marca) === selectedBrand) &&
-      (!selectedProduct || normalize(item.produto) === selectedProduct) &&
-      (!normalize($("#linha").value) || normalize(item.linha) === normalize($("#linha").value))).map((item) => item.fragrancia),
-    categoria: items.map((item) => item.categoria),
-    extra: items.filter((item) => (!selectedBrand || normalize(item.marca) === selectedBrand) &&
-      (!selectedProduct || normalize(item.produto) === selectedProduct)).map((item) => item.extra),
-    quantidade: items.filter((item) => (!selectedBrand || normalize(item.marca) === selectedBrand) &&
-      (!selectedProduct || normalize(item.produto) === selectedProduct)).map((item) => item.quantidade)
-  };
-
-  for (const [field, listId] of Object.entries(suggestionLists)) {
-    const list = $(`#${listId}`);
-    const unique = new Map();
-    for (const value of valuesByField[field]) {
-      const clean = text(value).trim();
-      const key = normalize(clean);
-      if (key && !unique.has(key)) unique.set(key, clean);
-    }
-    list.replaceChildren(...[...unique.values()].sort((a, b) => a.localeCompare(b, "pt-BR")).map((value) => {
-      const option = document.createElement("option");
-      option.value = value;
-      return option;
-    }));
-  }
-}
-
 function publicImagePath(path) {
   if (!path) return "";
   if (/^https?:\/\//i.test(path)) return path;
@@ -191,19 +199,236 @@ function renderPicker() {
   const query = normalize($("#productSearch").value);
   const list = $("#productPickerList");
   list.replaceChildren();
-  const filtered = items.filter((item) => normalize([item.marca, item.produto, item.apelido, item.linha, item.fragrancia, item.quantidade, item.extra].join(" ")).includes(query));
+  const filtered = items.filter((item) => normalize([
+    item.marca, item.produto, item.apelido, item.linha, item.fragrancia, item.quantidade,
+    item.extra, item.categoria, ...aliasesForItem(item)
+  ].join(" ")).includes(query));
   for (const item of filtered) {
     const button = document.createElement("button");
     button.type = "button";
     button.className = `picker-item${item.id === selectedId ? " selected" : ""}`;
     const title = document.createElement("strong");
-    title.textContent = `${item.produto}${item.apelido ? ` (${item.apelido})` : ""} · ${item.linha}${item.quantidade ? ` · ${item.quantidade}` : ""}`;
+    title.textContent = `${item.produto} · ${item.linha}${item.quantidade ? ` · ${item.quantidade}` : ""}`;
     const subtitle = document.createElement("span");
     subtitle.textContent = `${item.marca}${item.fragrancia ? ` · ${item.fragrancia}` : ""}${item.extra ? ` · ${item.extra}` : ""}`;
     button.append(title, subtitle);
     button.addEventListener("click", () => selectItem(item.id));
     list.append(button);
   }
+}
+
+function updateSelectionButtons() {
+  for (const kind of optionKinds) {
+    const button = $(`#${selectionButtons[kind]}`);
+    const value = $(`#${kind}`).value;
+    const option = optionFor(kind, value, { marca: $("#marca").value });
+    button.textContent = value || `Selecionar ${optionLabels[kind]}`;
+    if (option?.alias) button.title = `Apelido: ${option.alias}`;
+    else button.removeAttribute("title");
+    button.classList.toggle("has-value", Boolean(value));
+  }
+}
+
+function clearProductDependents() {
+  for (const kind of ["produto", "linha", "fragrancia", "quantidade", "extra"]) $(`#${kind}`).value = "";
+  $("#apelido").value = "";
+  $("#categoria").value = "";
+  setPreview("");
+}
+
+function clearLineDependents() {
+  for (const kind of ["fragrancia"]) $(`#${kind}`).value = "";
+}
+
+function selectFieldOption(kind, option) {
+  const input = $(`#${kind}`);
+  const previous = input.value;
+  const brandChanged = kind === "produto" && option?.scope_label && normalize($("#marca").value) !== normalize(option.scope_label);
+  if (brandChanged) {
+    $("#marca").value = option.scope_label;
+    updateSelectionButtons();
+  }
+  input.value = option?.value || "";
+  if (kind === "marca" && normalize(previous) !== normalize(input.value)) clearProductDependents();
+  if (kind === "produto") {
+    if (brandChanged || normalize(previous) !== normalize(input.value)) {
+      clearLineDependents();
+      $("#quantidade").value = "";
+      $("#extra").value = "";
+    }
+    const existingItem = items.find((item) => normalize(item.marca) === normalize($("#marca").value) && normalize(item.produto) === normalize(input.value));
+    $("#apelido").value = option?.alias || existingItem?.apelido || "";
+    $("#categoria").value = option?.category || existingItem?.categoria || "";
+    setPreview(option?.image_path || existingItem?.imagem_path || "");
+  }
+  if (kind === "linha" && normalize(previous) !== normalize(input.value)) clearLineDependents();
+  updateSelectionButtons();
+  renderStock();
+}
+
+function optionsForMenu(kind) {
+  const list = options[kind] || [];
+  if (kind !== "produto" || optionContext?.context === "filter" || !$("#marca").value) return list;
+  const brand = normalize($("#marca").value);
+  return list.filter((option) => normalize(option.scope_label) === brand || normalize(option.scope_key) === brand);
+}
+
+function openOptionMenu(kind, context = "field") {
+  optionContext = { kind, context };
+  editingOption = null;
+  $("#optionDialogKicker").textContent = context === "filter" ? `Filtrar por ${optionLabels[kind]}` : `Escolher ${optionLabels[kind]}`;
+  $("#optionDialogTitle").textContent = context === "filter" ? `Selecionar ${optionLabels[kind]}` : `Escolher ${optionLabels[kind]}`;
+  $("#newOptionButton").hidden = context === "filter";
+  $("#optionPickerView").hidden = false;
+  $("#optionCreateForm").hidden = true;
+  renderOptionChoices();
+  if (!optionDialog.open) optionDialog.showModal();
+}
+
+function renderOptionChoices() {
+  if (!optionContext) return;
+  const { kind, context } = optionContext;
+  const list = $("#optionChoices");
+  list.replaceChildren();
+  if (context === "filter") {
+    const all = document.createElement("button");
+    all.type = "button";
+    all.className = "option-choice option-choice-all";
+    all.textContent = kind === "produto" ? "Todos os produtos" : `Todas${kind === "marca" ? " as marcas" : kind === "linha" ? " as linhas" : " as fragrâncias"}`;
+    all.addEventListener("click", () => {
+      stockFilters[kind] = "";
+      optionDialog.close();
+      renderStock();
+    });
+    list.append(all);
+  }
+  const choices = [...optionsForMenu(kind)].sort((a, b) => text(a.value).localeCompare(text(b.value), "pt-BR", { sensitivity: "base" }));
+  for (const option of choices) {
+    const row = document.createElement("div");
+    row.className = "option-choice-row";
+    const choose = document.createElement("button");
+    choose.type = "button";
+    choose.className = "option-choice";
+    const name = document.createElement("strong");
+    name.textContent = option.value;
+    choose.append(name);
+    if (option.scope_label && kind === "produto") {
+      const scope = document.createElement("small");
+      scope.textContent = `Marca: ${option.scope_label}`;
+      choose.append(scope);
+    }
+    if (option.alias) {
+      const alias = document.createElement("small");
+      alias.textContent = option.alias;
+      choose.append(alias);
+    }
+    choose.addEventListener("click", () => {
+      if (context === "filter") {
+        stockFilters[kind] = option.value;
+        optionDialog.close();
+        renderStock();
+      } else {
+        selectFieldOption(kind, option);
+        optionDialog.close();
+      }
+    });
+    row.append(choose);
+    if (context !== "filter") {
+      const edit = document.createElement("button");
+      edit.type = "button";
+      edit.className = "option-edit";
+      edit.setAttribute("aria-label", `Editar apelido de ${option.value}`);
+      edit.textContent = "✎";
+      edit.addEventListener("click", () => showOptionEditor(option));
+      row.append(edit);
+    }
+    list.append(row);
+  }
+  if (!choices.length) {
+    const empty = document.createElement("p");
+    empty.className = "option-empty";
+    empty.textContent = "Nenhuma opção cadastrada.";
+    list.append(empty);
+  }
+  const noun = kind === "marca" || kind === "linha" || kind === "fragrancia" ? "Nova" : "Novo";
+  $("#newOptionButton").textContent = `+ ${noun} ${optionLabels[kind]}`;
+}
+
+function showOptionEditor(option = null) {
+  if (!optionContext) return;
+  editingOption = option;
+  const { kind } = optionContext;
+  const createForm = $("#optionCreateForm");
+  $("#optionPickerView").hidden = true;
+  createForm.hidden = false;
+  $("#optionValueLabel").firstChild.textContent = option ? `${optionLabels[kind]} ` : `Novo(a) ${optionLabels[kind]} `;
+  $("#optionValue").value = option?.value || "";
+  $("#optionValue").readOnly = Boolean(option);
+  $("#optionAlias").value = option?.alias || "";
+  const isProduct = kind === "produto";
+  $("#productCategoryLabel").hidden = !isProduct;
+  $("#productImageLabel").hidden = !isProduct;
+  $("#optionCategory").value = option?.category || "";
+  $("#optionImageFile").value = "";
+  $("#optionFormMessage").textContent = "";
+  pendingOptionImage = null;
+  $("#optionValue").focus();
+}
+
+function mergeOption(option) {
+  const list = options[option.kind] || (options[option.kind] = []);
+  const key = normalize(option.value);
+  const scope = option.kind === "produto" ? normalize(option.scope_label || option.scope_key) : "";
+  const index = list.findIndex((item) => normalize(item.value) === key &&
+    (option.kind !== "produto" || normalize(item.scope_label || item.scope_key) === scope));
+  if (index >= 0) list[index] = option;
+  else list.push(option);
+}
+
+async function saveOption(event) {
+  event.preventDefault();
+  if (!optionContext) return;
+  const { kind, context } = optionContext;
+  const value = $("#optionValue").value.trim();
+  if (!value) { showToast("Informe o nome da opção."); return; }
+  const brand = kind === "produto" ? (editingOption?.scope_label || $("#marca").value.trim()) : "";
+  if (kind === "produto" && !brand) { showToast("Escolha uma Marca antes de cadastrar um Produto."); return; }
+  const saveButton = $("#optionCreateForm").querySelector("[type='submit']");
+  saveButton.disabled = true;
+  const wasEditing = Boolean(editingOption);
+  try {
+    let saved = await api("/api/admin/options", {
+      method: "POST", headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ kind, value, alias: $("#optionAlias").value.trim(), brand,
+        category: kind === "produto" ? $("#optionCategory").value.trim() : "" })
+    });
+    if (pendingOptionImage) {
+      const payload = new FormData();
+      payload.set("kind", kind);
+      payload.set("brand", brand);
+      payload.set("value", value);
+      payload.set("image", pendingOptionImage);
+      const uploaded = await api("/api/admin/options/image", { method: "POST", body: payload });
+      saved = { ...saved, image_path: uploaded.imagem_path };
+    }
+    mergeOption(saved);
+    pendingOptionImage = null;
+    if (!editingOption && context === "field") selectFieldOption(kind, saved);
+    if (wasEditing && kind === "produto" && normalize($("#produto").value) === normalize(saved.value) &&
+        normalize($("#marca").value) === normalize(saved.scope_label)) {
+      $("#apelido").value = saved.alias || "";
+      $("#categoria").value = saved.category || "";
+      setPreview(saved.image_path || "");
+    }
+    $("#optionCreateForm").hidden = true;
+    $("#optionPickerView").hidden = false;
+    renderOptionChoices();
+    renderStock();
+    optionDialog.close();
+    showToast(editingOption ? "Opção atualizada." : "Opção cadastrada.");
+    editingOption = null;
+  } catch (error) { showToast(error.message); }
+  finally { saveButton.disabled = false; }
 }
 
 function setPreview(path) {
@@ -231,10 +456,19 @@ function selectItem(id) {
   $("#formTitle").textContent = "Editar produto";
   $("#deleteProduct").hidden = false;
   $("#formMessage").textContent = "";
-  for (const field of fields) $(`#${field === "validade_min" ? "validadeMin" : field === "validade_max" ? "validadeMax" : field}`).value = text(item[field]);
+  for (const field of itemFields) {
+    const elementId = field === "validade_min" ? "validadeMin" : field === "validade_max" ? "validadeMax" : field;
+    const value = text(item[field]);
+    $(`#${elementId}`).value = field.startsWith("validade_") ? monthFromStorage(value) : value;
+  }
+  const productOption = optionFor("produto", item.produto, { marca: item.marca });
+  if (productOption) {
+    $("#apelido").value = productOption.alias || item.apelido || "";
+    $("#categoria").value = productOption.category || item.categoria || "";
+  }
   $("#itemId").value = item.id;
-  refreshSuggestions();
-  setPreview(item.imagem_path);
+  updateSelectionButtons();
+  setPreview(productOption?.image_path || item.imagem_path);
   renderPicker();
 }
 
@@ -249,7 +483,7 @@ function newItem() {
   $("#formMessage").textContent = "";
   $("#imageFile").value = "";
   setPreview("");
-  refreshSuggestions();
+  updateSelectionButtons();
   renderPicker();
 }
 
@@ -264,8 +498,8 @@ function formRecord() {
     categoria: $("#categoria").value.trim(),
     quantidade: $("#quantidade").value.trim(),
     unidades: $("#unidades").value,
-    validade_min: $("#validadeMin").value.trim(),
-    validade_max: $("#validadeMax").value.trim()
+    validade_min: monthToStorage($("#validadeMin").value),
+    validade_max: monthToStorage($("#validadeMax").value)
   };
 }
 
@@ -273,26 +507,44 @@ function replaceItem(saved) {
   const index = items.findIndex((item) => item.id === saved.id);
   if (index >= 0) items[index] = saved;
   else items.unshift(saved);
+  for (const kind of optionKinds) {
+    const value = saved[kind];
+    if (!value) continue;
+    mergeOption({ kind, value, alias: kind === "produto" ? saved.apelido : "",
+      scope_label: kind === "produto" ? saved.marca : "", scope_key: kind === "produto" ? normalize(saved.marca) : "",
+      category: kind === "produto" ? saved.categoria : "", image_path: kind === "produto" ? saved.imagem_path : "" });
+  }
   renderStock();
   renderPicker();
-  refreshSuggestions();
+  updateSelectionButtons();
 }
 
 async function submitProduct(event) {
   event.preventDefault();
+  const record = formRecord();
+  for (const kind of ["marca", "produto", "linha"]) {
+    if (!record[kind]) { showToast(`Selecione uma ${optionLabels[kind]}.`); $(`#${selectionButtons[kind]}`).focus(); return; }
+  }
+  if (!Number.isInteger(Number(record.unidades)) || Number(record.unidades) < 0) {
+    showToast("Unidades deve ser um número inteiro igual ou maior que zero.");
+    $("#unidades").focus();
+    return;
+  }
   const id = $("#itemId").value;
   const method = id ? "PUT" : "POST";
   const path = id ? `/api/admin/items/${encodeURIComponent(id)}` : "/api/admin/items";
   const saveButton = form.querySelector("[type='submit']");
   saveButton.disabled = true;
   try {
-    let saved = await api(path, { method, headers: { "Content-Type": "application/json" }, body: JSON.stringify(formRecord()) });
+    let saved = await api(path, { method, headers: { "Content-Type": "application/json" }, body: JSON.stringify(record) });
     if (pendingImage) {
       const payload = new FormData();
       payload.set("id", saved.id);
       payload.set("image", pendingImage);
       const uploaded = await api("/api/admin/image", { method: "POST", body: payload });
       saved = { ...saved, imagem_path: uploaded.imagem_path };
+      const productOption = optionFor("produto", saved.produto, { marca: saved.marca });
+      if (productOption) productOption.image_path = uploaded.imagem_path;
       $("#formMessage").textContent = "Imagem registrada; o catálogo atualiza quando a publicação terminar.";
     }
     replaceItem(saved);
@@ -300,7 +552,7 @@ async function submitProduct(event) {
     $("#itemId").value = saved.id;
     $("#formTitle").textContent = "Editar produto";
     $("#deleteProduct").hidden = false;
-    setPreview(saved.imagem_path);
+    setPreview(saved.imagem_path || optionFor("produto", saved.produto, { marca: saved.marca })?.image_path);
     pendingImage = null;
     showToast("Produto salvo com sucesso.");
   } catch (error) { showToast(error.message); }
@@ -332,14 +584,9 @@ function chooseImportMode(productCount, unitCount) {
 
 async function confirmDestructiveAction(action) {
   const isOverwrite = action === "overwrite";
-  const questions = [
-    "Isso irá limpar todo o estoque atual, tem certeza?",
-    "Não tem como reverter essa ação, continuar?",
-    "Última chance!"
-  ];
+  const questions = ["Isso irá limpar todo o estoque atual, tem certeza?", "Não tem como reverter essa ação, continuar?", "Última chance!"];
   const cancelLabels = ["Cancelar", "Cancelar", isOverwrite ? "Na verdade eu prefiro tudo com está" : "Na verdade eu prefiro manter meus dados"];
   const confirmLabels = ["Confirmar", "Confirmar", isOverwrite ? "Tenho certeza e quero sobrescrever tudo" : "Tenho certeza e quero apagar tudo"];
-
   for (let step = 0; step < questions.length; step += 1) {
     destructiveDialog.className = `destructive-dialog destructive-dialog--${isOverwrite ? "overwrite" : "clear"}`;
     $("#destructiveStep").textContent = `Etapa ${step + 1} de 3`;
@@ -386,47 +633,107 @@ function selectTab(name) {
   if (name === "products") renderPicker();
 }
 
-function headerKey(value) {
-  return normalize(value).replace(/[^a-z0-9]/g, "");
+function headerKey(value) { return normalize(value).replace(/[^a-z0-9]/g, ""); }
+function valueAt(row, index) { return index < 0 ? "" : text(row[index]).trim(); }
+
+function findHeader(headers, ...names) {
+  for (const name of names) {
+    const index = headers.indexOf(headerKey(name));
+    if (index >= 0) return index;
+  }
+  return -1;
 }
 
-function valueAt(row, index) {
-  return index < 0 ? undefined : text(row[index]).trim();
+function optionKindFromLabel(value) {
+  const key = headerKey(value);
+  const map = { marca: "marca", produto: "produto", linha: "linha", fragrancia: "fragrancia",
+    quantidade: "quantidade", quantidadetamanho: "quantidade", extra: "extra" };
+  return map[key] || "";
 }
 
 async function importWorkbook(file) {
   if (typeof XLSX === "undefined") throw new Error("Biblioteca de planilhas indisponível; recarregue a página com conexão à internet.");
   const buffer = await file.arrayBuffer();
   const workbook = XLSX.read(buffer, { type: "array", cellDates: false, raw: false });
-  const sheet = workbook.Sheets[workbook.SheetNames[0]];
-  const rows = XLSX.utils.sheet_to_json(sheet, { header: 1, defval: "", raw: false, blankrows: false });
+  const stockSheetName = workbook.SheetNames.find((name) => headerKey(name) === "estoque") || workbook.SheetNames[0];
+  const rows = XLSX.utils.sheet_to_json(workbook.Sheets[stockSheetName], { header: 1, defval: "", raw: false, blankrows: false });
   if (!rows.length) throw new Error("A planilha não contém linhas.");
   const headers = rows[0].map(headerKey);
-  const indexes = {
-    marca: headers.indexOf("marca"), produto: headers.indexOf("produto"), apelido: headers.indexOf("apelido"), linha: headers.indexOf("linha"),
-    fragrancia: headers.indexOf("fragrancia"), extra: headers.indexOf("extra"), quantidade: headers.indexOf("quantidade"),
-    unidades: headers.indexOf("unidades"), validade_min: headers.indexOf("validademin"), validade_max: headers.indexOf("validademax"),
-    categoria: headers.indexOf("categoria")
+  const ix = {
+    marca: findHeader(headers, "Marca"), alias_marca: findHeader(headers, "Apelido Marca"),
+    produto: findHeader(headers, "Produto"), alias_produto: findHeader(headers, "Apelido Produto", "Apelido"),
+    linha: findHeader(headers, "Linha"), alias_linha: findHeader(headers, "Apelido Linha"),
+    fragrancia: findHeader(headers, "Fragrância"), alias_fragrancia: findHeader(headers, "Apelido Fragrância"),
+    extra: findHeader(headers, "Extra"), alias_extra: findHeader(headers, "Apelido Extra"),
+    categoria: findHeader(headers, "Categoria do Produto", "Categoria"),
+    quantidade: findHeader(headers, "Quantidade / Tamanho", "Quantidade", "Tamanho"),
+    alias_quantidade: findHeader(headers, "Apelido Quantidade / Tamanho", "Apelido Quantidade"),
+    unidades: findHeader(headers, "Unidades"),
+    validade_min: findHeader(headers, "Validade Mínima", "Validade Min"),
+    validade_max: findHeader(headers, "Validade Máxima", "Validade Max"),
+    imagem_path: findHeader(headers, "Imagem do Produto", "Imagem")
   };
-  const identityFields = ["marca", "produto", "linha", "fragrancia", "extra", "quantidade", "unidades"];
-  const missing = identityFields.filter((key) => indexes[key] < 0);
-  if (missing.length) {
-    const labels = { marca: "Marca", produto: "Produto", linha: "Linha", fragrancia: "Fragrância", extra: "Extra", quantidade: "Quantidade", unidades: "Unidades" };
-    throw new Error(`A planilha precisa incluir as colunas: ${missing.map((key) => labels[key]).join(", ")}.`);
-  }
+  const missing = ["marca", "produto", "linha", "unidades"].filter((field) => ix[field] < 0);
+  if (missing.length) throw new Error(`A planilha precisa incluir: ${missing.join(", ")}.`);
   const records = rows.slice(1).map((row) => {
     const record = {};
-    for (const key of Object.keys(indexes)) if (indexes[key] >= 0) record[key] = valueAt(row, indexes[key]);
+    for (const field of Object.keys(ix)) record[field] = valueAt(row, ix[field]);
     return record;
   }).filter((record) => record.marca || record.produto || record.linha);
   if (!records.length) throw new Error("Nenhum produto encontrado na planilha.");
+
+  const optionMap = new Map();
+  const addOption = (kind, value, alias = "", brand = "", category = "", image = "") => {
+    value = text(value).trim();
+    if (!value) return;
+    const scope = kind === "produto" ? normalize(brand) : "";
+    const key = `${kind}\u0000${scope}\u0000${normalize(value)}`;
+    const previous = optionMap.get(key) || {};
+    optionMap.set(key, { kind, value, alias: alias || previous.alias || "", brand: brand || previous.brand || "",
+      category: category || previous.category || "", image_path: image || previous.image_path || "" });
+  };
+  for (const record of records) {
+    addOption("marca", record.marca, record.alias_marca);
+    addOption("produto", record.produto, record.alias_produto, record.marca, record.categoria, record.imagem_path);
+    addOption("linha", record.linha, record.alias_linha);
+    addOption("fragrancia", record.fragrancia, record.alias_fragrancia);
+    addOption("quantidade", record.quantidade, record.alias_quantidade);
+    addOption("extra", record.extra, record.alias_extra);
+    record.apelido = record.alias_produto;
+  }
+
+  const optionsSheetName = workbook.SheetNames.find((name) => headerKey(name) === "opcoes");
+  if (optionsSheetName) {
+    const optionRows = XLSX.utils.sheet_to_json(workbook.Sheets[optionsSheetName], { header: 1, defval: "", raw: false, blankrows: false });
+    if (optionRows.length > 1) {
+      const optionHeaders = optionRows[0].map(headerKey);
+      const oi = {
+        kind: findHeader(optionHeaders, "Tipo"), value: findHeader(optionHeaders, "Valor"),
+        alias: findHeader(optionHeaders, "Apelido"), brand: findHeader(optionHeaders, "Marca vinculada"),
+        category: findHeader(optionHeaders, "Categoria do Produto"), image: findHeader(optionHeaders, "Imagem do Produto")
+      };
+      for (const row of optionRows.slice(1)) {
+        const kind = optionKindFromLabel(valueAt(row, oi.kind));
+        if (!optionKinds.includes(kind)) continue;
+        addOption(kind, valueAt(row, oi.value), valueAt(row, oi.alias), valueAt(row, oi.brand), valueAt(row, oi.category), valueAt(row, oi.image));
+      }
+    }
+  }
+
+  const optionRecords = [...optionMap.values()];
   const totalUnits = records.reduce((sum, record) => sum + (Number(String(record.unidades || "0").replace(",", ".")) || 0), 0);
-  const stockedRows = records.filter((record) => (Number(String(record.unidades || "0").replace(",", ".")) || 0) > 0).length;
-  const datedRows = records.filter((record) => record.validade_min || record.validade_max).length;
   const mode = await chooseImportMode(records.length, totalUnits);
   if (!["add", "overwrite"].includes(mode)) return;
   if (mode === "overwrite" && !await confirmDestructiveAction("overwrite")) return;
-  const result = await api("/api/admin/import", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ mode, records }) });
+  const result = await api("/api/admin/import", {
+    method: "POST", headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ mode, records, options: optionRecords, hasOptionsSheet: Boolean(optionsSheetName) })
+  });
+  if (mode === "overwrite") {
+    stockFilters = { marca: "", produto: "", linha: "", fragrancia: "" };
+    $("#globalSearch").value = "";
+    $("#stockFilter").value = "all";
+  }
   const loaded = await loadItems();
   const visibleUnits = items.reduce((sum, item) => sum + currentUnits(item), 0);
   const databaseUnits = Number(result.databaseUnits);
@@ -434,9 +741,8 @@ async function importWorkbook(file) {
   const databaseProducts = Number(result.databaseProducts);
   const snapshotMismatch = mode === "overwrite" && (databaseUnits !== importedUnits || Number(result.products) !== databaseProducts);
   const invalidAddCount = mode === "add" && databaseProducts < Number(result.products);
-  if (!loaded || !Number.isFinite(databaseUnits) || !Number.isFinite(importedUnits) ||
-      importedUnits !== totalUnits || snapshotMismatch || invalidAddCount ||
-      items.length !== databaseProducts || visibleUnits !== databaseUnits) {
+  if (!loaded || !Number.isFinite(databaseUnits) || !Number.isFinite(importedUnits) || importedUnits !== totalUnits ||
+      snapshotMismatch || invalidAddCount || items.length !== databaseProducts || visibleUnits !== databaseUnits) {
     showToast(`Importação não conferiu: planilha ${records.length} produtos e ${totalUnits.toLocaleString("pt-BR")} unidades; banco ${databaseProducts} produtos e ${databaseUnits.toLocaleString("pt-BR")} unidades.`);
     return;
   }
@@ -468,24 +774,42 @@ async function optimizeImage(file) {
     throw new Error("O navegador não conseguiu otimizar essa foto. Escolha JPG, PNG ou WebP.");
   }
   if (blob.size > 4 * 1024 * 1024) throw new Error("A imagem continua grande após otimização; escolha uma foto menor.");
-  const name = file.name.replace(/\.[^.]+$/, "") + ".webp";
-  return new File([blob], name, { type: "image/webp", lastModified: Date.now() });
+  return new File([blob], file.name.replace(/\.[^.]+$/, "") + ".webp", { type: "image/webp", lastModified: Date.now() });
 }
 
 function exportWorkbook() {
   if (typeof XLSX === "undefined") { showToast("Biblioteca de planilhas indisponível."); return; }
-  const headers = ["Marca", "Produto", "Apelido", "Linha", "Fragrância", "Extra", "Categoria", "Quantidade", "Unidades", "Validade Min", "Validade Max"];
-  const rows = [headers, ...items.map((item) => [item.marca, item.produto, item.apelido || "", item.linha, item.fragrancia, item.extra, item.categoria, item.quantidade, item.unidades, item.validade_min, item.validade_max])];
-  const worksheet = XLSX.utils.aoa_to_sheet(rows);
-  worksheet["!cols"] = headers.map(() => ({ wch: 22 }));
+  const stockHeaders = ["Marca", "Apelido Marca", "Produto", "Apelido Produto", "Linha", "Apelido Linha", "Fragrância", "Apelido Fragrância", "Extra", "Apelido Extra", "Categoria do Produto", "Quantidade / Tamanho", "Apelido Quantidade / Tamanho", "Unidades", "Validade Mínima", "Validade Máxima", "Imagem do Produto"];
+  const stockRows = [stockHeaders, ...items.map((item) => {
+    const product = optionFor("produto", item.produto, { marca: item.marca });
+    return [item.marca, optionFor("marca", item.marca)?.alias || "", item.produto, product?.alias || item.apelido || "",
+      item.linha, optionFor("linha", item.linha)?.alias || "", item.fragrancia, optionFor("fragrancia", item.fragrancia)?.alias || "",
+      item.extra, optionFor("extra", item.extra)?.alias || "", product?.category || item.categoria || "", item.quantidade,
+      optionFor("quantidade", item.quantidade)?.alias || "", item.unidades, item.validade_min, item.validade_max,
+      product?.image_path || item.imagem_path || ""];
+  })];
+  const stockSheet = XLSX.utils.aoa_to_sheet(stockRows);
+  stockSheet["!cols"] = stockHeaders.map((header) => ({ wch: Math.max(18, Math.min(30, header.length + 5)) }));
+  const optionHeaders = ["Tipo", "Valor", "Apelido", "Marca vinculada", "Categoria do Produto", "Imagem do Produto"];
+  const optionRows = [optionHeaders];
+  for (const kind of optionKinds) {
+    for (const option of options[kind] || []) {
+      optionRows.push([optionLabels[kind], option.value, option.alias || "", option.scope_label || "", option.category || "", option.image_path || ""]);
+    }
+  }
+  const optionSheet = XLSX.utils.aoa_to_sheet(optionRows);
+  optionSheet["!cols"] = optionHeaders.map((header) => ({ wch: Math.max(18, Math.min(30, header.length + 5)) }));
   const workbook = XLSX.utils.book_new();
-  XLSX.utils.book_append_sheet(workbook, worksheet, "Estoque");
+  XLSX.utils.book_append_sheet(workbook, stockSheet, "Estoque");
+  XLSX.utils.book_append_sheet(workbook, optionSheet, "Opções");
   XLSX.writeFile(workbook, `rosany-estoque-${new Date().toISOString().slice(0, 10)}.xlsx`);
 }
 
 async function loadItems() {
   try {
     items = await api("/api/admin/items");
+    options = await api("/api/admin/options");
+    for (const kind of optionKinds) if (!Array.isArray(options[kind])) options[kind] = [];
     renderStock();
     renderPicker();
     if (selectedId && items.some((item) => item.id === selectedId)) selectItem(selectedId);
@@ -502,10 +826,10 @@ for (const button of document.querySelectorAll(".admin-tab")) button.addEventLis
 $("#newProductButton").addEventListener("click", () => { selectTab("products"); newItem(); });
 $("#newProductButtonAlt").addEventListener("click", newItem);
 $("#globalSearch").addEventListener("input", renderStock);
-for (const id of ["filterMarca", "filterProduto", "filterLinha", "filterFragrancia"]) $(`#${id}`).addEventListener("input", renderStock);
-for (const id of ["marca", "produto", "linha"]) $(`#${id}`).addEventListener("input", refreshSuggestions);
 $("#stockFilter").addEventListener("change", renderStock);
 $("#productSearch").addEventListener("input", renderPicker);
+for (const button of document.querySelectorAll(".filter-choice")) button.addEventListener("click", () => openOptionMenu(button.dataset.filter, "filter"));
+for (const button of document.querySelectorAll(".option-select")) button.addEventListener("click", () => openOptionMenu(button.dataset.optionKind));
 for (const heading of document.querySelectorAll("th[data-sort]")) {
   heading.tabIndex = 0;
   heading.setAttribute("role", "button");
@@ -533,6 +857,24 @@ $("#importFile").addEventListener("change", async (event) => {
   event.target.value = "";
 });
 $("#exportButton").addEventListener("click", exportWorkbook);
+$("#closeOptionDialog").addEventListener("click", () => optionDialog.close());
+$("#newOptionButton").addEventListener("click", () => showOptionEditor());
+$("#cancelOptionForm").addEventListener("click", () => {
+  editingOption = null;
+  pendingOptionImage = null;
+  $("#optionCreateForm").hidden = true;
+  $("#optionPickerView").hidden = false;
+  renderOptionChoices();
+});
+$("#optionCreateForm").addEventListener("submit", saveOption);
+$("#optionImageFile").addEventListener("change", async (event) => {
+  const chosen = event.target.files?.[0];
+  if (!chosen) return;
+  try {
+    pendingOptionImage = await optimizeImage(chosen);
+    $("#optionFormMessage").textContent = "Imagem preparada para o Produto.";
+  } catch (error) { pendingOptionImage = null; event.target.value = ""; showToast(error.message); }
+});
 $("#imageFile").addEventListener("change", async (event) => {
   const chosen = event.target.files?.[0];
   if (!chosen) return;
@@ -548,4 +890,5 @@ $("#imageFile").addEventListener("change", async (event) => {
   $("#formMessage").textContent = pendingImage.size < chosen.size ? "Imagem otimizada para envio." : "Imagem pronta para envio.";
 });
 
+updateSelectionButtons();
 loadItems();

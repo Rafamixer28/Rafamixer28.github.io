@@ -72,7 +72,6 @@ tr:last-child td { border-bottom:0; }
 .form-grid label { display:flex; flex-direction:column; gap:6px; color:var(--soft); font-size:11px; font-weight:700; }
 .form-grid .full-field { grid-column:1/-1; }
 .form-section-title { grid-column:1/-1; margin:6px 0 0; padding-bottom:7px; border-bottom:1px solid #65503f; color:#e1c1a7; font-size:12px; letter-spacing:.04em; text-transform:uppercase; }
-.suggestion-note { margin:10px 0 0; color:var(--muted); font-size:10px; }
 .image-editor { margin:16px 0 0; padding:13px; border:1px solid #65503f; border-radius:11px; display:grid; grid-template-columns:minmax(100px,150px) minmax(0,1fr); gap:10px 14px; align-items:center; }
 .image-editor legend { padding:0 6px; color:#e1c1a7; font-size:12px; font-weight:750; }
 .image-preview-wrap { width:100%; aspect-ratio:4/5; max-height:190px; border:1px dashed #725c49; border-radius:9px; display:grid; place-items:center; overflow:hidden; color:var(--muted); background:#211e1b; font-size:10px; text-align:center; }
@@ -125,4 +124,67 @@ dialog { color:var(--ink); }
   .form-actions { align-items:stretch; flex-direction:column; }
   .form-actions .btn { width:100%; min-height:48px; }
   #formMessage { min-height:1.2em; }
+}
+
+/* Menus de seleção por opção (toque ou clique, sem campos de sugestão). */
+.filter-panel { grid-template-columns:repeat(5,minmax(0,1fr)); }
+.filter-panel label { display:flex; flex-direction:column; gap:6px; color:var(--soft); font-size:11px; font-weight:700; }
+.filter-choice,.option-select { width:100%; min-height:44px; padding:9px 12px; border:1px solid var(--line); border-radius:8px; color:var(--ink); background:#211e1b; text-align:left; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+.filter-choice::after { content:"⌄"; float:right; margin-left:8px; color:var(--brown-soft); }
+.option-select { min-height:46px; color:var(--soft); font-weight:650; }
+.option-select.has-value { color:var(--ink); border-color:#725c49; }
+.add-product-button { min-height:48px; padding-inline:18px; font-size:13px; }
+.add-product-button span { display:inline-grid; width:25px; height:25px; margin-right:5px; border-radius:50%; place-items:center; color:#281b20; background:#fff3f7; font-size:22px; line-height:1; vertical-align:middle; }
+.validity-range { grid-column:1/-1; min-width:0; margin:0; padding:12px; border:1px solid #65503f; border-radius:10px; display:grid; grid-template-columns:minmax(0,1fr) 50px minmax(0,1fr); gap:10px; align-items:end; }
+.validity-range legend { padding:0 6px; color:#e1c1a7; font-size:12px; font-weight:750; }
+.validity-range label { display:flex; flex-direction:column; gap:6px; color:var(--soft); font-size:11px; font-weight:700; }
+.validity-range-line { height:2px; margin-bottom:21px; background:var(--brown-soft); position:relative; }
+.validity-range-line::before,.validity-range-line::after { content:""; position:absolute; top:50%; width:8px; height:8px; border-radius:50%; background:var(--brown-soft); transform:translateY(-50%); }
+.validity-range-line::before { left:0; }
+.validity-range-line::after { right:0; }
+.option-dialog { width:min(760px,calc(100% - 32px)); max-width:none; max-height:min(86dvh,900px); padding:24px; border:1px solid #725c49; border-radius:18px; overflow:hidden; color:var(--ink); background:linear-gradient(145deg,#33291f,#25211e 55%); box-shadow:0 26px 100px #000b; }
+.option-dialog::backdrop { background:rgba(8,7,6,.84); backdrop-filter:blur(5px); }
+.option-dialog-header { position:sticky; top:0; z-index:2; margin:-2px -2px 14px; padding:2px 2px 14px; display:flex; align-items:flex-start; justify-content:space-between; gap:14px; background:linear-gradient(145deg,#33291f,#2d2621); }
+.option-dialog-header h2 { margin:4px 0 0; font-size:clamp(22px,4vw,32px); line-height:1.1; }
+.dialog-close { flex:0 0 48px; width:48px; height:48px; border:1px solid #856e59; border-radius:12px; color:var(--ink); background:#211d1a; font-size:30px; line-height:1; }
+.option-choices { max-height:55dvh; padding:2px 4px 2px 0; overflow-y:auto; overscroll-behavior:contain; display:flex; flex-direction:column; gap:7px; }
+.option-choice-row { display:flex; gap:8px; }
+.option-choice { flex:1; min-width:0; min-height:54px; padding:11px 14px; border:1px solid #4d4035; border-radius:10px; display:flex; flex-direction:column; align-items:flex-start; justify-content:center; gap:2px; color:var(--ink); background:#29231f; text-align:left; overflow-wrap:anywhere; }
+.option-choice:hover,.option-choice:focus-visible { border-color:var(--brown-soft); background:#3b3028; }
+.option-choice strong { font-size:14px; }
+.option-choice small { color:var(--brown-soft); font-size:11px; }
+.option-choice-all { margin-bottom:4px; color:#ecd1bd; font-weight:750; }
+.option-edit { flex:0 0 48px; width:48px; border:1px solid #4d4035; border-radius:10px; color:var(--brown-soft); background:#29231f; font-size:20px; }
+.option-empty { padding:20px 12px; color:var(--muted); text-align:center; }
+.option-new-button { width:100%; min-height:52px; margin-top:14px; border-color:#a77956; color:#241b15; background:#d5b195; font-size:13px; }
+.option-create-form { max-height:calc(86dvh - 115px); overflow:auto; display:flex; flex-direction:column; gap:14px; }
+.option-create-form[hidden] { display:none; }
+.option-create-form label { display:flex; flex-direction:column; gap:6px; color:var(--soft); font-size:12px; font-weight:700; }
+.option-create-form input:not([type=file]) { min-height:48px; font-size:16px; }
+.option-create-form input[readonly] { color:var(--soft); background:#29231f; }
+.option-form-actions { margin-top:8px; display:flex; justify-content:flex-end; gap:10px; }
+.option-form-actions .btn { min-height:48px; }
+.option-form-message { min-height:1.2em; color:var(--brown-soft); }
+@media (max-width:1000px) { .filter-panel { grid-template-columns:repeat(3,minmax(0,1fr)); } }
+@media (max-width:850px) { .filter-panel { grid-template-columns:repeat(2,minmax(0,1fr)); } }
+@media (max-width:600px) {
+  .filter-panel { grid-template-columns:1fr; }
+  .filter-choice,.option-select { min-height:48px; font-size:16px; }
+  .add-product-button { min-height:48px; }
+  .validity-range { grid-template-columns:minmax(0,1fr) 24px minmax(0,1fr); gap:6px; padding:10px 8px; }
+  .validity-range label { font-size:10px; }
+  .validity-range input { min-height:48px; padding-inline:5px; font-size:16px; }
+  .validity-range-line { margin-bottom:22px; }
+  .option-dialog { position:fixed; inset:0; width:100vw; height:100dvh; max-width:none; max-height:none; margin:0; padding:calc(14px + env(safe-area-inset-top)) 14px calc(14px + env(safe-area-inset-bottom)); border:0; border-radius:0; }
+  .option-dialog-header { margin:0 -1px 14px; padding:0 0 14px; }
+  .dialog-close { flex-basis:52px; width:52px; height:52px; }
+  .option-choices { height:calc(100dvh - 180px - env(safe-area-inset-top) - env(safe-area-inset-bottom)); max-height:none; padding-bottom:12px; }
+  .option-choice { min-height:60px; padding:13px; }
+  .option-choice strong { font-size:15px; }
+  .option-edit { flex-basis:52px; width:52px; }
+  .option-new-button { position:sticky; bottom:0; min-height:54px; margin-bottom:env(safe-area-inset-bottom); }
+  .option-create-form { max-height:calc(100dvh - 150px - env(safe-area-inset-top) - env(safe-area-inset-bottom)); }
+  .option-create-form input[type=file] { min-height:48px; font-size:14px; }
+  .option-form-actions { flex-direction:column-reverse; }
+  .option-form-actions .btn { width:100%; }
 }

@@ -5,10 +5,12 @@ const FIELDS = [
   "quantidade", "unidades", "validade_min", "validade_max", "imagem_path"
 ];
 const INVENTORY_FIELDS = new Set(["unidades", "validade_min", "validade_max"]);
+const OPTION_KINDS = new Set(["marca", "produto", "linha", "fragrancia", "quantidade", "extra"]);
 const PRIVATE_PREFIX = "/api/admin/";
 const MAX_IMAGE_BYTES = 4 * 1024 * 1024;
 let accessJwks;
 let accessJwksUrl = "";
+let optionsSchemaReady = false;
 
 function json(data, status = 200) {
   return Response.json(data, { status, headers: { "Cache-Control": "no-store" } });
@@ -22,6 +24,122 @@ function matchKey(item) {
   return JSON.stringify([item.marca, item.produto, item.linha, item.fragrancia, item.extra, item.quantidade].map(normalize));
 }
 
+function optionKey(value) {
+  return normalize(value).replace(/\s+/g, " ");
+}
+
+async function ensureOptionsSchema(env) {
+  if (optionsSchemaReady) return;
+  await env.DB.prepare(`CREATE TABLE IF NOT EXISTS catalog_options (
+    kind TEXT NOT NULL,
+    scope_key TEXT NOT NULL DEFAULT '',
+    scope_label TEXT NOT NULL DEFAULT '',
+    value_key TEXT NOT NULL,
+    value TEXT NOT NULL,
+    alias TEXT NOT NULL DEFAULT '',
+    category TEXT NOT NULL DEFAULT '',
+    image_path TEXT NOT NULL DEFAULT '',
+    updated_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    PRIMARY KEY (kind, scope_key, value_key)
+  )`).run();
+  await env.DB.prepare("CREATE INDEX IF NOT EXISTS catalog_options_by_kind ON catalog_options (kind, value COLLATE NOCASE)").run();
+  optionsSchemaReady = true;
+}
+
+function cleanOption(source) {
+  const kind = String(source?.kind || "").trim().toLocaleLowerCase("pt-BR");
+  const value = String(source?.value || "").trim();
+  const brand = String(source?.brand || source?.scope_label || "").trim();
+  if (!OPTION_KINDS.has(kind)) throw new Error("Tipo de opção inválido.");
+  if (!value) throw new Error("Informe o nome da opção.");
+  if (kind === "produto" && !brand) throw new Error("Escolha uma Marca para vincular o Produto.");
+  return {
+    kind, value, value_key: optionKey(value),
+    scope_key: kind === "produto" ? optionKey(brand) : "",
+    scope_label: kind === "produto" ? brand : "",
+    alias: String(source?.alias || "").trim(),
+    category: kind === "produto" ? String(source?.category || "").trim() : "",
+    image_path: kind === "produto" ? String(source?.image_path || "").trim() : ""
+  };
+}
+
+function optionUpsert(env, option, preserveBlank = false) {
+  const aliasUpdate = preserveBlank
+    ? "CASE WHEN excluded.alias<>'' THEN excluded.alias ELSE catalog_options.alias END"
+    : "excluded.alias";
+  const categoryUpdate = preserveBlank
+    ? "CASE WHEN excluded.category<>'' THEN excluded.category ELSE catalog_options.category END"
+    : "CASE WHEN excluded.kind='produto' THEN excluded.category ELSE catalog_options.category END";
+  return env.DB.prepare(`INSERT INTO catalog_options
+    (kind, scope_key, scope_label, value_key, value, alias, category, image_path)
+    VALUES (?, ?, ?, ?, ?, ?, ?, ?)
+    ON CONFLICT(kind, scope_key, value_key) DO UPDATE SET
+      scope_label=excluded.scope_label, value=excluded.value, alias=${aliasUpdate},
+      category=${categoryUpdate},
+      image_path=CASE WHEN excluded.kind='produto' AND excluded.image_path<>'' THEN excluded.image_path ELSE catalog_options.image_path END,
+      updated_at=CURRENT_TIMESTAMP`)
+    .bind(option.kind, option.scope_key, option.scope_label, option.value_key, option.value,
+      option.alias, option.category, option.image_path);
+}
+
+async function syncOptionsFromItems(env, rows, updateExisting = false) {
+  const unique = new Map();
+  for (const item of rows) {
+    const values = [
+      { kind: "marca", value: item.marca },
+      { kind: "produto", value: item.produto, brand: item.marca, alias: item.apelido, category: item.categoria, image_path: item.imagem_path },
+      { kind: "linha", value: item.linha },
+      { kind: "fragrancia", value: item.fragrancia },
+      { kind: "quantidade", value: item.quantidade },
+      { kind: "extra", value: item.extra }
+    ];
+    for (const source of values) {
+      if (!String(source.value || "").trim()) continue;
+      const option = cleanOption(source);
+      const key = `${option.kind}\u0000${option.scope_key}\u0000${option.value_key}`;
+      const previous = unique.get(key);
+      unique.set(key, previous ? {
+        ...previous,
+        alias: option.alias || previous.alias,
+        category: option.category || previous.category,
+        image_path: option.image_path || previous.image_path
+      } : option);
+    }
+  }
+  const statements = [...unique.values()].map((option) => updateExisting
+    ? optionUpsert(env, option, true)
+    : env.DB.prepare(`INSERT INTO catalog_options
+      (kind, scope_key, scope_label, value_key, value, alias, category, image_path)
+      VALUES (?, ?, ?, ?, ?, ?, ?, ?)
+      ON CONFLICT(kind, scope_key, value_key) DO UPDATE SET
+        scope_label=excluded.scope_label, value=excluded.value,
+        alias=CASE WHEN catalog_options.alias='' THEN excluded.alias ELSE catalog_options.alias END,
+        category=CASE WHEN catalog_options.category='' THEN excluded.category ELSE catalog_options.category END,
+        image_path=CASE WHEN catalog_options.image_path='' THEN excluded.image_path ELSE catalog_options.image_path END`)
+      .bind(option.kind, option.scope_key, option.scope_label, option.value_key, option.value, option.alias, option.category, option.image_path));
+  for (let start = 0; start < statements.length; start += 500) await env.DB.batch(statements.slice(start, start + 500));
+}
+
+async function listOptions(env) {
+  await ensureOptionsSchema(env);
+  const itemsResult = await env.DB.prepare("SELECT * FROM catalog_items").all();
+  await syncOptionsFromItems(env, itemsResult.results || []);
+  const result = await env.DB.prepare("SELECT * FROM catalog_options ORDER BY kind COLLATE NOCASE, value COLLATE NOCASE").all();
+  const grouped = Object.fromEntries([...OPTION_KINDS].map((kind) => [kind, []]));
+  for (const row of result.results || []) grouped[row.kind]?.push(row);
+  return grouped;
+}
+
+async function decorateItems(env, rows) {
+  await ensureOptionsSchema(env);
+  const result = await env.DB.prepare("SELECT * FROM catalog_options WHERE kind='produto'").all();
+  const products = new Map((result.results || []).map((option) => [`${option.scope_key}\u0000${option.value_key}`, option]));
+  return rows.map((item) => {
+    const product = products.get(`${optionKey(item.marca)}\u0000${optionKey(item.produto)}`);
+    return product ? { ...item, apelido: product.alias, categoria: product.category, imagem_path: product.image_path || item.imagem_path } : item;
+  });
+}
+
 function legacyMatchKey(item) {
   return JSON.stringify([item.marca, item.produto, item.linha, item.fragrancia, item.extra].map(normalize));
 }
@@ -31,10 +149,15 @@ function cleanItem(source, previous = {}) {
   for (const field of FIELDS) item[field] = String(source?.[field] ?? previous[field] ?? "").trim();
   const unitsText = item.unidades.replace(",", ".");
   const units = unitsText === "" ? 0 : Number(unitsText);
-  if (!Number.isFinite(units) || units < 0) throw new Error("Informe um número de unidades igual ou maior que zero.");
+  if (!Number.isInteger(units) || units < 0) throw new Error("Unidades deve ser um número inteiro igual ou maior que zero.");
   item.unidades = units;
   item.validade_min = validDate(item.validade_min);
   item.validade_max = validDate(item.validade_max);
+  const min = item.validade_min.match(/^(\d{2})\/(\d{4})$/);
+  const max = item.validade_max.match(/^(\d{2})\/(\d{4})$/);
+  if (min && max && Number(max[2]) * 12 + Number(max[1]) < Number(min[2]) * 12 + Number(min[1])) {
+    throw new Error("Validade Máxima não pode ser anterior à Validade Mínima.");
+  }
   item.match_key = matchKey(item);
   if (!item.marca || !item.produto || !item.linha) {
     throw new Error("Marca, Produto e Linha são campos obrigatórios.");
@@ -99,7 +222,11 @@ async function saveItem(env, source, id = "") {
       match_key=?, marca=?, produto=?, apelido=?, linha=?, fragrancia=?, extra=?, categoria=?, quantidade=?,
       unidades=?, validade_min=?, validade_max=?, imagem_path=?, atualizado_em=CURRENT_TIMESTAMP
       WHERE id=?`).bind(...values, id).run();
-    return { id, ...item };
+    const saved = { id, ...item };
+    await syncOptionsFromItems(env, [saved], true);
+    const product = await env.DB.prepare(`SELECT * FROM catalog_options WHERE kind='produto' AND scope_key=? AND value_key=?`)
+      .bind(optionKey(saved.marca), optionKey(saved.produto)).first();
+    return product ? { ...saved, apelido: product.alias, categoria: product.category, imagem_path: product.image_path || saved.imagem_path } : saved;
   }
   const newId = crypto.randomUUID();
   await env.DB.prepare(`INSERT INTO catalog_items
@@ -114,18 +241,28 @@ async function saveItem(env, source, id = "") {
       imagem_path=excluded.imagem_path, atualizado_em=CURRENT_TIMESTAMP`)
     .bind(newId, ...values).run();
   const saved = await env.DB.prepare("SELECT * FROM catalog_items WHERE match_key=?").bind(item.match_key).first();
-  return saved;
+  await syncOptionsFromItems(env, saved ? [saved] : [], true);
+  const product = saved ? await env.DB.prepare(`SELECT * FROM catalog_options WHERE kind='produto' AND scope_key=? AND value_key=?`)
+    .bind(optionKey(saved.marca), optionKey(saved.produto)).first() : null;
+  return product ? { ...saved, apelido: product.alias, categoria: product.category, imagem_path: product.image_path || saved.imagem_path } : saved;
 }
 
 async function saveImport(env, payload) {
+  await ensureOptionsSchema(env);
   const mode = Array.isArray(payload) ? "add" : String(payload?.mode || "");
   const records = Array.isArray(payload) ? payload : payload?.records;
+  const optionSources = Array.isArray(payload?.options) ? payload.options : [];
+  const replaceOptions = Boolean(payload?.hasOptionsSheet && mode === "overwrite");
   if (!["add", "overwrite"].includes(mode)) {
     return json({ error: "Escolha adicionar produtos ou sobrescrever o estoque." }, 400);
   }
   if (!Array.isArray(records) || !records.length || records.length > 2000) {
     return json({ error: "A importação precisa conter até 2.000 produtos." }, 400);
   }
+  if (optionSources.length > 12000) return json({ error: "A planilha contém opções demais para importar de uma só vez." }, 400);
+  let importedOptions;
+  try { importedOptions = optionSources.map(cleanOption); }
+  catch (error) { return json({ error: error.message || "Há uma opção inválida na planilha." }, 400); }
   const requiredFields = ["marca", "produto", "linha", "fragrancia", "extra", "quantidade", "unidades"];
   const missingFields = requiredFields.filter((field) => records.some((source) => !Object.hasOwn(source || {}, field)));
   if (missingFields.length) {
@@ -172,6 +309,8 @@ async function saveImport(env, payload) {
     .map((row) => [row.match_key, row]));
   const effectiveKeysById = new Map(existingRows.map((row) => [row.id, row.match_key]));
   const statements = [];
+  if (replaceOptions) statements.push(env.DB.prepare("DELETE FROM catalog_options"));
+  statements.push(...importedOptions.map((option) => optionUpsert(env, option, !payload?.hasOptionsSheet)));
   const updateSql = `UPDATE catalog_items SET
     match_key=?, marca=?, produto=?, apelido=?, linha=?, fragrancia=?, extra=?, categoria=?, quantidade=?,
     unidades=?, validade_min=?, validade_max=?, imagem_path=?, atualizado_em=CURRENT_TIMESTAMP
@@ -280,9 +419,21 @@ async function uploadImage(request, env) {
     return json({ error: "Faltam configurar GITHUB_OWNER e GITHUB_REPO nas variáveis do Worker alternative." }, 503);
   }
   const form = await request.formData();
-  const id = String(form.get("id") || "");
-  const record = await findItem(env, id);
-  if (!record) return json({ error: "Produto não encontrado." }, 404);
+  const optionUpload = String(form.get("kind") || "") === "produto";
+  let record;
+  if (optionUpload) {
+    await ensureOptionsSchema(env);
+    const brand = String(form.get("brand") || "").trim();
+    const produto = String(form.get("value") || "").trim();
+    record = await env.DB.prepare(`SELECT * FROM catalog_options WHERE kind='produto' AND scope_key=? AND value_key=?`)
+      .bind(optionKey(brand), optionKey(produto)).first();
+    if (!record) return json({ error: "Cadastre o Produto antes de associar a imagem." }, 404);
+    record = { ...record, marca: brand, produto };
+  } else {
+    const id = String(form.get("id") || "");
+    record = await findItem(env, id);
+    if (!record) return json({ error: "Produto não encontrado." }, 404);
+  }
   const file = form.get("image");
   if (!(file instanceof File)) return json({ error: "Selecione uma imagem." }, 400);
   const extensions = { "image/jpeg": "jpg", "image/png": "png", "image/webp": "webp" };
@@ -315,6 +466,9 @@ async function uploadImage(request, env) {
   }
 
   const imagePath = `./${path}`;
+  await ensureOptionsSchema(env);
+  await env.DB.prepare(`UPDATE catalog_options SET imagem_path=?, updated_at=CURRENT_TIMESTAMP
+    WHERE kind='produto' AND scope_key=? AND value_key=?`).bind(imagePath, optionKey(record.marca), optionKey(record.produto)).run();
   await env.DB.prepare(`UPDATE catalog_items SET imagem_path=?, atualizado_em=CURRENT_TIMESTAMP
     WHERE marca=? AND produto=?`).bind(imagePath, record.marca, record.produto).run();
   return json({ imagem_path: imagePath, deployPending: true });
@@ -336,10 +490,30 @@ async function adminRoute(request, env, url) {
   }
   if (url.pathname.startsWith("/admin/")) return env.ASSETS.fetch(request);
 
+  if (url.pathname === "/api/admin/options" && request.method === "GET") {
+    return json(await listOptions(env));
+  }
+  if (url.pathname === "/api/admin/options" && request.method === "POST") {
+    try {
+      await ensureOptionsSchema(env);
+      const option = cleanOption(await request.json());
+      await optionUpsert(env, option).run();
+      const saved = await env.DB.prepare(`SELECT * FROM catalog_options WHERE kind=? AND scope_key=? AND value_key=?`)
+        .bind(option.kind, option.scope_key, option.value_key).first();
+      if (option.kind === "produto") {
+        await env.DB.prepare(`UPDATE catalog_items SET apelido=?, categoria=?, atualizado_em=CURRENT_TIMESTAMP
+          WHERE marca=? AND produto=?`).bind(saved.alias, saved.category, saved.scope_label, saved.value).run();
+      }
+      return json(saved, 201);
+    } catch (error) { return json({ error: error.message || "Não foi possível salvar a opção." }, 400); }
+  }
+  if (url.pathname === "/api/admin/options/image" && request.method === "POST") return uploadImage(request, env);
+
   if (url.pathname === "/api/admin/items" && request.method === "GET") {
+    await listOptions(env);
     const session = env.DB.withSession("first-primary");
     const rows = await session.prepare("SELECT * FROM catalog_items ORDER BY marca COLLATE NOCASE, produto COLLATE NOCASE, linha COLLATE NOCASE, fragrancia COLLATE NOCASE, quantidade COLLATE NOCASE").all();
-    return json(rows.results || []);
+    return json(await decorateItems(env, rows.results || []));
   }
   if (url.pathname === "/api/admin/items" && request.method === "DELETE") {
     const result = await env.DB.prepare("DELETE FROM catalog_items").run();

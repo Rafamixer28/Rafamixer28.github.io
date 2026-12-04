@@ -29,7 +29,7 @@
           <div class="toolbar-actions">
             <button class="btn secondary" id="importButton" type="button">Importar planilha</button>
             <button class="btn secondary" id="exportButton" type="button">Exportar planilha</button>
-            <button class="btn primary" id="newProductButton" type="button">Adicionar produto</button>
+            <button class="btn primary add-product-button" id="newProductButton" type="button"><span aria-hidden="true">+</span> Produto</button>
             <input id="importFile" type="file" accept=".xlsx,.xls,.csv" hidden>
           </div>
         </div>
@@ -40,21 +40,21 @@
         </div>
         <label class="general-search-label">Busca Livre<input id="globalSearch" type="search" autocomplete="off"></label>
         <div class="filter-panel">
-          <label>Marca<input id="filterMarca" type="search" placeholder="Natura, Avon…"></label>
-          <label>Produto<input id="filterProduto" type="search" placeholder="Ex.: Produto A, Produto B"></label>
-          <label>Linha<input id="filterLinha" type="search" placeholder="Ex.: Linha A, Linha B, Linha C"></label>
-          <label>Fragrância<input id="filterFragrancia" type="search" placeholder="Ex.: Fragrância A, Fragrância B, Fragrância C"></label>
+          <label>Marca<button class="filter-choice" type="button" data-filter="marca" id="filterMarca">Todas</button></label>
+          <label>Produto<button class="filter-choice" type="button" data-filter="produto" id="filterProduto">Todos</button></label>
+          <label>Linha<button class="filter-choice" type="button" data-filter="linha" id="filterLinha">Todas</button></label>
+          <label>Fragrância<button class="filter-choice" type="button" data-filter="fragrancia" id="filterFragrancia">Todas</button></label>
           <label>Disponibilidade<select id="stockFilter"><option value="all">Todos</option><option value="available">Com unidades</option><option value="missing">Em falta</option></select></label>
         </div>
         <div class="table-panel"><div class="table-scroll"><table>
-          <thead><tr><th data-sort="marca">Marca</th><th data-sort="produto">Produto</th><th data-sort="apelido">Apelido</th><th data-sort="linha">Linha</th><th data-sort="quantidade">Quantidade / tamanho</th><th data-sort="fragrancia">Fragrância</th><th>Extra</th><th data-sort="unidades">Unidades</th><th data-sort="validade_min">Validade mín.</th><th data-sort="validade_max">Validade máx.</th><th></th></tr></thead>
-          <tbody id="stockRows"><tr><td colspan="11" class="empty-row">Carregando estoque…</td></tr></tbody>
+          <thead><tr><th data-sort="marca">Marca</th><th data-sort="produto">Produto</th><th data-sort="linha">Linha</th><th data-sort="quantidade">Quantidade / Tamanho</th><th data-sort="fragrancia">Fragrância</th><th>Extra</th><th data-sort="unidades">Unidades</th><th data-sort="validade_min">Validade Mínima</th><th data-sort="validade_max">Validade Máxima</th><th></th></tr></thead>
+          <tbody id="stockRows"><tr><td colspan="10" class="empty-row">Carregando estoque…</td></tr></tbody>
         </table></div></div>
       </section>
 
       <section class="tab-panel products-panel" id="productsPanel" aria-labelledby="productsTitle" hidden>
         <div class="panel-intro"><div><h2 id="productsTitle">Produtos</h2></div>
-          <button class="btn brown-button" id="newProductButtonAlt" type="button">Novo produto</button>
+          <button class="btn brown-button add-product-button" id="newProductButtonAlt" type="button"><span aria-hidden="true">+</span> Novo produto</button>
         </div>
         <div class="product-editor-layout">
           <aside class="product-picker">
@@ -66,29 +66,22 @@
             <input id="itemId" type="hidden">
             <div class="form-grid">
               <h4 class="form-section-title">Identificação</h4>
-              <label>Marca<input id="marca" list="marcaOptions" required autocomplete="off" placeholder="Natura, Avon…"></label>
-              <label>Produto<input id="produto" list="produtoOptions" required autocomplete="off" placeholder="Ex.: Produto A, Produto B"></label>
-              <label>Apelido<input id="apelido" list="apelidoOptions" autocomplete="off" placeholder="Outro nome para localizar este produto"></label>
-              <label>Linha<input id="linha" list="linhaOptions" required autocomplete="off" placeholder="Ex.: Linha A, Linha B, Linha C"></label>
-              <label>Fragrância<input id="fragrancia" list="fragranciaOptions" autocomplete="off" placeholder="Ex.: Fragrância A, Fragrância B, Fragrância C"></label>
-              <label>Categoria<input id="categoria" list="categoriaOptions" autocomplete="off"></label>
-              <label>Quantidade / tamanho<input id="quantidade" list="quantidadeOptions" autocomplete="off" placeholder="200 ml, kit com 2…"></label>
-              <label class="full-field">Extra<input id="extra" list="extraOptions" autocomplete="off" placeholder="Detalhes adicionais"></label>
+              <label>Marca<button class="option-select" type="button" data-option-kind="marca" id="selectMarca">Selecionar Marca</button><input id="marca" type="hidden"></label>
+              <label>Produto<button class="option-select" type="button" data-option-kind="produto" id="selectProduto">Selecionar Produto</button><input id="produto" type="hidden"><input id="apelido" type="hidden"></label>
+              <label>Linha<button class="option-select" type="button" data-option-kind="linha" id="selectLinha">Selecionar Linha</button><input id="linha" type="hidden"></label>
+              <label>Fragrância<button class="option-select" type="button" data-option-kind="fragrancia" id="selectFragrancia">Selecionar Fragrância</button><input id="fragrancia" type="hidden"></label>
+              <label>Quantidade / Tamanho<button class="option-select" type="button" data-option-kind="quantidade" id="selectQuantidade">Selecionar Quantidade / Tamanho</button><input id="quantidade" type="hidden"></label>
+              <label>Extra<button class="option-select" type="button" data-option-kind="extra" id="selectExtra">Selecionar Extra</button><input id="extra" type="hidden"></label>
+              <label class="full-field">Categoria do Produto<input id="categoria" autocomplete="off"></label>
               <h4 class="form-section-title">Estoque e validade</h4>
-              <label>Unidades<input id="unidades" type="number" min="0" step="any" inputmode="decimal" value="0" required></label>
-              <label>Validade mínima<input id="validadeMin" inputmode="numeric" placeholder="MM/AAAA" maxlength="7"></label>
-              <label>Validade máxima<input id="validadeMax" inputmode="numeric" placeholder="MM/AAAA" maxlength="7"></label>
+              <label>Unidades<input id="unidades" type="number" min="0" step="1" inputmode="numeric" value="0" required></label>
+              <fieldset class="validity-range full-field"><legend>Validade Mínima e Validade Máxima</legend>
+                <label>Validade Mínima<input id="validadeMin" type="month"></label>
+                <span class="validity-range-line" aria-hidden="true"></span>
+                <label>Validade Máxima<input id="validadeMax" type="month"></label>
+              </fieldset>
             </div>
-            <datalist id="marcaOptions"></datalist>
-            <datalist id="produtoOptions"></datalist>
-            <datalist id="apelidoOptions"></datalist>
-            <datalist id="linhaOptions"></datalist>
-            <datalist id="fragranciaOptions"></datalist>
-            <datalist id="categoriaOptions"></datalist>
-            <datalist id="quantidadeOptions"></datalist>
-            <datalist id="extraOptions"></datalist>
-            <p class="suggestion-note">As sugestões vêm dos produtos já cadastrados. Salve um valor novo uma vez para ele aparecer nas próximas fichas.</p>
-            <fieldset class="image-editor"><legend>Imagem do produto</legend>
+            <fieldset class="image-editor"><legend>Imagem exclusiva do Produto</legend>
               <div class="image-preview-wrap"><img id="imagePreview" alt="Prévia da imagem do produto" hidden><span id="imagePlaceholder">Sem imagem associada</span></div>
               <label class="upload-label">Escolher imagem do dispositivo<input id="imageFile" type="file" accept="image/*"></label>
               <small>JPG, PNG, WebP ou foto compatível do celular; até 8 MB antes da otimização. A imagem vai para Imagens/uploads no repositório.</small>
@@ -106,6 +99,25 @@
       </details>
       <div id="toast" class="toast" role="status" aria-live="polite"></div>
     </main>
+
+    <dialog class="option-dialog" id="optionDialog" aria-labelledby="optionDialogTitle">
+      <div class="option-dialog-header">
+        <div><span class="dialog-step-label" id="optionDialogKicker">Selecionar</span><h2 id="optionDialogTitle">Escolher uma opção</h2></div>
+        <button class="dialog-close" id="closeOptionDialog" type="button" aria-label="Fechar menu">×</button>
+      </div>
+      <div id="optionPickerView">
+        <div class="option-choices" id="optionChoices"></div>
+        <button class="btn option-new-button" id="newOptionButton" type="button">+ Novo(a)...</button>
+      </div>
+      <form class="option-create-form" id="optionCreateForm" hidden>
+        <label id="optionValueLabel">Nome<input id="optionValue" autocomplete="off" required></label>
+        <label>Apelido<input id="optionAlias" autocomplete="off"></label>
+        <label class="product-option-category" id="productCategoryLabel" hidden>Categoria do Produto<input id="optionCategory" autocomplete="off"></label>
+        <label class="product-option-image" id="productImageLabel" hidden>Imagem do Produto<input id="optionImageFile" type="file" accept="image/jpeg,image/png,image/webp"></label>
+        <small class="option-form-message" id="optionFormMessage" role="status"></small>
+        <div class="option-form-actions"><button class="btn secondary" id="cancelOptionForm" type="button">Voltar</button><button class="btn brown-button" type="submit">Salvar opção</button></div>
+      </form>
+    </dialog>
 
     <dialog class="import-choice-dialog" id="importModeDialog" aria-labelledby="importModeTitle">
       <form method="dialog">
