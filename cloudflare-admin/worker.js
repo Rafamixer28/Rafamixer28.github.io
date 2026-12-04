@@ -130,6 +130,117 @@ async function listOptions(env) {
   return grouped;
 }
 
+function optionHttpError(status, message) {
+  const error = new Error(message);
+  error.status = status;
+  return error;
+}
+
+function optionUsedByItem(item, option) {
+  if (option.kind === "marca") return optionKey(item.marca) === option.value_key;
+  if (option.kind === "produto") return optionKey(item.marca) === option.scope_key && optionKey(item.produto) === option.value_key;
+  return optionKey(item[option.kind]) === option.value_key;
+}
+
+async function renameOption(env, source) {
+  await ensureOptionsSchema(env);
+  const kind = String(source?.kind || "").trim().toLocaleLowerCase("pt-BR");
+  const oldValue = String(source?.old_value || "").trim();
+  const oldBrand = String(source?.old_brand || "").trim();
+  const currentInput = cleanOption({ kind, value: oldValue, brand: oldBrand });
+  const current = await env.DB.prepare(`SELECT * FROM catalog_options WHERE kind=? AND scope_key=? AND value_key=?`)
+    .bind(currentInput.kind, currentInput.scope_key, currentInput.value_key).first();
+  if (!current) throw optionHttpError(404, "A opção que você tentou editar não existe mais.");
+
+  const updated = cleanOption({
+    kind, value: source?.value, brand: kind === "produto" ? current.scope_label : "",
+    alias: source?.alias, category: source?.category, image_path: current.image_path
+  });
+  const identityChanged = current.value_key !== updated.value_key || current.scope_key !== updated.scope_key;
+  if (identityChanged) {
+    const duplicate = await env.DB.prepare(`SELECT 1 FROM catalog_options WHERE kind=? AND scope_key=? AND value_key=?`)
+      .bind(updated.kind, updated.scope_key, updated.value_key).first();
+    if (duplicate) throw optionHttpError(409, `Já existe uma opção “${updated.value}” neste tipo.`);
+  }
+
+  const result = await env.DB.prepare("SELECT * FROM catalog_items").all();
+  const allItems = result.results || [];
+  const targetItems = allItems.filter((item) => optionUsedByItem(item, current));
+  const targetIds = new Set(targetItems.map((item) => item.id));
+  const field = kind === "marca" ? "marca" : kind === "produto" ? "produto" : kind;
+  const occupiedKeys = new Set(allItems.filter((item) => !targetIds.has(item.id)).map((item) => item.match_key));
+  const planned = [];
+  for (const item of targetItems) {
+    const next = { ...item, [field]: updated.value };
+    const nextKey = matchKey(next);
+    if (occupiedKeys.has(nextKey)) {
+      throw optionHttpError(409, "Essa alteração faria dois registros do estoque ficarem iguais. Ajuste as fichas afetadas antes de renomear.");
+    }
+    occupiedKeys.add(nextKey);
+    planned.push({ item, next, nextKey });
+  }
+
+  const statements = [];
+  if (kind === "marca" && current.value !== updated.value) {
+    const products = await env.DB.prepare("SELECT * FROM catalog_options WHERE kind='produto'").all();
+    const childProducts = (products.results || []).filter((option) => option.scope_key === current.value_key);
+    if (current.value_key !== updated.value_key) {
+      const targetProductKeys = new Set(childProducts.map((option) => option.value_key));
+      const collisions = (products.results || []).some((option) => option.scope_key === updated.value_key && targetProductKeys.has(option.value_key));
+      if (collisions) throw optionHttpError(409, "Já existe um Produto com esse nome na Marca de destino.");
+      statements.push(env.DB.prepare("UPDATE catalog_options SET scope_key=?, scope_label=?, updated_at=CURRENT_TIMESTAMP WHERE kind='produto' AND scope_key=?")
+        .bind(updated.value_key, updated.value, current.value_key));
+    } else {
+      statements.push(env.DB.prepare("UPDATE catalog_options SET scope_label=?, updated_at=CURRENT_TIMESTAMP WHERE kind='produto' AND scope_key=?")
+        .bind(updated.value, current.value_key));
+    }
+  }
+  if (identityChanged) {
+    statements.push(env.DB.prepare("DELETE FROM catalog_options WHERE kind=? AND scope_key=? AND value_key=?")
+      .bind(current.kind, current.scope_key, current.value_key));
+  }
+  statements.push(optionUpsert(env, updated));
+  for (const { item, next, nextKey } of planned) {
+    if (kind === "produto") {
+      statements.push(env.DB.prepare(`UPDATE catalog_items SET match_key=?, produto=?, apelido=?, categoria=?, imagem_path=?, atualizado_em=CURRENT_TIMESTAMP WHERE id=?`)
+        .bind(nextKey, updated.value, updated.alias, updated.category, updated.image_path, item.id));
+    } else {
+      statements.push(env.DB.prepare(`UPDATE catalog_items SET match_key=?, ${field}=?, atualizado_em=CURRENT_TIMESTAMP WHERE id=?`)
+        .bind(nextKey, updated.value, item.id));
+    }
+  }
+  await env.DB.batch(statements);
+  return { ...updated };
+}
+
+async function deleteOption(env, source) {
+  await ensureOptionsSchema(env);
+  const option = cleanOption(source);
+  const existing = await env.DB.prepare("SELECT * FROM catalog_options WHERE kind=? AND scope_key=? AND value_key=?")
+    .bind(option.kind, option.scope_key, option.value_key).first();
+  if (!existing) throw optionHttpError(404, "A opção já foi removida.");
+  const [itemsResult, productsResult] = await Promise.all([
+    env.DB.prepare("SELECT * FROM catalog_items").all(),
+    option.kind === "marca" ? env.DB.prepare("SELECT * FROM catalog_options WHERE kind='produto' AND scope_key=?").bind(existing.value_key).all() : Promise.resolve({ results: [] })
+  ]);
+  const affectedItems = (itemsResult.results || []).filter((item) => option.kind === "marca"
+    ? optionKey(item.marca) === existing.value_key
+    : optionUsedByItem(item, existing));
+  const affectedIds = affectedItems.map((item) => item.id);
+  const statements = [];
+  for (let start = 0; start < affectedIds.length; start += 80) {
+    const ids = affectedIds.slice(start, start + 80);
+    statements.push(env.DB.prepare(`DELETE FROM catalog_items WHERE id IN (${ids.map(() => "?").join(",")})`).bind(...ids));
+  }
+  if (option.kind === "marca") {
+    statements.push(env.DB.prepare("DELETE FROM catalog_options WHERE kind='produto' AND scope_key=?").bind(existing.value_key));
+  }
+  statements.push(env.DB.prepare("DELETE FROM catalog_options WHERE kind=? AND scope_key=? AND value_key=?")
+    .bind(existing.kind, existing.scope_key, existing.value_key));
+  await env.DB.batch(statements);
+  return { deleted: true, deletedItems: affectedIds.length, deletedProducts: (productsResult.results || []).length };
+}
+
 async function decorateItems(env, rows) {
   await ensureOptionsSchema(env);
   const result = await env.DB.prepare("SELECT * FROM catalog_options WHERE kind='produto'").all();
@@ -168,11 +279,13 @@ function cleanItem(source, previous = {}) {
 function validDate(value) {
   const normalized = String(value || "").trim();
   if (!normalized) return "";
-  const match = normalized.match(/^(\d{1,2})\/(\d{4})$/);
-  if (!match) throw new Error("Validade deve usar o formato MM/AAAA.");
-  const month = Number(match[1]);
+  const br = normalized.match(/^(\d{1,2})\/(\d{4})$/);
+  const iso = normalized.match(/^(\d{4})-(\d{1,2})(?:-\d{1,2})?$/);
+  if (!br && !iso) throw new Error("Validade deve usar o formato mês/ano (MM/AAAA).");
+  const month = Number(br ? br[1] : iso[2]);
   if (month < 1 || month > 12) throw new Error("O mês de validade deve ficar entre 01 e 12.");
-  return `${String(month).padStart(2, "0")}/${match[2]}`;
+  const year = br ? br[2] : iso[1];
+  return `${String(month).padStart(2, "0")}/${year}`;
 }
 
 async function requireAdmin(request, env) {
@@ -505,7 +618,15 @@ async function adminRoute(request, env, url) {
           WHERE marca=? AND produto=?`).bind(saved.alias, saved.category, saved.scope_label, saved.value).run();
       }
       return json(saved, 201);
-    } catch (error) { return json({ error: error.message || "Não foi possível salvar a opção." }, 400); }
+    } catch (error) { return json({ error: error.message || "Não foi possível salvar a opção." }, error.status || 400); }
+  }
+  if (url.pathname === "/api/admin/options" && request.method === "PUT") {
+    try { return json(await renameOption(env, await request.json())); }
+    catch (error) { return json({ error: error.message || "Não foi possível editar a opção." }, error.status || 400); }
+  }
+  if (url.pathname === "/api/admin/options" && request.method === "DELETE") {
+    try { return json(await deleteOption(env, await request.json())); }
+    catch (error) { return json({ error: error.message || "Não foi possível excluir a opção." }, error.status || 400); }
   }
   if (url.pathname === "/api/admin/options/image" && request.method === "POST") return uploadImage(request, env);
 

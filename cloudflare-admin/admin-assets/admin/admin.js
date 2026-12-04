@@ -20,9 +20,8 @@ let options = Object.fromEntries(optionKinds.map((kind) => [kind, []]));
 let stockFilters = { marca: "", produto: "", linha: "", fragrancia: "" };
 let toastTimer;
 let selectedId = "";
-let pendingImage = null;
 let pendingOptionImage = null;
-let imageObjectUrl = "";
+let optionImageObjectUrl = "";
 let sortField = "marca";
 let sortDirection = 1;
 let optionContext = null;
@@ -233,7 +232,6 @@ function clearProductDependents() {
   for (const kind of ["produto", "linha", "fragrancia", "quantidade", "extra"]) $(`#${kind}`).value = "";
   $("#apelido").value = "";
   $("#categoria").value = "";
-  setPreview("");
 }
 
 function clearLineDependents() {
@@ -259,7 +257,6 @@ function selectFieldOption(kind, option) {
     const existingItem = items.find((item) => normalize(item.marca) === normalize($("#marca").value) && normalize(item.produto) === normalize(input.value));
     $("#apelido").value = option?.alias || existingItem?.apelido || "";
     $("#categoria").value = option?.category || existingItem?.categoria || "";
-    setPreview(option?.image_path || existingItem?.imagem_path || "");
   }
   if (kind === "linha" && normalize(previous) !== normalize(input.value)) clearLineDependents();
   updateSelectionButtons();
@@ -337,10 +334,17 @@ function renderOptionChoices() {
       const edit = document.createElement("button");
       edit.type = "button";
       edit.className = "option-edit";
-      edit.setAttribute("aria-label", `Editar apelido de ${option.value}`);
+      edit.setAttribute("aria-label", `Editar opção ${option.value}`);
       edit.textContent = "✎";
       edit.addEventListener("click", () => showOptionEditor(option));
       row.append(edit);
+      const remove = document.createElement("button");
+      remove.type = "button";
+      remove.className = "option-remove";
+      remove.setAttribute("aria-label", `Excluir opção ${option.value}`);
+      remove.textContent = "×";
+      remove.addEventListener("click", () => deleteOption(option));
+      row.append(remove);
     }
     list.append(row);
   }
@@ -361,17 +365,19 @@ function showOptionEditor(option = null) {
   const createForm = $("#optionCreateForm");
   $("#optionPickerView").hidden = true;
   createForm.hidden = false;
-  $("#optionValueLabel").firstChild.textContent = option ? `${optionLabels[kind]} ` : `Novo(a) ${optionLabels[kind]} `;
+  $("#optionValueLabel").firstChild.textContent = option ? `Editar ${optionLabels[kind]} ` : `Nova ${optionLabels[kind]} `;
   $("#optionValue").value = option?.value || "";
-  $("#optionValue").readOnly = Boolean(option);
+  $("#optionValue").readOnly = false;
   $("#optionAlias").value = option?.alias || "";
   const isProduct = kind === "produto";
   $("#productCategoryLabel").hidden = !isProduct;
   $("#productImageLabel").hidden = !isProduct;
+  $("#optionImagePreviewWrap").hidden = !isProduct;
   $("#optionCategory").value = option?.category || "";
   $("#optionImageFile").value = "";
   $("#optionFormMessage").textContent = "";
   pendingOptionImage = null;
+  setOptionPreview(option?.image_path || "");
   $("#optionValue").focus();
 }
 
@@ -385,10 +391,109 @@ function mergeOption(option) {
   else list.push(option);
 }
 
+function removeOptionFromState(option) {
+  const list = options[option.kind] || [];
+  const key = normalize(option.value);
+  const scope = option.kind === "produto" ? normalize(option.scope_label || option.scope_key) : "";
+  options[option.kind] = list.filter((item) => normalize(item.value) !== key ||
+    (option.kind === "produto" && normalize(item.scope_label || item.scope_key) !== scope));
+  if (option.kind === "marca") {
+    const brand = normalize(option.value);
+    options.produto = options.produto.filter((item) => normalize(item.scope_label || item.scope_key) !== brand);
+  }
+}
+
+function renameOptionInState(previous, saved) {
+  const kind = previous.kind;
+  const oldValue = normalize(previous.value);
+  const oldBrand = normalize(previous.scope_label || previous.scope_key);
+  if (kind === "marca") {
+    for (const item of items) if (normalize(item.marca) === oldValue) item.marca = saved.value;
+    for (const option of options.produto) {
+      if (normalize(option.scope_label || option.scope_key) === oldValue) {
+        option.scope_label = saved.value;
+        option.scope_key = normalize(saved.value);
+      }
+    }
+  } else if (kind === "produto") {
+    for (const item of items) {
+      if (normalize(item.marca) === oldBrand && normalize(item.produto) === oldValue) {
+        item.produto = saved.value;
+        item.apelido = saved.alias || "";
+        item.categoria = saved.category || "";
+        item.imagem_path = saved.image_path || item.imagem_path;
+      }
+    }
+  } else {
+    for (const item of items) if (normalize(item[kind]) === oldValue) item[kind] = saved.value;
+  }
+  if (stockFilters[kind] && normalize(stockFilters[kind]) === oldValue) stockFilters[kind] = saved.value;
+  removeOptionFromState(previous);
+  mergeOption(saved);
+  updateSelectionButtons();
+  renderStock();
+  renderPicker();
+}
+
+function updateEditedFormSelection(previous, saved) {
+  const kind = previous.kind;
+  const oldValue = normalize(previous.value);
+  if (kind === "marca" && normalize($("#marca").value) === oldValue) $("#marca").value = saved.value;
+  else if (kind === "produto" && normalize($("#marca").value) === normalize(previous.scope_label) && normalize($("#produto").value) === oldValue) {
+    $("#produto").value = saved.value;
+    $("#apelido").value = saved.alias || "";
+    $("#categoria").value = saved.category || "";
+  } else if (!(["marca", "produto"].includes(kind)) && normalize($(`#${kind}`).value) === oldValue) {
+    $(`#${kind}`).value = saved.value;
+  }
+  updateSelectionButtons();
+}
+
+async function deleteOption(option) {
+  const matches = items.filter((item) => option.kind === "marca"
+    ? normalize(item.marca) === normalize(option.value)
+    : option.kind === "produto"
+      ? normalize(item.marca) === normalize(option.scope_label) && normalize(item.produto) === normalize(option.value)
+      : normalize(item[option.kind]) === normalize(option.value));
+  const isBrand = option.kind === "marca";
+  const warning = matches.length
+    ? `\n\n${matches.length} ficha(s) de estoque${isBrand ? ` e ${options.produto.filter((product) => normalize(product.scope_label || product.scope_key) === normalize(option.value)).length} Produto(s) dessa Marca` : ""} também serão excluídas.`
+    : isBrand && options.produto.some((product) => normalize(product.scope_label || product.scope_key) === normalize(option.value))
+      ? `\n\nOs Produtos cadastrados nesta Marca também serão removidos.`
+      : "";
+  if (!confirm(`Excluir a opção “${option.value}”?${warning}\n\nEssa ação não pode ser desfeita.`)) return;
+  try {
+    const result = await api("/api/admin/options", {
+      method: "DELETE", headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ kind: option.kind, value: option.value, brand: option.scope_label || "" })
+    });
+    removeOptionFromState(option);
+    const removedIds = new Set(matches.map((item) => item.id));
+    items = items.filter((item) => !removedIds.has(item.id));
+    if (selectedId && removedIds.has(selectedId)) newItem();
+    if (stockFilters[option.kind] && normalize(stockFilters[option.kind]) === normalize(option.value)) stockFilters[option.kind] = "";
+    if (option.kind === "marca" && normalize($("#marca").value) === normalize(option.value)) {
+      $("#marca").value = "";
+      clearProductDependents();
+    } else if (option.kind === "produto" && normalize($("#marca").value) === normalize(option.scope_label) && normalize($("#produto").value) === normalize(option.value)) {
+      clearProductDependents();
+    } else if (option.kind !== "marca" && option.kind !== "produto" && normalize($(`#${option.kind}`).value) === normalize(option.value)) {
+      $(`#${option.kind}`).value = "";
+    }
+    updateSelectionButtons();
+    renderStock();
+    renderPicker();
+    renderOptionChoices();
+    const count = Number(result.deletedItems || 0);
+    showToast(count ? `Opção excluída. ${count} ficha(s) de estoque removida(s).` : "Opção excluída.");
+  } catch (error) { showToast(error.message); }
+}
+
 async function saveOption(event) {
   event.preventDefault();
   if (!optionContext) return;
   const { kind, context } = optionContext;
+  const previousOption = editingOption;
   const value = $("#optionValue").value.trim();
   if (!value) { showToast("Informe o nome da opção."); return; }
   const brand = kind === "produto" ? (editingOption?.scope_label || $("#marca").value.trim()) : "";
@@ -398,10 +503,19 @@ async function saveOption(event) {
   const wasEditing = Boolean(editingOption);
   try {
     let saved = await api("/api/admin/options", {
-      method: "POST", headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ kind, value, alias: $("#optionAlias").value.trim(), brand,
+      method: wasEditing ? "PUT" : "POST", headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ kind, value, old_value: previousOption?.value || "", old_brand: previousOption?.scope_label || "",
+        alias: $("#optionAlias").value.trim(), brand,
         category: kind === "produto" ? $("#optionCategory").value.trim() : "" })
     });
+    if (wasEditing) {
+      renameOptionInState(previousOption, saved);
+      updateEditedFormSelection(previousOption, saved);
+      editingOption = saved;
+    } else {
+      mergeOption(saved);
+      if (context === "field") selectFieldOption(kind, saved);
+    }
     if (pendingOptionImage) {
       const payload = new FormData();
       payload.set("kind", kind);
@@ -409,40 +523,36 @@ async function saveOption(event) {
       payload.set("value", value);
       payload.set("image", pendingOptionImage);
       const uploaded = await api("/api/admin/options/image", { method: "POST", body: payload });
-      saved = { ...saved, image_path: uploaded.imagem_path };
+      const withImage = { ...saved, image_path: uploaded.imagem_path };
+      if (wasEditing) renameOptionInState(saved, withImage);
+      else mergeOption(withImage);
+      saved = withImage;
     }
-    mergeOption(saved);
     pendingOptionImage = null;
-    if (!editingOption && context === "field") selectFieldOption(kind, saved);
-    if (wasEditing && kind === "produto" && normalize($("#produto").value) === normalize(saved.value) &&
-        normalize($("#marca").value) === normalize(saved.scope_label)) {
-      $("#apelido").value = saved.alias || "";
-      $("#categoria").value = saved.category || "";
-      setPreview(saved.image_path || "");
-    }
+    if (kind === "produto") setOptionPreview(saved.image_path || "");
     $("#optionCreateForm").hidden = true;
     $("#optionPickerView").hidden = false;
     renderOptionChoices();
     renderStock();
     optionDialog.close();
-    showToast(editingOption ? "Opção atualizada." : "Opção cadastrada.");
+    showToast(wasEditing ? "Opção atualizada." : "Opção cadastrada.");
     editingOption = null;
   } catch (error) { showToast(error.message); }
   finally { saveButton.disabled = false; }
 }
 
-function setPreview(path) {
-  if (imageObjectUrl) URL.revokeObjectURL(imageObjectUrl);
-  imageObjectUrl = "";
-  const image = $("#imagePreview");
-  const placeholder = $("#imagePlaceholder");
+function setOptionPreview(path) {
+  if (optionImageObjectUrl) URL.revokeObjectURL(optionImageObjectUrl);
+  optionImageObjectUrl = "";
+  const image = $("#optionImagePreview");
+  const placeholder = $("#optionImagePlaceholder");
   if (!path) {
     image.removeAttribute("src");
     image.hidden = true;
     placeholder.hidden = false;
     return;
   }
-  image.src = publicImagePath(path);
+  image.src = /^blob:/i.test(path) ? path : publicImagePath(path);
   image.hidden = false;
   placeholder.hidden = true;
 }
@@ -451,8 +561,6 @@ function selectItem(id) {
   const item = items.find((entry) => entry.id === id);
   if (!item) return;
   selectedId = item.id;
-  pendingImage = null;
-  $("#imageFile").value = "";
   $("#formTitle").textContent = "Editar produto";
   $("#deleteProduct").hidden = false;
   $("#formMessage").textContent = "";
@@ -468,21 +576,17 @@ function selectItem(id) {
   }
   $("#itemId").value = item.id;
   updateSelectionButtons();
-  setPreview(productOption?.image_path || item.imagem_path);
   renderPicker();
 }
 
 function newItem() {
   selectedId = "";
-  pendingImage = null;
   form.reset();
   $("#itemId").value = "";
   $("#unidades").value = "0";
   $("#formTitle").textContent = "Novo produto";
   $("#deleteProduct").hidden = true;
   $("#formMessage").textContent = "";
-  $("#imageFile").value = "";
-  setPreview("");
   updateSelectionButtons();
   renderPicker();
 }
@@ -536,24 +640,12 @@ async function submitProduct(event) {
   const saveButton = form.querySelector("[type='submit']");
   saveButton.disabled = true;
   try {
-    let saved = await api(path, { method, headers: { "Content-Type": "application/json" }, body: JSON.stringify(record) });
-    if (pendingImage) {
-      const payload = new FormData();
-      payload.set("id", saved.id);
-      payload.set("image", pendingImage);
-      const uploaded = await api("/api/admin/image", { method: "POST", body: payload });
-      saved = { ...saved, imagem_path: uploaded.imagem_path };
-      const productOption = optionFor("produto", saved.produto, { marca: saved.marca });
-      if (productOption) productOption.image_path = uploaded.imagem_path;
-      $("#formMessage").textContent = "Imagem registrada; o catálogo atualiza quando a publicação terminar.";
-    }
+    const saved = await api(path, { method, headers: { "Content-Type": "application/json" }, body: JSON.stringify(record) });
     replaceItem(saved);
     selectedId = saved.id;
     $("#itemId").value = saved.id;
     $("#formTitle").textContent = "Editar produto";
     $("#deleteProduct").hidden = false;
-    setPreview(saved.imagem_path || optionFor("produto", saved.produto, { marca: saved.marca })?.image_path);
-    pendingImage = null;
     showToast("Produto salvo com sucesso.");
   } catch (error) { showToast(error.message); }
   finally { saveButton.disabled = false; }
@@ -669,8 +761,8 @@ async function importWorkbook(file) {
     quantidade: findHeader(headers, "Quantidade / Tamanho", "Quantidade", "Tamanho"),
     alias_quantidade: findHeader(headers, "Apelido Quantidade / Tamanho", "Apelido Quantidade"),
     unidades: findHeader(headers, "Unidades"),
-    validade_min: findHeader(headers, "Validade Mínima", "Validade Min"),
-    validade_max: findHeader(headers, "Validade Máxima", "Validade Max"),
+    validade_min: findHeader(headers, "Validade Mínima (MM/AAAA)", "Validade Mínima (Mês/Ano)", "Validade Mínima", "Validade Min"),
+    validade_max: findHeader(headers, "Validade Máxima (MM/AAAA)", "Validade Máxima (Mês/Ano)", "Validade Máxima", "Validade Max"),
     imagem_path: findHeader(headers, "Imagem do Produto", "Imagem")
   };
   const missing = ["marca", "produto", "linha", "unidades"].filter((field) => ix[field] < 0);
@@ -779,16 +871,19 @@ async function optimizeImage(file) {
 
 function exportWorkbook() {
   if (typeof XLSX === "undefined") { showToast("Biblioteca de planilhas indisponível."); return; }
-  const stockHeaders = ["Marca", "Apelido Marca", "Produto", "Apelido Produto", "Linha", "Apelido Linha", "Fragrância", "Apelido Fragrância", "Extra", "Apelido Extra", "Categoria do Produto", "Quantidade / Tamanho", "Apelido Quantidade / Tamanho", "Unidades", "Validade Mínima", "Validade Máxima", "Imagem do Produto"];
+  const stockHeaders = ["Marca", "Produto", "Linha", "Fragrância", "Extra", "Quantidade / Tamanho", "Unidades", "Validade Mínima (Mês/Ano)", "Validade Máxima (Mês/Ano)"];
   const stockRows = [stockHeaders, ...items.map((item) => {
-    const product = optionFor("produto", item.produto, { marca: item.marca });
-    return [item.marca, optionFor("marca", item.marca)?.alias || "", item.produto, product?.alias || item.apelido || "",
-      item.linha, optionFor("linha", item.linha)?.alias || "", item.fragrancia, optionFor("fragrancia", item.fragrancia)?.alias || "",
-      item.extra, optionFor("extra", item.extra)?.alias || "", product?.category || item.categoria || "", item.quantidade,
-      optionFor("quantidade", item.quantidade)?.alias || "", item.unidades, item.validade_min, item.validade_max,
-      product?.image_path || item.imagem_path || ""];
+    return [item.marca, item.produto, item.linha, item.fragrancia, item.extra, item.quantidade,
+      item.unidades, item.validade_min, item.validade_max];
   })];
   const stockSheet = XLSX.utils.aoa_to_sheet(stockRows);
+  for (let rowIndex = 1; rowIndex < stockRows.length; rowIndex += 1) {
+    for (const columnIndex of [7, 8]) {
+      const cellAddress = XLSX.utils.encode_cell({ r: rowIndex, c: columnIndex });
+      const cell = stockSheet[cellAddress];
+      if (cell) { cell.t = "s"; cell.z = "@"; }
+    }
+  }
   stockSheet["!cols"] = stockHeaders.map((header) => ({ wch: Math.max(18, Math.min(30, header.length + 5)) }));
   const optionHeaders = ["Tipo", "Valor", "Apelido", "Marca vinculada", "Categoria do Produto", "Imagem do Produto"];
   const optionRows = [optionHeaders];
@@ -862,32 +957,29 @@ $("#newOptionButton").addEventListener("click", () => showOptionEditor());
 $("#cancelOptionForm").addEventListener("click", () => {
   editingOption = null;
   pendingOptionImage = null;
+  setOptionPreview("");
   $("#optionCreateForm").hidden = true;
   $("#optionPickerView").hidden = false;
   renderOptionChoices();
 });
 $("#optionCreateForm").addEventListener("submit", saveOption);
+optionDialog.addEventListener("close", () => {
+  if (optionImageObjectUrl) URL.revokeObjectURL(optionImageObjectUrl);
+  optionImageObjectUrl = "";
+  pendingOptionImage = null;
+});
 $("#optionImageFile").addEventListener("change", async (event) => {
   const chosen = event.target.files?.[0];
   if (!chosen) return;
   try {
     pendingOptionImage = await optimizeImage(chosen);
+    if (optionImageObjectUrl) URL.revokeObjectURL(optionImageObjectUrl);
+    optionImageObjectUrl = URL.createObjectURL(pendingOptionImage);
+    $("#optionImagePreview").src = optionImageObjectUrl;
+    $("#optionImagePreview").hidden = false;
+    $("#optionImagePlaceholder").hidden = true;
     $("#optionFormMessage").textContent = "Imagem preparada para o Produto.";
   } catch (error) { pendingOptionImage = null; event.target.value = ""; showToast(error.message); }
-});
-$("#imageFile").addEventListener("change", async (event) => {
-  const chosen = event.target.files?.[0];
-  if (!chosen) return;
-  pendingImage = null;
-  $("#formMessage").textContent = "Preparando imagem…";
-  try { pendingImage = await optimizeImage(chosen); }
-  catch (error) { $("#formMessage").textContent = ""; event.target.value = ""; showToast(error.message); return; }
-  if (imageObjectUrl) URL.revokeObjectURL(imageObjectUrl);
-  imageObjectUrl = URL.createObjectURL(pendingImage);
-  $("#imagePreview").src = imageObjectUrl;
-  $("#imagePreview").hidden = false;
-  $("#imagePlaceholder").hidden = true;
-  $("#formMessage").textContent = pendingImage.size < chosen.size ? "Imagem otimizada para envio." : "Imagem pronta para envio.";
 });
 
 updateSelectionButtons();

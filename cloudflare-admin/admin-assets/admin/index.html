@@ -47,7 +47,7 @@
           <label>Disponibilidade<select id="stockFilter"><option value="all">Todos</option><option value="available">Com unidades</option><option value="missing">Em falta</option></select></label>
         </div>
         <div class="table-panel"><div class="table-scroll"><table>
-          <thead><tr><th data-sort="marca">Marca</th><th data-sort="produto">Produto</th><th data-sort="linha">Linha</th><th data-sort="quantidade">Quantidade / Tamanho</th><th data-sort="fragrancia">Fragrância</th><th>Extra</th><th data-sort="unidades">Unidades</th><th data-sort="validade_min">Validade Mínima</th><th data-sort="validade_max">Validade Máxima</th><th></th></tr></thead>
+          <thead><tr><th data-sort="marca">Marca</th><th data-sort="produto">Produto</th><th data-sort="linha">Linha</th><th data-sort="quantidade">Quantidade / Tamanho</th><th data-sort="fragrancia">Fragrância</th><th>Extra</th><th data-sort="unidades">Unidades</th><th data-sort="validade_min">Validade Mínima (Mês/Ano)</th><th data-sort="validade_max">Validade Máxima (Mês/Ano)</th><th></th></tr></thead>
           <tbody id="stockRows"><tr><td colspan="10" class="empty-row">Carregando estoque…</td></tr></tbody>
         </table></div></div>
       </section>
@@ -67,25 +67,19 @@
             <div class="form-grid">
               <h4 class="form-section-title">Identificação</h4>
               <label>Marca<button class="option-select" type="button" data-option-kind="marca" id="selectMarca">Selecionar Marca</button><input id="marca" type="hidden"></label>
-              <label>Produto<button class="option-select" type="button" data-option-kind="produto" id="selectProduto">Selecionar Produto</button><input id="produto" type="hidden"><input id="apelido" type="hidden"></label>
+              <label>Produto<button class="option-select" type="button" data-option-kind="produto" id="selectProduto">Selecionar Produto</button><input id="produto" type="hidden"><input id="apelido" type="hidden"><input id="categoria" type="hidden"></label>
               <label>Linha<button class="option-select" type="button" data-option-kind="linha" id="selectLinha">Selecionar Linha</button><input id="linha" type="hidden"></label>
               <label>Fragrância<button class="option-select" type="button" data-option-kind="fragrancia" id="selectFragrancia">Selecionar Fragrância</button><input id="fragrancia" type="hidden"></label>
               <label>Quantidade / Tamanho<button class="option-select" type="button" data-option-kind="quantidade" id="selectQuantidade">Selecionar Quantidade / Tamanho</button><input id="quantidade" type="hidden"></label>
               <label>Extra<button class="option-select" type="button" data-option-kind="extra" id="selectExtra">Selecionar Extra</button><input id="extra" type="hidden"></label>
-              <label class="full-field">Categoria do Produto<input id="categoria" autocomplete="off"></label>
               <h4 class="form-section-title">Estoque e validade</h4>
               <label>Unidades<input id="unidades" type="number" min="0" step="1" inputmode="numeric" value="0" required></label>
               <fieldset class="validity-range full-field"><legend>Validade Mínima e Validade Máxima</legend>
-                <label>Validade Mínima<input id="validadeMin" type="month"></label>
+                <label>Validade Mínima (Mês/Ano)<input id="validadeMin" type="month"></label>
                 <span class="validity-range-line" aria-hidden="true"></span>
-                <label>Validade Máxima<input id="validadeMax" type="month"></label>
+                <label>Validade Máxima (Mês/Ano)<input id="validadeMax" type="month"></label>
               </fieldset>
             </div>
-            <fieldset class="image-editor"><legend>Imagem exclusiva do Produto</legend>
-              <div class="image-preview-wrap"><img id="imagePreview" alt="Prévia da imagem do produto" hidden><span id="imagePlaceholder">Sem imagem associada</span></div>
-              <label class="upload-label">Escolher imagem do dispositivo<input id="imageFile" type="file" accept="image/*"></label>
-              <small>JPG, PNG, WebP ou foto compatível do celular; até 8 MB antes da otimização. A imagem vai para Imagens/uploads no repositório.</small>
-            </fieldset>
             <div class="form-actions"><span id="formMessage" role="status" aria-live="polite"></span><button class="btn brown-button" type="submit">Salvar alterações</button></div>
           </form>
         </div>
@@ -114,6 +108,7 @@
         <label>Apelido<input id="optionAlias" autocomplete="off"></label>
         <label class="product-option-category" id="productCategoryLabel" hidden>Categoria do Produto<input id="optionCategory" autocomplete="off"></label>
         <label class="product-option-image" id="productImageLabel" hidden>Imagem do Produto<input id="optionImageFile" type="file" accept="image/jpeg,image/png,image/webp"></label>
+        <div class="option-image-preview-wrap" id="optionImagePreviewWrap" hidden><img id="optionImagePreview" alt="Imagem associada a este Produto" hidden><span id="optionImagePlaceholder">Sem imagem associada</span></div>
         <small class="option-form-message" id="optionFormMessage" role="status"></small>
         <div class="option-form-actions"><button class="btn secondary" id="cancelOptionForm" type="button">Voltar</button><button class="btn brown-button" type="submit">Salvar opção</button></div>
       </form>
