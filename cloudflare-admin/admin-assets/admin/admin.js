@@ -57,11 +57,10 @@ function updateStats() {
   $("#countMissing").textContent = items.filter((item) => currentUnits(item) === 0).length.toLocaleString("pt-BR");
 }
 
-function cell(row, value, className = "", extraHint = "") {
+function cell(row, value, className = "") {
   const td = document.createElement("td");
   td.textContent = text(value) || "—";
   if (className) td.className = className;
-  if (extraHint) td.title = extraHint;
   row.append(td);
   return td;
 }
@@ -99,34 +98,19 @@ function renderStock() {
   }
   for (const item of visible) {
     const row = document.createElement("tr");
-    const extraHint = text(item.extra).trim() ? `Extra: ${text(item.extra).trim()}` : "";
-    if (extraHint) {
-      row.classList.add("has-extra");
-      row.title = extraHint;
-    }
-    cell(row, item.marca, "", extraHint);
-    cell(row, item.produto, "", extraHint);
-    cell(row, item.apelido, "", extraHint);
-    cell(row, item.linha, "", extraHint);
-    cell(row, item.quantidade, "", extraHint);
-    cell(row, item.fragrancia, "", extraHint);
+    cell(row, item.marca);
+    cell(row, item.produto);
+    cell(row, item.apelido);
+    cell(row, item.linha);
+    cell(row, item.quantidade);
+    cell(row, item.fragrancia);
     const extraCell = document.createElement("td");
     extraCell.className = "extra-cell";
-    if (extraHint) extraCell.title = extraHint;
     const extraValue = document.createElement("span");
     extraValue.className = "extra-value";
     extraValue.textContent = text(item.extra).trim() || "—";
     extraCell.append(extraValue);
     row.append(extraCell);
-    if (extraHint) {
-      row.tabIndex = 0;
-      row.setAttribute("aria-label", `${item.marca}, ${item.produto}, ${item.linha}. ${extraHint}`);
-      row.addEventListener("click", (event) => {
-        if (matchMedia("(hover: none)").matches && !event.target.closest("button,input,a")) {
-          row.classList.toggle("extra-expanded");
-        }
-      });
-    }
     const unitsCell = document.createElement("td");
     const units = document.createElement("input");
     units.className = "unit-input";
@@ -136,7 +120,6 @@ function renderStock() {
     units.inputMode = "decimal";
     units.value = text(item.unidades || 0);
     units.setAttribute("aria-label", `Unidades em estoque de ${item.produto} ${item.linha} ${item.quantidade || ""}`.trim());
-    if (extraHint) units.title = extraHint;
     units.addEventListener("change", async () => {
       try {
         const saved = await api(`/api/admin/items/${encodeURIComponent(item.id)}`, {
@@ -149,10 +132,9 @@ function renderStock() {
     });
     unitsCell.append(units);
     row.append(unitsCell);
-    cell(row, item.validade_min, "", extraHint);
-    cell(row, item.validade_max, "", extraHint);
+    cell(row, item.validade_min);
+    cell(row, item.validade_max);
     const actions = document.createElement("td");
-    if (extraHint) actions.title = extraHint;
     const edit = document.createElement("button");
     edit.type = "button";
     edit.className = "row-action";

@@ -25,7 +25,7 @@
       </nav>
 
       <section class="tab-panel" id="stockPanel" aria-labelledby="stockTitle">
-        <div class="panel-intro"><div><h2 id="stockTitle">Estoque</h2><p>Unidades e validade ficam visíveis somente nesta área.</p></div>
+        <div class="panel-intro"><div><h2 id="stockTitle">Estoque</h2></div>
           <div class="toolbar-actions">
             <button class="btn secondary" id="importButton" type="button">Importar planilha</button>
             <button class="btn secondary" id="exportButton" type="button">Exportar planilha</button>
@@ -38,12 +38,12 @@
           <article class="stat"><span>Unidades disponíveis</span><strong id="countUnits">—</strong></article>
           <article class="stat warning"><span>Em falta</span><strong id="countMissing">—</strong></article>
         </div>
-        <label class="general-search-label">Busca geral<input id="globalSearch" type="search" placeholder="Busque por qualquer informação do produto, incluindo apelido e extra" autocomplete="off"></label>
+        <label class="general-search-label">Busca Livre<input id="globalSearch" type="search" autocomplete="off"></label>
         <div class="filter-panel">
           <label>Marca<input id="filterMarca" type="search" placeholder="Natura, Avon…"></label>
-          <label>Produto<input id="filterProduto" type="search" placeholder="Tododia, Kriska…"></label>
-          <label>Linha<input id="filterLinha" type="search" placeholder="Body Splash…"></label>
-          <label>Fragrância<input id="filterFragrancia" type="search" placeholder="Tradicional…"></label>
+          <label>Produto<input id="filterProduto" type="search" placeholder="Ex.: Produto A, Produto B"></label>
+          <label>Linha<input id="filterLinha" type="search" placeholder="Ex.: Linha A, Linha B, Linha C"></label>
+          <label>Fragrância<input id="filterFragrancia" type="search" placeholder="Ex.: Fragrância A, Fragrância B, Fragrância C"></label>
           <label>Disponibilidade<select id="stockFilter"><option value="all">Todos</option><option value="available">Com unidades</option><option value="missing">Em falta</option></select></label>
         </div>
         <div class="table-panel"><div class="table-scroll"><table>
@@ -53,26 +53,28 @@
       </section>
 
       <section class="tab-panel products-panel" id="productsPanel" aria-labelledby="productsTitle" hidden>
-        <div class="panel-intro"><div><h2 id="productsTitle">Produtos</h2><p>Edite informações completas e a imagem exclusiva de cada Produto (linha comercial).</p></div>
+        <div class="panel-intro"><div><h2 id="productsTitle">Produtos</h2></div>
           <button class="btn brown-button" id="newProductButtonAlt" type="button">Novo produto</button>
         </div>
         <div class="product-editor-layout">
           <aside class="product-picker">
-            <label>Localizar no catálogo<input id="productSearch" type="search" placeholder="Buscar por marca ou produto"></label>
+            <label>Busca Livre<input id="productSearch" type="search"></label>
             <div id="productPickerList" class="product-picker-list"></div>
           </aside>
           <form class="product-form" id="productForm">
             <div class="form-heading"><div><span class="admin-kicker">Ficha completa</span><h3 id="formTitle">Novo produto</h3></div><button class="btn danger" id="deleteProduct" type="button" hidden>Excluir</button></div>
             <input id="itemId" type="hidden">
             <div class="form-grid">
+              <h4 class="form-section-title">Identificação</h4>
               <label>Marca<input id="marca" list="marcaOptions" required autocomplete="off" placeholder="Natura, Avon…"></label>
-              <label>Produto<input id="produto" list="produtoOptions" required autocomplete="off" placeholder="Tododia, Kriska…"></label>
+              <label>Produto<input id="produto" list="produtoOptions" required autocomplete="off" placeholder="Ex.: Produto A, Produto B"></label>
               <label>Apelido<input id="apelido" list="apelidoOptions" autocomplete="off" placeholder="Outro nome para localizar este produto"></label>
-              <label>Linha<input id="linha" list="linhaOptions" required autocomplete="off" placeholder="Body Splash, Creme…"></label>
-              <label>Fragrância<input id="fragrancia" list="fragranciaOptions" autocomplete="off" placeholder="Amora, Tradicional…"></label>
+              <label>Linha<input id="linha" list="linhaOptions" required autocomplete="off" placeholder="Ex.: Linha A, Linha B, Linha C"></label>
+              <label>Fragrância<input id="fragrancia" list="fragranciaOptions" autocomplete="off" placeholder="Ex.: Fragrância A, Fragrância B, Fragrância C"></label>
               <label>Categoria<input id="categoria" list="categoriaOptions" autocomplete="off"></label>
               <label>Quantidade / tamanho<input id="quantidade" list="quantidadeOptions" autocomplete="off" placeholder="200 ml, kit com 2…"></label>
               <label class="full-field">Extra<input id="extra" list="extraOptions" autocomplete="off" placeholder="Detalhes adicionais"></label>
+              <h4 class="form-section-title">Estoque e validade</h4>
               <label>Unidades<input id="unidades" type="number" min="0" step="any" inputmode="decimal" value="0" required></label>
               <label>Validade mínima<input id="validadeMin" inputmode="numeric" placeholder="MM/AAAA" maxlength="7"></label>
               <label>Validade máxima<input id="validadeMax" inputmode="numeric" placeholder="MM/AAAA" maxlength="7"></label>
